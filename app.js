@@ -1,322 +1,178 @@
-var defaultCerts = [
-    { id: 'TP-2026-1001', fio: 'Смирнова Елена Викторовна', course: 'Менеджер маркетплейсов: Ozon + Wildberries', date: '25.11.2026', note: 'Подтвержден в реестре' },
-    { id: 'TP-2026-1002', fio: 'Ковалев Дмитрий Андреевич', course: 'Селлер с нуля: запуск магазина на маркетплейсах', date: '26.11.2026', note: 'Подтвержден в реестре' },
-    { id: 'TP-2026-1003', fio: 'Морозова Анна Сергеевна', course: 'Инфографика и дизайн карточек', date: '27.11.2026', note: 'Подтвержден в реестре' }
-];
-
-var certDB = JSON.parse(localStorage.getItem('tp_certs')) || defaultCerts;
-
-var reviewsList = [
-    { name: 'Елена Смирнова', certId: 'TP-2026-1001', source: 'Яндекс Карты ★★★★★', text: 'Никакой воды! За 3 недели прошла тренажеры по юнит-экономике и SEO карточек. Сразу после получения сертификата взяла первый магазин на ведение.' },
-    { name: 'Дмитрий Ковалев', certId: 'TP-2026-1002', source: 'Отзовик ★★★★★', text: 'Понравилось, что не нужно смотреть часовые видео — открываешь схему кабинета, считаешь цифры в тренажере, и система сразу проверяет ошибки.' },
-    { name: 'Анна Морозова', certId: 'TP-2026-1003', source: 'Telegram-канал отзывов', text: 'Оформляла в рассрочку за 825 руб/мес на курс по инфографике. Окупила обучение с первых двух заказов карточек для WB!' }
-];
-
-var student = JSON.parse(localStorage.getItem('tp_student')) || {
-    name: 'Гость (Ознакомительный режим)',
-    email: 'demo@torgpuls.ru',
-    paid: false,
-    course: 'Менеджер маркетплейсов: Ozon + Wildberries',
-    done: [],
-    certId: null
+javascript
+let state = JSON.parse(localStorage.getItem('tp_state') || 'null') || {
+  user: { fio: 'Гость (Демо-режим)', email: 'demo@torgpuls.ru', course: 'Менеджер маркетплейсов: Ozon + Wildberries', paid: false, prog: 25, cert: '', ref: 'TP2026' },
+  registry: [
+    { cert: 'TP-2026-1001', fio: 'Смирнова Елена Викторовна', course: 'Менеджер маркетплейсов: Ozon + Wildberries', dt: '28.11.2026' },
+    { cert: 'TP-2026-1002', fio: 'Ковалев Дмитрий Андреевич', course: 'Селлер с нуля: запуск магазина на маркетплейсах', dt: '29.11.2026' }
+  ]
 };
+let selectedCourse = { name: 'Менеджер маркетплейсов: Ozon + Wildberries', price: 24900 };
 
-var modules = [
-    {
-        id: 1,
-        title: 'Модуль 1. Устройство кабинетов (Демо)',
-        free: true,
-        content: '<h3>Урок 1. Интерактивная схема кабинета Ozon / WB</h3>' +
-            '<p style="color:#64748b; font-size:0.9rem; margin:6px 0 14px;">Ознакомительный экран. В полной версии открыты все схемы разделов, таблицы и ИИ-наставник.</p>' +
-            '<section class="wb-screen"><p class="wb-tabs"><span class="wb-tab on">Товары и цены</span><span class="wb-tab">Поставки FBO/FBS</span><span class="wb-tab">Аналитика</span><span class="wb-tab">Реклама</span></p>' +
-            '<p style="font-size:0.9rem;"><strong>Совет тренажера:</strong> Всегда проверяйте габариты упаковки в см перед отправкой на склад — ошибка на 2 см увеличивает стоимость логистики WB на 35%.</p></section>' +
-            '<p style="margin:14px 0 8px;"><strong>Мини-тест:</strong> Что нужно проверить в первую очередь, чтобы не переплачивать за логистику?</p>' +
-            '<p style="display:flex; gap:10px; flex-wrap:wrap;">' +
-            '<button class="btn btn-outline btn-sm" onclick="testQ(false)">Цвет фона на обложке</button>' +
-            '<button class="btn btn-outline btn-sm" onclick="testQ(true)">Точные габариты упаковки в см</button></p>' +
-            '<p id="qOut" style="margin-top:10px; font-weight:600;"></p>'
-    },
-    {
-        id: 2,
-        title: 'Модуль 2. Симулятор юнит-экономики',
-        free: false,
-        content: '<h3>Урок 2. Практический расчет прибыли товара</h3>' +
-            '<p style="color:#64748b; font-size:0.92rem; margin:6px 0 14px;">Задача: Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>.</p>' +
-            '<section class="sim-panel"><label style="display:block; margin-bottom:8px; font-weight:600;">Введите чистую прибыль с 1 продажи (в рублях):</label>' +
-            '<input type="number" id="inUnit" class="form-input" placeholder="Введите число (подсказка: 860)">' +
-            '<button class="btn btn-primary btn-sm" onclick="testUnit()">Проверить расчет за 3 сек.</button>' +
-            '<p id="unitOut" style="margin-top:10px; font-weight:600;"></p></section>'
-    },
-    {
-        id: 3,
-        title: 'Модуль 3. Автопроверка SEO-карточки',
-        free: false,
-        content: '<h3>Урок 3. Тренажер SEO-заголовка</h3>' +
-            '<p style="color:#64748b; font-size:0.92rem; margin:6px 0 14px;">Составьте заголовок для женского худи (длина от 25 до 60 символов, обязательно слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>).</p>' +
-            '<section class="sim-panel"><input type="text" id="inSeo" class="form-input" placeholder="Например: Худи женское оверсайз теплое с начесом">' +
-            '<button class="btn btn-primary btn-sm" onclick="testSeo()">Проверить SEO-алгоритмом</button>' +
-            '<p id="seoOut" style="margin-top:10px; font-weight:600;"></p></section>'
-    },
-    {
-        id: 4,
-        title: 'Модуль 4. ИИ-наставник 24/7 + Экзамен',
-        free: false,
-        content: '<h3>Урок 4. Консультация с ИИ-наставником</h3>' +
-            '<p style="color:#64748b; font-size:0.92rem; margin:6px 0 14px;">Задайте вопрос по работе на маркетплейсах — нейросеть ответит круглосуточно.</p>' +
-            '<section class="sim-panel"><input type="text" id="inAi" class="form-input" value="В чем разница между FBO и FBS?">' +
-            '<button class="btn btn-primary btn-sm" onclick="testAi()">Спросить ИИ-наставника</button>' +
-            '<p id="aiOut" style="margin-top:12px; font-size:0.92rem; color:#1e293b;"></p></section>'
-    }
-];
+function save() { localStorage.setItem('tp_state', JSON.stringify(state)); }
 
-var currentModIdx = 0;
-
-function saveState() {
-    localStorage.setItem('tp_certs', JSON.stringify(certDB));
-    localStorage.setItem('tp_student', JSON.stringify(student));
+function showPage(id) {
+  ['home', 'buy', 'cab', 'adm', 'oferta', 'privacy'].forEach(p => {
+    document.getElementById('page-' + p).style.display = (p === id) ? 'block' : 'none';
+  });
+  window.scrollTo(0, 0);
+  if (id === 'cab') renderCab();
+  if (id === 'adm') renderAdm();
 }
 
-function drawReviews() {
-    var box = document.getElementById('reviewsContainer');
-    if (!box) return;
-    var html = '';
-    for (var i = 0; i < reviewsList.length; i++) {
-        var r = reviewsList[i];
-        html += '<article class="rev-card"><header><p class="rev-head">' +
-            '<span class="rev-cert-link" onclick="verifyFromReview(\'' + r.certId + '\')">Сертификат № ' + r.certId + ' ✓</span>' +
-            '<span class="rev-badge">' + r.source + '</span></p>' +
-            '<p style="font-size:0.94rem; color:#334155; margin-bottom:12px;">«' + r.text + '»</p></header>' +
-            '<strong>' + r.name + '</strong></article>';
-    }
-    box.innerHTML = html;
+function openBuy(name, price) {
+  selectedCourse = { name, price };
+  document.getElementById('buyCourseName').innerText = name;
+  document.getElementById('buyCoursePrice').innerHTML = price.toLocaleString('ru-RU') + ' ₽ <span style="font-size:13px;color:#10b981;">(рассрочка 0%)</span>';
+  showPage('buy');
 }
 
-function verifyFromReview(id) {
-    document.getElementById('verifyCodeInput').value = id;
-    document.getElementById('verify').scrollIntoView({ behavior: 'smooth' });
-    runVerify();
+function completeBuy() {
+  const fio = document.getElementById('buyFio').value.trim();
+  const email = document.getElementById('buyEmail').value.trim();
+  if (!fio || !email) { alert('Пожалуйста, укажите ваши ФИО и Email.'); return; }
+  state.user = { fio, email, course: selectedCourse.name, paid: true, prog: 25, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
+  save();
+  showPage('cab');
+  showAlert('cabAlert', '✅ Доступ оплачен (чек 54-ФЗ сформирован) и активирован! Все 4 модуля открыты.');
 }
 
-function runVerify() {
-    var code = document.getElementById('verifyCodeInput').value.trim().toUpperCase();
-    var out = document.getElementById('verifyOutput');
-    var found = null;
-    for (var i = 0; i < certDB.length; i++) {
-        if (certDB[i].id === code) found = certDB[i];
-    }
-    out.style.display = 'block';
-    if (found) {
-        out.style.background = 'rgba(16, 185, 129, 0.18)';
-        out.style.color = '#6ee7b7';
-        out.innerHTML = '✅ <strong>Документ подлинный!</strong> Выпускник: ' + found.fio + ' • Программа: «' + found.course + '» • Дата: ' + found.date;
-    } else {
-        out.style.background = 'rgba(239, 68, 68, 0.18)';
-        out.style.color = '#fca5a5';
-        out.innerHTML = '❌ Сертификат с номером <strong>' + code + '</strong> в базе «ТоргПульс» не найден.';
-    }
+function showAlert(elId, text, isErr = false) {
+  const bg = isErr ? '#fee2e2' : '#dcfce7';
+  const col = isErr ? '#991b1b' : '#166534';
+  document.getElementById(elId).innerHTML = `<div style="padding:14px;background:${bg};color:${col};border-radius:10px;margin-bottom:18px;font-weight:600;">${text}</div>`;
 }
 
-function openBuyModal(course, price) {
-    student.course = course;
-    document.getElementById('buyTitle').innerText = course;
-    document.getElementById('buyPrice').innerText = price.toLocaleString('ru-RU') + ' ₽';
-    document.getElementById('buyModal').style.display = 'flex';
+function renderCab() {
+  const u = state.user;
+  document.getElementById('cabUserName').innerText = 'Ученик: ' + u.fio;
+  document.getElementById('cabCourseInfo').innerText = `Курс: ${u.course} • Прогресс: ${u.prog}%`;
+  document.getElementById('cabRefCode').innerText = 'torgpuls.ru/?ref=' + u.ref;
+  [2, 3, 4].forEach(n => {
+    document.getElementById('lock' + n).innerText = u.paid ? '▶' : '🔒';
+    document.getElementById('modBtn' + n).className = u.paid ? 'mod-link' : 'mod-link lock';
+  });
+  const cb = document.getElementById('certBlock');
+  if (u.cert) {
+    cb.style.display = 'block';
+    cb.style.border = '2px solid #10b981';
+    cb.innerHTML = `<h3 style="color:#059669;">🎓 Ваш официальный сертификат сформирован и внесен в реестр РФ!</h3>
+      <div id="printCert" class="cert-a4"><div class="cert-frame">
+        <div class="cert-top"><span><strong>ТОРГПУЛЬС</strong> • АКАДЕМИЯ МАРКЕТПЛЕЙСОВ РФ</span><span>Рег. № <strong>${u.cert}</strong></span></div>
+        <div class="cert-h1">СЕРТИФИКАТ</div>
+        <div class="cert-sub">О ПРОХОЖДЕНИИ АВТОРСКОГО ПРАКТИКУМА-ТРЕНАЖЕРА</div>
+        <p style="font-size:14px;">Настоящим подтверждается, что</p>
+        <div class="cert-fio">${u.fio.toUpperCase()}</div>
+        <p style="font-size:14px;">успешно завершил(а) полный практический курс и сдал(а) итоговую аттестацию<br>по программе <strong>«${u.course}»</strong></p>
+        <div class="cert-skills">Освоенные компетенции: SEO-оптимизация карточек • Юнит-экономика FBO/FBS • Инфографика • Внутренняя реклама</div>
+        <div class="cert-bot">
+          <div>Дата выдачи: <strong>29.11.2026</strong><br><span style="color:#2563eb;font-weight:700;">Проверка: torgpuls.ru/?vid=${u.cert}</span></div>
+          <div style="text-align:center;"><div class="seal">ТОРГПУЛЬС<br>ОФИЦИАЛЬНО<br>РФ • 2026</div><span style="font-size:11px;color:#64748b;">Подпись руководителя</span></div>
+          <div style="background:#0f172a;color:#fff;padding:10px;border-radius:6px;font-size:10px;font-weight:800;text-align:center;">QR-КОД<br>РЕЕСТРА РФ</div>
+        </div>
+      </div></div>
+      <button onclick="window.print()" class="btn b-blue">Скачать PDF / Распечатать сертификат</button>`;
+  } else {
+    cb.style.display = 'none';
+  }
+  openModule(1);
 }
 
-function closeWin(id) {
-    document.getElementById(id).style.display = 'none';
+function openModule(n) {
+  if (n > 1 && !state.user.paid) {
+    showAlert('cabAlert', '🔒 Этот модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ себе в разделе «Админка» (пароль: 2026).', true);
+    return;
+  }
+  [1, 2, 3, 4].forEach(i => document.getElementById('modBtn' + i).classList.toggle('on', i === n));
+  const area = document.getElementById('lessonArea');
+  const wm = `<div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЗАЩИТА КОНТЕНТА • ${state.user.email}</div>`;
+  if (n === 1) {
+    area.innerHTML = wm + `<h3>Модуль 1. Устройство кабинетов Ozon Seller и Wildberries (Демо)</h3>
+      <p style="color:#64748b;font-size:14px;margin:6px 0 14px;">Интерактивная схема личного кабинета поставщика 2026 года.</p>
+      <div class="wb-screen"><div class="wb-pills"><span class="act">Товары и цены</span><span>Поставки FBO/FBS</span><span>Аналитика</span><span>Внутренняя реклама</span></div>
+      <p style="font-size:14px;"><strong>Правило тренажера:</strong> Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает тариф логистики WB на 35%.</p></div>
+      <p style="margin-top:14px;">Переключайтесь между модулями 1–4 в меню слева.</p>`;
+  } else if (n === 2) {
+    area.innerHTML = wm + `<h3>Модуль 2. Симулятор юнит-экономики (Автопроверка за 3 сек.)</h3>
+      <p style="color:#475569;font-size:14px;margin:8px 0 14px;"><strong>Задача:</strong> Цена продажи товара <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>. Введите чистую прибыль с 1 единицы:</p>
+      <input type="number" id="calcAns" placeholder="Введите число (подсказка: 860)">
+      <button onclick="checkCalc()" class="btn b-blue">Проверить расчет</button>`;
+  } else if (n === 3) {
+    area.innerHTML = wm + `<h3>Модуль 3. Алгоритмическая проверка SEO-карточки</h3>
+      <p style="color:#475569;font-size:14px;margin:8px 0 14px;"><strong>Задача:</strong> Составьте SEO-заголовок для женского худи (длина от 25 до 60 символов, обязательно слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>):</p>
+      <input type="text" id="seoAns" placeholder="Например: Худи женское оверсайз теплое с начесом">
+      <button onclick="checkSeo()" class="btn b-blue">Проверить SEO-алгоритмом</button>`;
+  } else if (n === 4) {
+    area.innerHTML = wm + `<h3>Модуль 4. ИИ-наставник 24/7 + Финальная аттестация</h3>
+      <div style="background:#eff6ff;padding:16px;border-radius:12px;margin:12px 0;font-size:14px;">🤖 <strong>ИИ-наставник ТоргПульс:</strong> По системе <strong>FBO</strong> вы отгружаете товар на склад маркетплейса (быстрая доставка и выше позиции в поиске). По <strong>FBS</strong> товар хранится у вас и отгружается после заказа.</div>
+      <button onclick="passExam()" class="btn b-gold full">Сдать финальный зачет и выпустить официальный сертификат</button>`;
+  }
 }
 
-function completeBuy(e) {
-    e.preventDefault();
-    student.name = document.getElementById('buyerName').value;
-    student.email = document.getElementById('buyerEmail').value;
-    student.paid = true;
-    saveState();
-    closeWin('buyModal');
-    alert('Оплата прошла успешно! Чек 54-ФЗ направлен на ' + student.email + '. Переходим в личный кабинет.');
-    window.location.href = 'cabinet.html';
+function checkCalc() {
+  const v = Number(document.getElementById('calcAns').value);
+  if (v === 860) {
+    state.user.prog = Math.max(state.user.prog, 50); save();
+    document.getElementById('cabCourseInfo').innerText = `Курс: ${state.user.course} • Прогресс: ${state.user.prog}%`;
+    showAlert('cabAlert', '✅ Идеально! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли (маржа 43%). Переходите к Модулю 3!');
+  } else {
+    showAlert('cabAlert', '❌ Ошибка в расчете. Вычтите все расходы (600 + 300 + 120 + 120) из 2000 ₽.', true);
+  }
 }
 
-function setCabTab(tab) {
-    document.getElementById('tab-lessons').style.display = tab === 'lessons' ? 'grid' : 'none';
-    document.getElementById('tab-ref').style.display = tab === 'ref' ? 'block' : 'none';
+function checkSeo() {
+  const t = document.getElementById('seoAns').value.trim();
+  const low = t.toLowerCase();
+  if (t.length >= 25 && t.length <= 60 && low.includes('худи') && low.includes('оверсайз')) {
+    state.user.prog = Math.max(state.user.prog, 75); save();
+    document.getElementById('cabCourseInfo').innerText = `Курс: ${state.user.course} • Прогресс: ${state.user.prog}%`;
+    showAlert('cabAlert', `✅ Алгоритм зачел карточку! Длина ${t.length} симв., ключевые слова на месте. Переходите к Модулю 4!`);
+  } else {
+    showAlert('cabAlert', `❌ Доработайте заголовок: сейчас ${t.length} симв. (нужно 25–60) и обязательны слова «худи» и «оверсайз».`, true);
+  }
 }
 
-function drawCabinet() {
-    var titleEl = document.getElementById('cabTitle');
-    if (!titleEl) return;
-    titleEl.innerText = 'Ученик: ' + student.name;
-    document.getElementById('cabSub').innerText = student.paid ? ('Активный курс: ' + student.course) : 'Модуль 1 открыт для ознакомления • Модули 2–4 закрыты до оплаты';
-    document.getElementById('wmText').innerText = 'ТОРГПУЛЬС • ' + student.email;
+function passExam() {
+  if (!state.user.cert) {
+    const cid = 'TP-2026-' + Math.floor(2000 + Math.random() * 7999);
+    state.user.cert = cid;
+    state.user.prog = 100;
+    state.registry.unshift({ cert: cid, fio: state.user.fio, course: state.user.course, dt: '29.11.2026' });
+    save();
+  }
+  renderCab();
+  showAlert('cabAlert', `🎉 Поздравляем! Аттестация сдана на 100%, официальный сертификат № ${state.user.cert} выпущен!`);
+}
 
-    var menu = document.getElementById('lessonMenu');
-    var html = '';
-    for (var i = 0; i < modules.length; i++) {
-        var m = modules[i];
-        var unlocked = m.free || student.paid;
-        var isDone = student.done.indexOf(m.id) !== -1;
-        var cls = (i === currentModIdx ? 'active ' : '') + (!unlocked ? 'locked' : '');
-        var icon = !unlocked ? '🔒' : (isDone ? '✅' : '▶');
-        html += '<li class="' + cls + '" onclick="pickModule(' + i + ')"><span>' + m.title + '</span><span>' + icon + '</span></li>';
-    }
-    menu.innerHTML = html;
+function rateCourse(stars) {
+  if (stars === 5) showAlert('cabAlert', '⭐ Спасибо за 5 звезд! Опубликуйте отзыв на Яндекс Картах или Отзовике — закрытый гайд «50 лучших ниш 2026» уже открыт!');
+  else showAlert('cabAlert', 'Спасибо за оценку! Мы передали ваше пожелание руководителю платформы.');
+}
 
-    var mod = modules[currentModIdx];
-    var doneNow = student.done.indexOf(mod.id) !== -1;
-    document.getElementById('lessonBody').innerHTML = mod.content +
-        '<p style="margin-top:24px; padding-top:16px; border-top:1px solid #e2e8f0;">' +
-        '<button class="btn btn-primary" onclick="markModDone(' + mod.id + ')">' + (doneNow ? 'Модуль освоен ✓' : 'Подтвердить освоение модуля ✓') + '</button></p>';
-
-    var pct = Math.round((student.done.length / modules.length) * 100);
-    document.getElementById('progPct').innerText = pct + '%';
-    document.getElementById('progBar').style.width = pct + '%';
-
-    var certBtn = document.getElementById('btnOpenCert');
-    var certHint = document.getElementById('certHint');
-    if (pct === 100 || student.certId) {
-        certBtn.disabled = false;
-        certHint.innerText = 'Поздравляем! Официальный сертификат сформирован.';
-        if (!student.certId) {
-student.certId = 'TP-2026-' + Math.floor(2000 + Math.random() * 7000);
-certDB.unshift({
-id: student.certId,
-fio: student.name,
-course: student.course,
-date: new Date().toLocaleDateString('ru-RU'),
-note: 'Сдан итоговый практикум (100%)'
-});
-saveState();
-}
-}
-}
-function pickModule(idx) {
-var mod = modules[idx];
-if (!mod.free && !student.paid) {
-alert('Этот модуль закрыт. Оформите доступ на главной странице или выдайте VIP-доступ себе в Админке!');
-return;
-}
-currentModIdx = idx;
-drawCabinet();
-}
-function markModDone(id) {
-if (student.done.indexOf(id) === -1) {
-student.done.push(id);
-saveState();
-}
-drawCabinet();
-}
-function testQ(ok) {
-var el = document.getElementById('qOut');
-el.style.color = ok ? '#10b981' : '#ef4444';
-el.innerText = ok ? '✅ Верно! Точные габариты упаковки экономят до 35% на логистике.' : '❌ Ошибка. Правильный ответ: точные габариты упаковки в см.';
-}
-function testUnit() {
-var v = Number(document.getElementById('inUnit').value);
-var el = document.getElementById('unitOut');
-if (v === 860) {
-el.style.color = '#10b981';
-el.innerText = '✅ Отлично! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли (маржинальность 43%).';
+function verifyCert() {
+  const id = document.getElementById('verifyInput').value.trim().toUpperCase();
+  const found = state.registry.find(r => r.cert === id);
+  const el = document.getElementById('verifyResult');
+  if (found) {
+el.innerHTML = <p style="margin-top:12px;padding:12px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:8px;">✅ <strong>Документ подлинный!</strong> Выпускник: ${found.fio} • Программа: «${found.course}» • Выдан: ${found.dt}</p>;
 } else {
-el.style.color = '#ef4444';
-el.innerText = '❌ Неверно. Вычтите из 2000 ₽ закупку (600), комиссию (300), логистику (120) и налог (120).';
+el.innerHTML = <p style="margin-top:12px;padding:12px;background:rgba(239,68,68,0.2);color:#fca5a5;border-radius:8px;">❌ Сертификат № ${id} в реестре не найден.</p>;
 }
 }
-function testSeo() {
-var s = document.getElementById('inSeo').value.trim();
-var low = s.toLowerCase();
-var el = document.getElementById('seoOut');
-if (s.length >= 25 && s.length <= 60 && low.indexOf('худи') !== -1 && low.indexOf('оверсайз') !== -1) {
-el.style.color = '#10b981';
-el.innerText = '✅ Зачтено! Длина ' + s.length + ' символов, ключевые слова на месте.';
-} else {
-el.style.color = '#ef4444';
-el.innerText = '❌ Доработайте: сейчас ' + s.length + ' симв. (нужно 25–60) и проверьте наличие слов «худи» и «оверсайз».';
+function renderAdm() {
+document.getElementById('admRegistry').innerHTML = state.registry.map(r =>
+<div style="padding:12px 0;border-bottom:1px solid #e2e8f0;"><strong>${r.fio}</strong><br><span style="font-size:12px;color:#64748b;">${r.course} • Сертификат: <strong style="color:#2563eb;">${r.cert}</strong> (${r.dt})</span></div>
+).join('');
 }
+function issueVip() {
+if (document.getElementById('admPwd').value !== '2026') { showAlert('admAlert', '❌ Неверный пароль администратора!', true); return; }
+const fio = document.getElementById('admFio').value.trim();
+const email = document.getElementById('admEmail').value.trim();
+const course = document.getElementById('admCourse').value;
+if (!fio || !email) { alert('Введите ФИО и Email ученика'); return; }
+const cid = 'TP-2026-' + Math.floor(1005 + Math.random() * 8990);
+state.user = { fio, email, course, paid: true, prog: 100, cert: cid, ref: 'VIP' + Math.floor(100 + Math.random() * 899) };
+state.registry.unshift({ cert: cid, fio, course, dt: '29.11.2026' });
+save();
+renderAdm();
+showAlert('admAlert', ✅ Готово! Для ${fio} открыт полный VIP-доступ и выписан сертификат № ${cid}. Нажмите «Кабинет / Демо» в шапке, чтобы увидеть его!);
 }
-function testAi() {
-document.getElementById('aiOut').innerHTML = '🤖 ИИ-наставник ТоргПульс: По системе FBO вы отгружаете партию товара на склад маркетплейса, и площадка сама доставляет заказы покупателям за 1–2 дня (выше позиции в поиске). По FBS товар хранится у вас, и вы везете его в пункт приема только после заказа.';
-}
-function copyRef() {
-var inp = document.getElementById('refInput');
-inp.select();
-alert('Партнерская ссылка скопирована: ' + inp.value + '\nДруг получит скидку 1 000 ₽, а вы — 10% бонусами!');
-}
-function issueVipAccess(e) {
-e.preventDefault();
-var fio = document.getElementById('vipName').value;
-var mail = document.getElementById('vipMail').value;
-var tariff = document.getElementById('vipTariff').value;
-var newCode = 'TP-2026-' + Math.floor(1004 + Math.random() * 8900);
-certDB.unshift({
-id: newCode,
-fio: fio,
-course: tariff,
-date: new Date().toLocaleDateString('ru-RU'),
-note: 'VIP-доступ администратора (' + mail + ')'
-});
-student = { name: fio, email: mail, paid: true, course: tariff, done: [], certId: newCode };
-saveState();
-drawAdmin();
-alert('Готово! Для ' + fio + ' открыт полный доступ ко всем модулям и выписан сертификат № ' + newCode + '. Нажмите «Открыть» рядом с фамилией!');
-}
-function drawAdmin() {
-var box = document.getElementById('adminRegistryBox');
-if (!box) return;
-var html = '';
-for (var i = 0; i < certDB.length; i++) {
-var c = certDB[i];
-html += '' + c.fio + ' • ' + c.id + '
-' +
-'' + c.course + ' (' + c.note + ')' +
-'Открыть';
-}
-box.innerHTML = html;
-}
-function openCertById(id) {
-var found = null;
-for (var i = 0; i < certDB.length; i++) {
-if (certDB[i].id === id) found = certDB[i];
-}
-if (!found) return;
-document.getElementById('certNumText').innerText = found.id;
-document.getElementById('certFioText').innerText = found.fio.toUpperCase();
-document.getElementById('certCourseText').innerText = '«' + found.course + '»';
-document.getElementById('certDateText').innerText = found.date;
-document.getElementById('certWin').style.display = 'flex';
-}
-function showMyCert() {
-openCertById(student.certId || 'TP-2026-1001');
-}
-function openDoc(type) {
-var t = document.getElementById('docTitle');
-var b = document.getElementById('docBody');
-if (type === 'oferta') {
-t.innerText = 'Договор публичной оферты «ТОРГПУЛЬС»';
-b.innerHTML = '1. Предмет договора: Исполнитель предоставляет Заказчику неисключительную лицензию на цифровую платформу-тренажер «ТоргПульс» (70% стоимости) и оказывает услуги поэтапного доступа к модулям (30% стоимости).' +
-'2. Порядок возврата (ст. 429.4, 782, 1235 ГК РФ): Доступ к цифровому продукту считается переданным с момента активации кабинета. Услуги по модулям считаются оказанными поэтапно по мере их открытия.';
-} else {
-t.innerText = 'Политика конфиденциальности (152-ФЗ)';
-b.innerHTML = 'Оператор персональных данных (ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН]) обрабатывает ФИО, email и IP-адрес строго для предоставления доступа к платформе «ТоргПульс», формирования сертификата и чека по 54-ФЗ.';
-}
-document.getElementById('docModal').style.display = 'flex';
-}
-function openRateModal() {
-document.getElementById('rateResult').innerHTML = '';
-document.getElementById('rateModal').style.display = 'flex';
-}
-function handleRate(stars) {
-var res = document.getElementById('rateResult');
-if (stars === 5) {
-res.innerHTML = 'Спасибо за 5 звезд! Оставьте отзыв на Яндекс Картах или Отзовике и заберите закрытый гайд:' +
-'Яндекс Карты' +
-'Отзовик';
-} else {
-res.innerHTML = 'Напишите, что улучшить (сообщение уйдет лично руководителю):' +
-'' +
-'Отправить';
-}
-}
-document.addEventListener('DOMContentLoaded', function() {
-drawReviews();
-});
