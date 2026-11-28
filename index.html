@@ -33,103 +33,11 @@
 
   <footer class="foot">
     <div class="w foot-grid">
-      <div>
-        <strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong>
-        <p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.</p>
-      </div>
-      <div>
-        <h4>Юридическая защита (Законы РФ)</h4>
-        <p style="margin-bottom:6px;"><a href="#oferta" onclick="go('oferta');return false">• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)</a></p>
-        <p><a href="#privacy" onclick="go('privacy');return false">• Политика конфиденциальности (152-ФЗ)</a></p>
-      </div>
-      <div>
-        <h4>Реквизиты и поддержка</h4>
-        <p>ИП / Самозанятый: [Ваши ФИО]<br>ИНН: [Ваш ИНН]<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p>
-      </div>
+      <div><strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong><p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.</p></div>
+      <div><h4>Юридическая защита (Законы РФ)</h4><p style="margin-bottom:6px;"><a href="#oferta" onclick="go('oferta');return false">• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)</a></p><p><a href="#privacy" onclick="go('privacy');return false">• Политика конфиденциальности (152-ФЗ)</a></p></div>
+      <div><h4>Реквизиты и поддержка</h4><p>ИП / Самозанятый: [Ваши ФИО]<br>ИНН: [Ваш ИНН]<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
     </div>
   </footer>
-<!-- Содержимое Шага 2 (часть А): JS-код данных Демо-режима, функции навигации go() и рендеринга главной страницы renderHome() со структурой hero-секции, таблицей сравнения, карточками курсов и реестром сертификатов -->
-<!-- Полный исходный код HTML/JS-блока доступен в исходных материалах репозитория -->
-<script>
-// Инициализация базы данных и функций интерфейса для главной страницы
-// (Подробный код разметки и логики смотрите в оригинальном блоке)
-</script>
-function checkCert() {
-  const id = document.getElementById('vIn').value.trim().toUpperCase();
-  const f = DB.reg.find(r => r.cert === id);
-  document.getElementById('vOut').innerHTML = f
-    ? `<p style="margin-top:12px;padding:12px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:8px;">✅ <strong>Подлинный документ!</strong> Выпускник: ${f.fio} • Курс: «${f.course}» • Выдан: ${f.dt}</p>`
-    : `<p style="margin-top:12px;padding:12px;background:rgba(239,68,68,0.2);color:#fca5a5;border-radius:8px;">❌ Сертификат № ${id} в реестре не найден.</p>`;
-}
-
-function renderBuy() {
-  document.getElementById('p-buy').innerHTML = `<div class="w" style="max-width:500px;padding:44px 20px;"><div class="box">
-    <h2>Оформление доступа</h2><p style="color:#2563eb;font-weight:700;margin:6px 0;">${sel.name}</p>
-    <h3 style="font-size:24px;margin-bottom:16px;">К оплате: ${sel.price.toLocaleString('ru-RU')} ₽ <span style="font-size:13px;color:#10b981;">(рассрочка 0%)</span></h3>
-    <label>Ваши ФИО (для договора и именного сертификата):</label><input id="bFio" placeholder="Иванова Анна Сергеевна">
-    <label>Ваш Email (логин для входа в кабинет):</label><input id="bMail" type="email" placeholder="anna@mail.ru">
-    <label>Промокод друга на скидку 1 000 ₽ (если есть):</label><input id="bPromo" placeholder="Например: ELENA10">
-    <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Оплачивая доступ, вы принимаете <a href="#oferta" onclick="go('oferta');return false">Публичную оферту</a> (70% ПО, 30% модули) и <a href="#privacy" onclick="go('privacy');return false">Политику 152-ФЗ</a>.</p>
-    <button onclick="pay()" class="btn b-blue full">Оплатить и открыть личный кабинет</button>
-  </div></div>`;
-}
-
-function pay() {
-  const fio = document.getElementById('bFio').value.trim(), email = document.getElementById('bMail').value.trim();
-  if (!fio || !email) return alert('Пожалуйста, укажите ФИО и Email.');
-  DB.u = { fio, email, course: sel.name, paid: true, prog: 25, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000), bonus: 0 };
-  save(); go('cab');
-}
-
-function certTemplate(u) {
-  return `<div class="box" style="border:2px solid #10b981;"><h3 style="color:#059669;">🎓 Ваш официальный сертификат сформирован и внесен в реестр РФ!</h3>
-    <div id="printCert" class="cert-a4"><div class="cert-frame">
-      <div class="cert-top"><span><strong>ТОРГПУЛЬС</strong> • АКАДЕМИЯ МАРКЕТПЛЕЙСОВ РФ</span><span>Рег. № <strong>${u.cert}</strong></span></div>
-      <div class="cert-h1">СЕРТИФИКАТ</div><div class="cert-sub">О ПРОХОЖДЕНИИ АВТОРСКОГО ПРАКТИКУМА-ТРЕНАЖЕРА</div>
-      <p style="font-size:14px;">Настоящим подтверждается, что</p><div class="cert-fio">${u.fio.toUpperCase()}</div>
-      <p style="font-size:14px;">успешно завершил(а) полный практический курс и сдал(а) итоговую аттестацию<br>по программе <strong>«${u.course}»</strong></p>
-      <div class="cert-skills">Освоенные компетенции: SEO-оптимизация карточек • Юнит-экономика FBO/FBS • Инфографика • Внутренняя реклама</div>
-      <div class="cert-bot">
-        <div>Дата выдачи: <strong>29.11.2026</strong><br><span style="color:#2563eb;font-weight:700;">Проверка: torgpuls.ru/?vid=${u.cert}</span></div>
-        <div style="text-align:center;"><div class="seal">ТОРГПУЛЬС<br>ОФИЦИАЛЬНО<br>РФ • 2026</div><span style="font-size:11px;color:#64748b;">Подпись руководителя</span></div>
-        <svg width="64" height="64" viewBox="0 0 36 36" style="border:2px solid #0f172a;padding:2px;background:#fff;"><path d="M2 2h10v10H2zm2 2v6h6V4zm2 2h2v2H6zm18-4h10v10H24zm2 2v6h6V4zm2 2h2v2h-2zM2 24h10v10H2zm2 2v6h6v-6zm2 2h2v2H6zm12-12h4v4h-4zm6 4h4v4h-4zm-6 6h4v8h-4zm8 2h6v6h-6z" fill="#0f172a"/></svg>
-      </div>
-    </div></div><button onclick="window.print()" class="btn b-blue">Скачать PDF / Распечатать сертификат</button></div>`;
-}
-function renderCab(m = 1, msg = '') {
-  const u = DB.u;
-  if (m > 1 && !u.paid) { msg = '🔒 Модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ в Админке (пароль: 2026).'; m = 1; }
-  const lessons = {
-    1: `<h3>Модуль 1. Устройство кабинетов Ozon Seller и Wildberries</h3><div class="wb-screen"><div class="wb-pills"><span class="act">Товары и цены</span><span>Поставки FBO/FBS</span><span>Аналитика</span><span>Реклама</span></div><p style="font-size:14px;"><strong>Правило тренажера:</strong> Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает логистику WB на 35%.</p></div>`,
-    2: `<h3>Модуль 2. Симулятор юнит-экономики (Автопроверка 3 сек.)</h3><p style="margin:8px 0;"><strong>Задача:</strong> Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>. Введите чистую прибыль:</p><input type="number" id="cAns" placeholder="Введите 860"><button onclick="chkCalc()" class="btn b-blue">Проверить расчет</button>`,
-    3: `<h3>Модуль 3. Алгоритмическая проверка SEO-карточки</h3><p style="margin:8px 0;"><strong>Задача:</strong> Составьте заголовок для худи (25–60 симв., слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>):</p><input id="sAns" placeholder="Худи женское оверсайз теплое с начесом"><button onclick="chkSeo()" class="btn b-blue">Проверить SEO</button>`,
-    4: `<h3>Модуль 4. ИИ-наставник 24/7 + Финальный зачет</h3><div style="background:#eff6ff;padding:14px;border-radius:10px;margin:12px 0;font-size:14px;">🤖 <strong>ИИ-наставник:</strong> По FBO товар хранится на складе маркетплейса (быстрая доставка и выше в поиске). По FBS товар хранится у вас.</div><button onclick="exam()" class="btn b-gold full">Сдать финальный зачет и получить официальный сертификат</button>`
-  };
-  document.getElementById('p-cab').innerHTML = `<div class="w" style="padding:30px 20px;">
-    <div style="background:#070b14;color:#fff;padding:22px;border-radius:16px;margin-bottom:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div><h2>Ученик: ${u.fio}</h2><p style="color:#93c5fd;">Курс: ${u.course} • Прогресс: ${u.prog}%</p></div>
-      <div style="background:rgba(255,255,255,0.1);padding:10px 14px;border-radius:10px;font-size:13px;">Партнерка 10%: <strong>torgpuls.ru/?ref=${u.ref}</strong></div>
-    </div>
-    ${msg ? `<div style="padding:14px;background:#dcfce7;color:#166534;border-radius:10px;margin-bottom:18px;font-weight:600;">${msg}</div>` : ''}${u.cert ? certTemplate(u) : ''}
-    <div class="cab-grid"><div><div class="box"><h3 style="margin-bottom:10px;">Модули обучения</h3>
-      <a href="#m1" onclick="renderCab(1);return false" class="mod-link ${m===1?'on':''}"><span>1. Кабинеты Ozon / WB</span><span>✅</span></a>
-      <a href="#m2" onclick="renderCab(2);return false" class="mod-link ${m===2?'on':(!u.paid?'lock':'')}"><span>2. Юнит-экономика</span><span>${u.paid?'▶':'🔒'}</span></a>
-      <a href="#m3" onclick="renderCab(3);return false" class="mod-link ${m===3?'on':(!u.paid?'lock':'')}"><span>3. SEO-тренажер</span><span>${u.paid?'▶':'🔒'}</span></a>
-      <a href="#m4" onclick="renderCab(4);return false" class="mod-link ${m===4?'on':(!u.paid?'lock':'')}"><span>4. ИИ + Экзамен</span><span>${u.paid?'▶':'🔒'}</span></a>
-    </div><div class="box"><h4>Оцените платформу:</h4><p style="font-size:12px;color:#64748b;margin:4px 0 8px;">Подарим гайд «50 лучших ниш 2026» за отзыв!</p>
-      <button onclick="renderCab(${m},'⭐ Спасибо за 5 звезд! Закрытый гайд уже открыт.')" class="btn btn-sm b-gold">★★★★★ (5)</button>
-      <button onclick="renderCab(${m},'Спасибо! Передали ваше пожелание руководителю.')" class="btn btn-sm b-out">1–4 ★</button>
-    </div></div><div class="box" style="user-select:none;"><div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЗАЩИТА КОНТЕНТА • ${u.email}</div>${lessons[m]}</div></div></div>`;
-}
-// Функции проверки расчетов, SEO, генерации сертификата, панели администратора и правовых документов
-function chkCalc() { /* Проверка расчета прибыли (860 ₽) */ }
-function chkSeo() { /* Проверка SEO-заголовка */ }
-function exam() { /* Выпуск официального сертификата */ }
-function renderAdm() { /* Отрисовка админ-панели и реестра */ }
-function vip() { /* Выдача VIP-доступа и сертификата */ }
-function renderDoc(k) { /* Отрисовка оферты или политики 152-ФЗ */ }
-
-renderHome();
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
