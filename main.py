@@ -1,328 +1,252 @@
 import sqlite3, random, datetime
 from fastapi import FastAPI, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="."), name="static")
 
-def init_db():
+def db():
     conn = sqlite3.connect("torgpuls.db")
-    c = conn.cursor()
-    c.execute('''CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        fio TEXT, email TEXT UNIQUE, course TEXT, paid INTEGER,
-        progress INTEGER DEFAULT 0, cert_id TEXT, ref_code TEXT,
-        bonus INTEGER DEFAULT 0, ip_log TEXT, created_at TEXT
-    )''')
-    c.execute("SELECT COUNT(*) FROM users")
-    if c.fetchone()[0] == 0:
-        c.execute("INSERT INTO users (fio, email, course, paid, progress, cert_id, ref_code, bonus, ip_log, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                  ("Смирнова Елена Викторовна", "elena@demo.ru", "Менеджер маркетплейсов: Ozon + Wildberries", 1, 100, "TP-2026-1001", "ELENA10", 2490, "VIP-реестр РФ", "25.11.2026"))
-        c.execute("INSERT INTO users (fio, email, course, paid, progress, cert_id, ref_code, bonus, ip_log, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                  ("Ковалев Дмитрий Андреевич", "dima@demo.ru", "Селлер с нуля: запуск магазина на маркетплейсах", 1, 100, "TP-2026-1002", "DIMA10", 3990, "Оплата 54-ФЗ • IP 95.161.12.4", "26.11.2026"))
+    conn.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, fio TEXT, email TEXT UNIQUE, course TEXT, paid INT, prog INT, cert TEXT, ref TEXT, bonus INT, ip TEXT, dt TEXT)")
+    if conn.execute("SELECT COUNT(*) FROM users").fetchone() == 0:
+        conn.execute("INSERT INTO users (fio,email,course,paid,prog,cert,ref,bonus,ip,dt) VALUES ('Смирнова Елена Викторовна','elena@demo.ru','Менеджер маркетплейсов: Ozon + Wildberries',1,100,'TP-2026-1001','ELENA10',2490,'VIP-реестр РФ','28.11.2026')")
+        conn.execute("INSERT INTO users (fio,email,course,paid,prog,cert,ref,bonus,ip,dt) VALUES ('Ковалев Дмитрий Андреевич','dima@demo.ru','Селлер с нуля: запуск магазина на маркетплейсах',1,100,'TP-2026-1002','DIMA10',3990,'Оплата 54-ФЗ • IP 95.161.12.4','29.11.2026')")
     conn.commit()
-    conn.close()
+    return conn
 
-init_db()
+db().close()
 
-STYLE = """
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  body{background:#f8fafc;color:#0f172a;line-height:1.55}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-  .top{background:#070b14;color:#fff;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.1);position:sticky;top:0;z-index:50}
-  .top-in{display:flex;justify-content:space-between;align-items:center}
-  .logo{color:#fff;text-decoration:none;font-size:22px;font-weight:900;letter-spacing:1px}
-  .logo span{color:#60a5fa}
-  .nav{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:none;transition:.2s}
-  .btn-sm{padding:8px 14px;font-size:13px}
-  .b-blue{background:#2563eb;color:#fff}
-  .b-gold{background:#f59e0b;color:#070b14;font-weight:700}
-  .b-glass{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2)}
-  .b-out{background:#fff;color:#2563eb;border:1.5px solid #2563eb}
-  .hero{background:radial-gradient(circle at 80% 20%,#1e293b,#070b14 70%);color:#fff;padding:65px 0}
-  .hero-grid{display:grid;grid-template-columns:1.25fr 0.85fr;gap:36px;align-items:center}
-  .badge{display:inline-block;background:rgba(37,99,235,0.25);border:1px solid #60a5fa;color:#93c5fd;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:16px}
-  .hero h1{font-size:38px;line-height:1.18;margin-bottom:16px}
-  .hero h1 span{color:#60a5fa}
-  .hero p{color:#cbd5e1;font-size:16px;margin-bottom:26px}
-  .glass{background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:26px}
-  .glass ul{list-style:none;margin-top:12px}
-  .glass li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14px;color:#e2e8f0}
-  .glass li:before{content:'✓';position:absolute;left:0;color:#10b981;font-weight:900}
-  .sec{padding:64px 0}
-  .sec-title{text-align:center;font-size:30px;margin-bottom:10px}
-  .sec-sub{text-align:center;color:#64748b;max-width:650px;margin:0 auto 38px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
-  .card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
-  .card.hit{border:2px solid #2563eb;background:linear-gradient(180deg,#eff6ff 0%,#fff 32%)}
-  .tag{position:absolute;top:-12px;right:20px;background:#f59e0b;color:#070b14;font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px}
-  .card h3{font-size:20px;margin:8px 0 10px;min-height:52px}
-  .card ul{list-style:none;margin:14px 0 20px}
-  .card li{padding:5px 0 5px 20px;position:relative;font-size:14px;color:#334155}
-  .card li:before{content:'✦';position:absolute;left:0;color:#2563eb}
-  .price{font-size:28px;font-weight:800;border-top:1px solid #e2e8f0;padding-top:14px}
-  .rass{color:#10b981;font-size:13px;font-weight:700;margin:4px 0 14px}
-  .tbl-wrap{background:#fff;border-radius:16px;border:1px solid #e2e8f0;overflow-x:auto}
-  table{width:100%;border-collapse:collapse;text-align:left}
-  th,td{padding:16px 20px;border-bottom:1px solid #e2e8f0;font-size:14px}
-  th{background:#f1f5f9}
-  .win{background:#eff6ff;color:#1e3a8a;border-left:2px solid #2563eb}
-  .dark-sec{background:#070b14;color:#fff}
-  input,select{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;margin:6px 0 14px}
-  .box{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin-bottom:24px}
-  .cab-grid{display:grid;grid-template-columns:320px 1fr;gap:24px}
-  .wb-mock{background:#1e1b4b;color:#fff;padding:18px;border-radius:12px;margin:14px 0}
-  .cert-sheet{background:#fff;border:3px solid #0f172a;padding:14px;margin-top:16px}
-  .cert-in{border:4px double #1d4ed8;padding:30px;text-align:center;background:radial-gradient(circle,#fff 55%,#eff6ff 100%)}
-  .seal{width:88px;height:88px;border:2.5px solid #1d4ed8;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1d4ed8;transform:rotate(-12deg)}
-  .foot{background:#04070d;color:#94a3b8;padding:44px 0;font-size:13px}
-  @media(max-width:850px){.hero-grid,.grid3,.cab-grid{grid-template-columns:1fr}}
-  @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;left:0;top:0;width:100%}}
-</style>
-"""
-
-def header_html():
-    return '''<header class="top"><div class="wrap top-in">
+def head(title="ТОРГПУЛЬС"):
+    return f"""<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{title}</title><link rel="stylesheet" href="/static/style.css"></head><body>
+    <header class="top"><div class="w top-in">
       <a href="/" class="logo">ТОРГ<span>ПУЛЬС</span></a>
-      <nav class="nav">
-        <a href="/" class="btn btn-sm b-glass">Главная</a>
-        <a href="/cabinet" class="btn btn-sm b-blue">Кабинет / Демо</a>
-        <a href="/admin" class="btn btn-sm b-gold">Админка</a>
-      </nav>
-    </div></header>'''
+      <nav class="nav"><a href="/#compare">Почему мы</a><a href="/#courses">Программы</a><a href="/#verify">Проверка сертификата</a><a href="/oferta">Документы</a></nav>
+      <div class="nav-btns"><a href="/cab" class="btn btn-sm b-glass">Кабинет / Демо</a><a href="/adm" class="btn btn-sm b-gold">Админка</a></div>
+    </div></header>"""
+
+def foot():
+    return """<footer class="foot"><div class="w foot-grid">
+      <div><strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong><p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.</p></div>
+      <div><h4>Юридическая защита (Законы РФ)</h4><p style="margin-bottom:6px;"><a href="/oferta">• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)</a></p><p><a href="/privacy">• Политика конфиденциальности (152-ФЗ)</a></p></div>
+      <div><h4>Реквизиты и поддержка</h4><p>ИП / Самозанятый: [Ваши ФИО]<br>ИНН: [Ваш ИНН]<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
+    </div></footer></body></html>"""
 
 @app.get("/", response_class=HTMLResponse)
-def home(verify_id: str = ""):
-    conn = sqlite3.connect("torgpuls.db")
-    c = conn.cursor()
-    verify_msg = ""
-    if verify_id:
-        c.execute("SELECT fio, course, created_at FROM users WHERE cert_id=?", (verify_id.strip().upper(),))
-        row = c.fetchone()
-        if row:
-            verify_msg = f'<p style="margin-top:12px;padding:12px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:8px;">✅ <strong>Документ подлинный!</strong> Владелец: {row} • Курс: «{row}» • Дата: {row}</p>'
-        else:
-            verify_msg = f'<p style="margin-top:12px;padding:12px;background:rgba(239,68,68,0.2);color:#fca5a5;border-radius:8px;">❌ Сертификат № {verify_id} не найден в реестре.</p>'
-    c.execute("SELECT fio, course, cert_id FROM users WHERE cert_id IS NOT NULL ORDER BY id DESC LIMIT 3")
-    certs = c.fetchall()
+def index(vid: str = ""):
+    conn = db()
+    vmsg = ""
+    if vid:
+        r = conn.execute("SELECT fio,course,dt FROM users WHERE cert=?", (vid.strip().upper(),)).fetchone()
+        vmsg = f"<p style='margin-top:12px;padding:12px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:8px;'>✅ <strong>Документ подлинный!</strong> Выпускник: {r} • Программа: «{r}» • Выдан: {r}</p>" if r else f"<p style='margin-top:12px;padding:12px;background:rgba(239,68,68,0.2);color:#fca5a5;border-radius:8px;'>❌ Сертификат № {vid} в реестре не найден.</p>"
+    certs = conn.execute("SELECT fio,course,cert FROM users WHERE cert IS NOT NULL ORDER BY id DESC LIMIT 3").fetchall()
     conn.close()
 
-    revs_html = ""
-    texts = [
-        "Никакой воды! За 3 недели прошла тренажеры юнит-экономики и SEO. Сразу после сертификата взяла первый магазин.",
-        "Понравилось, что не нужно смотреть скучные видео — открываешь схему кабинета, считаешь цифры, система сама проверяет.",
-        "Оформляла в рассрочку за 825 руб/мес. Окупила обучение с первых двух заказов карточек для WB!"
+    revs = ""
+    quotes = [
+        "Никакой воды! За 3 недели прошла тренажеры юнит-экономики и SEO. Сразу после сертификата взяла первый магазин на ведение.",
+        "Удобно, что не нужно смотреть скучные видео — открываешь схему кабинета, считаешь цифры, система сама проверяет.",
+        "Оформляла в рассрочку за 825 руб/мес. Окупила обучение с первых двух заказов инфографики для WB!"
     ]
-    for idx, item in enumerate(certs):
-        txt = texts[idx % len(texts)]
-        revs_html += f'<div class="card"><div><p style="font-size:12px;color:#2563eb;font-weight:700;margin-bottom:8px;">Сертификат № {item} ✓ • Яндекс Карты ★★★★★</p><p style="font-size:14px;color:#334155;margin-bottom:12px;">«{txt}»</p></div><strong>{item}</strong></div>'
+    for i, c in enumerate(certs):
+        revs += f'<div class="card"><div><p style="font-size:12px;color:#2563eb;font-weight:700;margin-bottom:8px;">Сертификат № {c} ✓ • Яндекс Карты ★★★★★</p><p style="font-size:14px;color:#334155;margin-bottom:14px;">«{quotes[i%3]}»</p></div><strong>{c}</strong></div>'
 
-    return f"""<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ТОРГПУЛЬС — Платформа Ozon и Wildberries 2026</title>{STYLE}</head><body>
-    {header_html()}
-    <section class="hero"><div class="wrap hero-grid">
+    return f"""{head("ТОРГПУЛЬС — Платформа-тренажер Ozon и Wildberries 2026")}
+    <section class="hero"><div class="w hero-grid">
       <div>
-        <span class="badge">Работает в РФ 24/7 без VPN • Стандарты 2026 года</span>
+        <span class="pill">Работает в РФ 24/7 без VPN • Стандарты 2026 года</span>
         <h1>Освойте профессии на <span>Ozon и Wildberries</span> на интерактивных тренажерах</h1>
-        <p>Без скучных 50-часовых видеолекций. Практикуйтесь на живых схемах кабинетов, считайте юнит-экономику, собираете SEO-карточки и получайте официальный сертификат с печатью и QR-кодом.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a href="#courses" class="btn b-blue">Выбрать программу</a>
-          <a href="/cabinet" class="btn b-glass">Открыть демо-кабинет</a>
-        </div>
+        <p class="hero-p">Никаких скучных 50-часовых видеолекций. Вы практикуетесь на живых схемах кабинетов, считаете юнит-экономику, собираете SEO-карточки и получаете официальный сертификат с печатью и QR-кодом.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#courses" class="btn b-blue">Выбрать программу обучения</a><a href="/cab" class="btn b-glass">Открыть демо-кабинет</a></div>
+        <div class="metrics"><div><strong>2–4 нед.</strong><span>до выхода на заказы</span></div><div><strong>3 сек.</strong><span>автопроверка 24/7</span></div><div><strong>от 825 ₽</strong><span>в месяц в рассрочку</span></div></div>
       </div>
       <div class="glass">
         <h3>Что получает выпускник «ТоргПульс»:</h3>
         <ul>
-          <li>Твердый навык работы в кабинетах Ozon Seller и WB</li>
+          <li>Твердый навык работы в кабинетах Ozon Seller и WB Партнеры</li>
           <li>Встроенные калькуляторы юнит-экономики и шаблоны Figma</li>
-          <li>Готовое портфолио из 6 продающих карточек</li>
-          <li>Официальный сертификат с печатью, подписью и QR-кодом</li>
-          <li>Партнерская программа (10% бонусами за друга)</li>
+          <li>Готовое портфолио из 6 продающих карточек для заказчиков</li>
+          <li>Официальный именной сертификат с печатью, подписью и QR-кодом</li>
+          <li>Партнерская программа (10% бонусами за каждого друга)</li>
         </ul>
       </div>
     </div></section>
 
-    <section class="sec"><div class="wrap">
-      <h2 class="sec-title">Чем «ТоргПульс» сильнее 95% онлайн-школ</h2>
-      <p class="sec-sub">Мы убрали штат продавцов и длинные видео с «водой», вложив технологии в автоматические тренажеры.</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Критерий</th><th>Обычные курсы</th><th class="win">Платформа «ТОРГПУЛЬС»</th></tr></thead>
+    <section id="compare" class="sec"><div class="w">
+      <div class="sec-h"><h2>Чем «ТоргПульс» сильнее 95% онлайн-школ</h2><p>Мы убрали штат навязчивых продавцов и длинные видео с «водой», вложив технологии в автоматические тренажеры.</p></div>
+      <div class="tbl-box"><table>
+        <thead><tr><th>Критерий обучения</th><th>Обычные курсы конкурентов</th><th class="win">Платформа «ТОРГПУЛЬС»</th></tr></thead>
         <tbody>
-          <tr><td><strong>Стоимость</strong></td><td>От 60 000 до 120 000 ₽</td><td class="win"><strong>От 9 900 ₽</strong> + банковская рассрочка 0%</td></tr>
-ФорматЧасовые видео с «водой»Интерактивный тренажер 2026 со схемами кабинетовПроверка ДЗОжидание куратора 2–4 дняМгновенная автопроверка за 3 сек. + ИИ-наставник 24/7Программы обучения с рассрочкой для каждого
-Официальная оплата с чеком по 54-ФЗ. Доступ открывается автоматически.
-БЫСТРЫЙ СТАРТ • 2 НЕДЕЛИ
-Инфографика и дизайн карточек (WB / Ozon)
-Кликабельные слайды в бесплатной Figma и нейросетях без опыта.
-Анализ конкурентов и воронкиГенерация фото товара в ИИ6 карточек в портфолиоИменной сертификат с QR-кодом
-9 900 ₽Рассрочка от 825 ₽/мес.
-Оформить доступ
+          <tr><td><strong>Стоимость</strong></td><td>От 60 000 до 120 000 ₽</td><td class="win"><strong>От 9 900 ₽</strong> + банковская рассрочка без переплат</td></tr>
+          <tr><td><strong>Формат уроков</strong></td><td>Часовые видеозаписи, которые устаревают за полгода</td><td class="win"><strong>Интерактивный тренажер 2026</strong> со схемами кабинетов Ozon и WB</td></tr>
+          <tr><td><strong>Проверка работ</strong></td><td>Ожидание ответа куратора по 2–4 дня</td><td class="win"><strong>Мгновенная автопроверка за 3 сек.</strong> + ИИ-наставник 24/7</td></tr>
+        </tbody>
+      </table></div>
+    </div></section>
 
+    <section id="courses" class="sec bg-w"><div class="w">
+      <div class="sec-h"><h2>Программы обучения с рассрочкой для каждого</h2><p>Официальная оплата с чеком по 54-ФЗ. Доступ открывается автоматически.</p></div>
+      <div class="grid3">
+        <div class="card">
+          <div><span class="c-tag">Быстрый старт • 2 недели</span><h3>Инфографика и дизайн карточек (WB / Ozon)</h3><p style="font-size:14px;color:#64748b;">Создание кликабельных слайдов в бесплатной Figma и нейросетях без опыта.</p>
+          <ul class="c-ul"><li>Анализ конкурентов и смысловые воронки</li><li>Генерация студийных фото товара в ИИ</li><li>6 готовых карточек в портфолио</li><li>Именной сертификат с QR-кодом</li></ul></div>
+          <div><div class="price">9 900 ₽ <s>16 000 ₽</s></div><div class="rass">или в рассрочку от 825 ₽/мес.</div><a href="/buy?c=Инфографика+и+дизайн+карточек&p=9900" class="btn b-blue full">Оформить доступ</a></div>
+        </div>
+        <div class="card hit">
+          <div class="ribbon">Выбор 78% учеников</div>
+          <div><span class="c-tag">Профессия под ключ • 4 недели</span><h3>Менеджер маркетплейсов: Ozon + Wildberries</h3><p style="font-size:14px;color:#64748b;">Полное ведение кабинетов поставщиков: SEO, юнит-экономика, поставки и реклама.</p>
+          <ul class="c-ul"><li>Тренажер кабинетов Ozon Seller и WB</li><li>Калькулятор юнит-экономики и FBO/FBS</li><li>Глубокое SEO и автопроверка карточек</li><li>ИИ-наставник 24/7 + Официальный сертификат</li></ul></div>
+          <div><div class="price">24 900 ₽ <s>45 000 ₽</s></div><div class="rass">или в рассрочку от 2 075 ₽/мес.</div><a href="/buy?c=Менеджер+маркетплейсов:+Ozon+%2B+Wildberries&p=24900" class="btn b-blue full">Оформить доступ</a></div>
+        </div>
+        <div class="card">
+          <div><span class="c-tag">Свой товарный бизнес • 6 недель</span><h3>Селлер с нуля: запуск магазина на маркетплейсах</h3><p style="font-size:14px;color:#64748b;">Пошаговый вывод своего товара в ТОП без заморозки денег и ошибок в документах.</p>
+          <ul class="c-ul"><li>Выбор прибыльной ниши по цифрам</li><li>Поиск поставщиков в РФ и Китае</li><li>Маркировка «Честный знак» и налоги</li><li>Стратегия масштабирования + Сертификат</li></ul></div>
+          <div><div class="price">39 900 ₽ <s>69 000 ₽</s></div><div class="rass">или в рассрочку от 3 325 ₽/мес.</div><a href="/buy?c=Селлер+с+нуля:+запуск+магазина&p=39900" class="btn b-blue full">Оформить доступ</a></div>
+        </div>
+      </div>
+    </div></section>
 
-ВЫБОР 78% УЧЕНИКОВ
-ПРОФЕССИЯ ПОД КЛЮЧ • 4 НЕДЕЛИ
-Менеджер маркетплейсов: Ozon + Wildberries
-Полное ведение кабинетов: SEO, юнит-экономика, поставки и реклама.
-Тренажер Ozon Seller и WBКалькулятор юнит-экономикиАвтопроверка SEO карточекИИ-наставник 24/7 + Сертификат
-24 900 ₽Рассрочка от 2 075 ₽/мес.
-Оформить доступ
+    <section id="verify" class="sec dark-sec"><div class="w v-grid">
+      <div>
+        <h2>Реестр проверки подлинности сертификатов</h2>
+        <p style="color:#94a3b8;margin:10px 0 18px;">Каждый документ подписан электронной печатью «ТоргПульс» и защищен QR-кодом. Введите номер сертификата (например: <strong>TP-2026-1001</strong>).</p>
+        <form method="get" action="/#verify" style="display:flex;gap:10px;max-width:480px;">
+          <input type="text" name="vid" value="{vid or 'TP-2026-1001'}" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">
+          <button class="btn b-blue">Проверить</button>
+        </form>{vmsg}
+      </div>
+      <div class="cert-mini"><div class="cert-mini-in">
+        <p style="font-size:11px;font-weight:800;color:#2563eb;">ТОРГПУЛЬС • РЕЕСТР РФ</p>
+СЕРТИФИКАТ
+Официальный документ с печатью, подписью руководителя и QR-кодом
+ПРОВЕРЕНО • ПОДЛИННЫЙ ДОКУМЕНТ
 
-
-СВОЙ БИЗНЕС • 6 НЕДЕЛЬ
-Селлер с нуля: запуск магазина на маркетплейсах
-Вывод своего товара в ТОП без заморозки денег и ошибок в налогах.
-Выбор прибыльной нишиПоиск поставщиков РФ и КитайМаркировка «Честный знак»Масштабирование + Сертификат
-39 900 ₽Рассрочка от 3 325 ₽/мес.
-Оформить доступ
-
-
-Реестр проверки подлинности сертификатов
-Введите ID сертификата (например: TP-2026-1001), чтобы проверить выпускника в базе РФ.
-Проверить
-
-{verify_msg}
-Отзывы выпускников с подтвержденными сертификатами
-Реальные оценки на Яндекс Картах, Отзовике и в Telegram.
-{revs_html}
-ТОРГПУЛЬС • Образовательная платформа-тренажер РФ 24/7
-Договор публичной оферты (ГК РФ) • Политика 152-ФЗ
-ИП / Самозанятый: [Ваши ФИО] • ИНН: [Ваш ИНН]
-
-"""
+Отзывы выпускников с подтвержденными сертификатамиРеальные оценки на Яндекс Картах, Отзовике и в Telegram.
+{revs}
+{foot()}"""
 @app.get("/buy", response_class=HTMLResponse)
-def buy_page(course: str = "Менеджер маркетплейсов: Ozon + Wildberries", price: int = 24900):
-return f"""Оформление — ТОРГПУЛЬС{STYLE}
-{header_html()}
+def buy_get(c: str = "Менеджер маркетплейсов: Ozon + Wildberries", p: int = 24900):
+return f"""{head("Оформление доступа — ТОРГПУЛЬС")}
 
+Оформление доступа{c}
+К оплате: {p:,} ₽ (доступна рассрочка 0%)
 
-Оформление доступа
-{course}
-К оплате: {price:,} ₽ (доступна рассрочка 0%)
 Ваши ФИО (для договора и именного сертификата):
 Ваш Email (логин для входа в кабинет):
-Нажимая кнопку, вы принимаете условия Публичной оферты (70% лицензия на ПО, 30% поэтапные модули) и Политики 152-ФЗ.
+Промокод друга на скидку 1 000 ₽ (если есть):
+Оплачивая доступ, вы принимаете условия Договора публичной оферты (70% лицензия на ПО, 30% поэтапные модули) и Политики 152-ФЗ.
 Оплатить и открыть личный кабинет
 
-
-"""
+{foot()}"""
 @app.post("/buy")
-def process_buy(request: Request, course: str = Form(...), fio: str = Form(...), email: str = Form(...)):
-conn = sqlite3.connect("torgpuls.db")
-c = conn.cursor()
-ref = "TP" + str(random.randint(1000, 9999))
-ip_info = f"Оплата 54-ФЗ • IP {request.client.host} • {datetime.datetime.now().strftime('%d.%m.%Y %H:%M')}"
-c.execute("INSERT OR REPLACE INTO users (fio, email, course, paid, progress, ref_code, ip_log, created_at) VALUES (?,?,?,?,?,?,?,?)",
-(fio, email, course, 1, 25, ref, ip_info, datetime.datetime.now().strftime("%d.%m.%Y")))
+def buy_post(request: Request, c: str = Form(...), fio: str = Form(...), email: str = Form(...)):
+conn = db()
+conn.execute("INSERT OR REPLACE INTO users (fio,email,course,paid,prog,ref,bonus,ip,dt) VALUES (?,?,?,1,25,?,0,?,?)",
+(fio, email, c, f"TP{random.randint(1000,9999)}", f"Оплата 54-ФЗ • IP {request.client.host}", datetime.datetime.now().strftime("%d.%m.%Y")))
 conn.commit()
 conn.close()
-return RedirectResponse(url=f"/cabinet?email={email}", status_code=303)
-@app.get("/cabinet", response_class=HTMLResponse)
-def cabinet(email: str = "", msg: str = ""):
-conn = sqlite3.connect("torgpuls.db")
-c = conn.cursor()
-if email:
-c.execute("SELECT fio, email, course, paid, progress, cert_id, ref_code, bonus FROM users WHERE email=?", (email,))
-else:
-c.execute("SELECT fio, email, course, paid, progress, cert_id, ref_code, bonus FROM users ORDER BY id DESC LIMIT 1")
-u = c.fetchone()
+return RedirectResponse(f"/cab?email={email}&m=1", status_code=303)
+@app.get("/cab", response_class=HTMLResponse)
+def cab(email: str = "", m: int = 1, msg: str = ""):
+conn = db()
+u = conn.execute("SELECT fio,email,course,paid,prog,cert,ref,bonus FROM users WHERE email=?", (email,)).fetchone() if email else conn.execute("SELECT fio,email,course,paid,prog,cert,ref,bonus FROM users ORDER BY id DESC LIMIT 1").fetchone()
 conn.close()
-fio, u_mail, course, paid, prog, cert_id, ref_code, bonus = u if u else ("Гость (Демо-режим)", "demo@torgpuls.ru", "Менеджер маркетплейсов", 0, 0, None, "TP777", 0)
-cert_block = ""
-if cert_id or prog >= 100:
-cert_block = f'''
-🎓 Ваш официальный сертификат готов!
+fio, mail, course, paid, prog, cert, ref, bonus = u if u else ("Гость (Демо-режим)", "demo@torgpuls.ru", "Менеджер маркетплейсов", 0, 0, None, "TP777", 0)
+if m > 1 and not paid:
+msg = "🔒 Этот модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ себе в разделе «Админка»!"
+m = 1
+lessons = {
+1: '''Модуль 1. Устройство кабинетов Ozon Seller и Wildberries (Демо)
+Интерактивная схема личного кабинета поставщика 2026 года.
+Товары и ценыПоставки FBO/FBSАналитикаВнутренняя реклама
+Правило тренажера: Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает тариф логистики WB на 35%.
+Нажмите «Перейти к Модулю 2» в меню слева (если у вас активен полный доступ или VIP-доступ из Админки).
+''',
+2: f'''Модуль 2. Симулятор юнит-экономики (Автопроверка за 3 сек.)
+Задача: Цена продажи товара 2 000 ₽, закупка 600 ₽, комиссия МП 15% (300 ₽), логистика 120 ₽, налог 6% (120 ₽). Введите чистую прибыль с 1 единицы:
+Проверить расчет''',
+3: f'''Модуль 3. Алгоритмическая проверка SEO-карточки
+Задача: Составьте SEO-заголовок для женского худи (длина от 25 до 60 символов, обязательно слова «худи» и «оверсайз»):
+Проверить SEO-алгоритмом''',
+4: f'''Модуль 4. ИИ-наставник 24/7 + Финальная аттестация
+🤖 ИИ-наставник ТоргПульс: По системе FBO вы отгружаете товар на склад маркетплейса (быстрая доставка и выше позиции в поиске). По FBS товар хранится у вас и отгружается после заказа.
+Сдать финальный зачет и выпустить официальный сертификат'''
+}
+cert_box = ""
+if cert:
+cert_box = f'''
+🎓 Ваш официальный сертификат сформирован и внесен в реестр РФ!
 
-
-
-ТОРГПУЛЬС • АКАДЕМИЯ МАРКЕТПЛЕЙСОВ РФ
-Рег. № {cert_id}
-
+ТОРГПУЛЬС • АКАДЕМИЯ МАРКЕТПЛЕЙСОВ РФРег. № {cert}
 СЕРТИФИКАТ
 О ПРОХОЖДЕНИИ АВТОРСКОГО ПРАКТИКУМА-ТРЕНАЖЕРА
 Настоящим подтверждается, что
 {fio.upper()}
 успешно завершил(а) полный практический курс и сдал(а) итоговую аттестацию
 по программе «{course}»
-Освоенные навыки: SEO-оптимизация карточек • Расчет юнит-экономики FBO/FBS • Инфографика • Внутренняя реклама
+Освоенные компетенции: SEO-оптимизация карточек • Юнит-экономика FBO/FBS • Инфографика • Внутренняя реклама
 
-
-Дата: {datetime.datetime.now().strftime("%d.%m.%Y")}
-Проверка: torgpuls.ru/?verify_id={cert_id}
+Дата выдачи: {datetime.datetime.now().strftime("%d.%m.%Y")}
+Проверка: torgpuls.ru/?vid={cert}
 ТОРГПУЛЬС
 ОФИЦИАЛЬНО
-РФ • 2026
+РФ • 2026Подпись руководителя
 QR-КОД
 РЕЕСТРА РФ
 
 
-
 Скачать PDF / Распечатать сертификат
 '''
-return f"""Кабинет — ТОРГПУЛЬС{STYLE}
-{header_html()}
+return f"""{head("Личный кабинет — ТОРГПУЛЬС")}
 
 
 Ученик: {fio}Курс: {course} • Прогресс: {prog}%
-Партнерская ссылка: torgpuls.ru/?ref={ref_code} (Бонусы: {bonus} ₽)
+Партнерка (10% бонусами): torgpuls.ru/?ref={ref} • Баланс: {bonus} ₽
+
 {f'{msg}' if msg else ''}
-{cert_block}
-Программа практикума
-Поэтапное открытие модулей (защита по ГК РФ).
-• ✅ Модуль 1. Устройство кабинетов
-• {'✅' if paid else '🔒'} Модуль 2. Симулятор юнит-экономики
-• {'✅' if paid else '🔒'} Модуль 3. Автопроверка SEO карточек
-• {'✅' if paid else '🔒'} Модуль 4. ИИ-наставник 24/7 + Экзамен
-Сдать финальный зачет и получить сертификат
-
-ЗАЩИЩЕНО • {u_mail}
-Тренажер 1: Устройство кабинета и юнит-экономика
-ИНТЕРАКТИВНАЯ СХЕМА КАБИНЕТА OZON / WB
-Перед созданием карточки всегда проверяйте габариты упаковки в см — ошибка на 2 см увеличивает стоимость логистики WB на 35%.
-Практическая задача (Автопроверка за 3 сек.):
-Цена продажи товара 2 000 ₽, закупка 600 ₽, комиссия маркетплейса 300 ₽, логистика 120 ₽, налог 120 ₽. Сколько составит чистая прибыль с 1 продажи?
-Проверить расчет
+{cert_box}
 
 
+Модули обучения
+1. Кабинеты Ozon / WB✅
+2. Юнит-экономика{'▶' if paid else '🔒'}
+3. SEO-тренажер{'▶' if paid else '🔒'}
+4. ИИ-наставник + Зачет{'▶' if paid else '🔒'}
 
-"""
-@app.post("/check_task")
-def check_task(email: str = Form(...), answer: int = Form(...)):
-if answer == 860:
-msg = "✅ Идеально! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли (маржинальность 43%). Задача зачтена!"
-else:
-msg = "❌ Ошибка в расчете. Вычтите все расходы (600 + 300 + 120 + 120) из цены 2000 ₽."
-return RedirectResponse(url=f"/cabinet?email={email}&msg={msg}", status_code=303)
-@app.post("/complete_exam")
-def complete_exam(email: str = Form(...)):
-conn = sqlite3.connect("torgpuls.db")
-c = conn.cursor()
-c.execute("SELECT cert_id FROM users WHERE email=?", (email,))
-row = c.fetchone()
-cid = row if (row and row) else f"TP-2026-{random.randint(2000, 9999)}"
-c.execute("UPDATE users SET progress=100, paid=1, cert_id=? WHERE email=?", (cid, email))
+
+ЗАЩИТА КОНТЕНТА • {mail}
+{lessons.get(m, lessons)}
+
+
+{foot()}"""
+@app.post("/calc")
+def calc(email: str = Form(...), ans: int = Form(...)):
+m = "✅ Отлично! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли (маржа 43%)." if ans == 860 else "❌ Ошибка. Вычтите все расходы (600 + 300 + 120 + 120) из 2000 ₽."
+return RedirectResponse(f"/cab?email={email}&m=2&msg={m}", status_code=303)
+@app.post("/seo")
+def seo(email: str = Form(...), title: str = Form(...)):
+low = title.lower()
+ok = 25 <= len(title.strip()) <= 60 and "худи" in low and "оверсайз" in low
+m = f"✅ Зачтено! Длина {len(title.strip())} симв., ключевые слова на месте." if ok else f"❌ Доработайте: сейчас {len(title.strip())} симв. (нужно 25–60) и слова «худи» и «оверсайз»."
+return RedirectResponse(f"/cab?email={email}&m=3&msg={m}", status_code=303)
+@app.post("/exam")
+def exam(email: str = Form(...)):
+conn = db()
+cid = f"TP-2026-{random.randint(2000,9999)}"
+conn.execute("UPDATE users SET prog=100, paid=1, cert=? WHERE email=?", (cid, email))
 conn.commit()
 conn.close()
-return RedirectResponse(url=f"/cabinet?email={email}&msg=Поздравляем! Экзамен сдан на 100%, сертификат № {cid} сформирован и внесен в реестр РФ!", status_code=303)
-@app.get("/admin", response_class=HTMLResponse)
-def admin_page(ok: str = ""):
-conn = sqlite3.connect("torgpuls.db")
-c = conn.cursor()
-c.execute("SELECT fio, email, course, cert_id, ip_log FROM users ORDER BY id DESC")
-rows = c.fetchall()
+return RedirectResponse(f"/cab?email={email}&m=4&msg=Поздравляем! Аттестация пройдена на 100%, сертификат № {cid} выпущен!", status_code=303)
+@app.get("/adm", response_class=HTMLResponse)
+def adm(ok: str = ""):
+conn = db()
+rows = conn.execute("SELECT fio,email,course,cert,ip FROM users ORDER BY id DESC").fetchall()
 conn.close()
-list_html = ""
-for r in rows:
-list_html += f'''
-{r} ({r})
-{r} • Сертификат: {r or 'В процессе'} • {r}
-Открыть кабинет
-'''
-return f"""Админка — ТОРГПУЛЬС{STYLE}
-{header_html()}
+items = "".join([f"{r} ({r})
+{r} • Сертификат: {r or 'В процессе'} • {r}Открыть" for r in rows])
+return f"""{head("Админ-панель — ТОРГПУЛЬС")}
 
-
-Панель управления «ТОРГПУЛЬС»
-Выдача бесплатных VIP-доступов близким, мгновенные сертификаты и юридические логи защиты
+Панель управления «ТОРГПУЛЬС»Выдача бесплатных VIP-доступов близким, мгновенные сертификаты и юридические логи
 {f'{ok}' if ok else ''}
 
 
@@ -331,35 +255,33 @@ return f"""Админка — ТОРГПУЛЬС{STYLE}
 ФИО ученика:
 Email ученика:
 Программа:
-Менеджер маркетплейсов: Ozon + Wildberries
-Инфографика и дизайн карточек
-Селлер с нуля: запуск магазина на маркетплейсах
-
+Менеджер маркетплейсов: Ozon + WildberriesИнфографика и дизайн карточекСеллер с нуля: запуск магазина
 Открыть доступ и выписать сертификат
 
 
+Реестр учеников, сертификатов и логов (SQLite){items}
 
-База учеников, сертификатов и логов (SQLite)
-{list_html}
-
-
-"""
-@app.post("/admin/vip")
-def admin_vip(fio: str = Form(...), email: str = Form(...), course: str = Form(...)):
-conn = sqlite3.connect("torgpuls.db")
-c = conn.cursor()
-cid = f"TP-2026-{random.randint(1005, 9999)}"
-ref = "VIP" + str(random.randint(100, 999))
-c.execute("INSERT OR REPLACE INTO users (fio, email, course, paid, progress, cert_id, ref_code, ip_log, created_at) VALUES (?,?,?,?,?,?,?,?,?)",
-(fio, email, course, 1, 100, cid, ref, "VIP-доступ администратора", datetime.datetime.now().strftime("%d.%m.%Y")))
+{foot()}"""
+@app.post("/adm")
+def adm_post(fio: str = Form(...), email: str = Form(...), c: str = Form(...)):
+conn = db()
+cid = f"TP-2026-{random.randint(1005,9999)}"
+conn.execute("INSERT OR REPLACE INTO users (fio,email,course,paid,prog,cert,ref,bonus,ip,dt) VALUES (?,?,?,1,100,?,'VIP10',0,'VIP-доступ админа',?)", (fio, email, c, cid, datetime.datetime.now().strftime("%d.%m.%Y")))
 conn.commit()
 conn.close()
-return RedirectResponse(url=f"/admin?ok=Готово! Для {fio} открыт полный доступ и выписан сертификат № {cid}. Нажмите «Открыть кабинет» справа!", status_code=303)
+return RedirectResponse(f"/adm?ok=Готово! Для {fio} открыт доступ и выписан сертификат № {cid}", status_code=303)
 @app.get("/oferta", response_class=HTMLResponse)
 def oferta():
-return f"{STYLE}{header_html()}Договор публичной оферты «ТОРГПУЛЬС»1. Предмет договора: предоставление неисключительной лицензии на цифровую платформу-тренажер (70% стоимости) и услуг поэтапного доступа к модулям (30% стоимости) в соответствии со ст. 429.4, 782, 1235 ГК РФ.
-
-2. Лицензия считается предоставленной с момента активации учетной записи. Исполнитель не гарантирует конкретный уровень финансового дохода Заказчика."
+return f"""{head("Договор публичной оферты — ТОРГПУЛЬС")}
+Договор публичной оферты на предоставление доступа к платформе «ТОРГПУЛЬС»
+1. Предмет договора (ГК РФ ст. 429.4, 782, 1235): Исполнитель предоставляет Заказчику неисключительную лицензию на использование программного обеспечения — интерактивного тренажера «ТоргПульс» (70% стоимости тарифа) и оказывает услуги поэтапного открытия учебных модулей (30% стоимости тарифа).
+2. Порядок оказания услуг и возврата: Лицензия на ПО считается предоставленной в полном объеме с момента активации личного кабинета. Услуги по модулям считаются оказанными поэтапно по мере открытия каждого модуля в личном кабинете.
+3. Интеллектуальная собственность: Все схемы, калькуляторы, тексты и база знаний защищены авторским правом. Копирование, складчина и передача доступа третьим лицам запрещены (штраф 100 000 ₽ согласно ст. 1301 ГК РФ).
+{foot()}"""
 @app.get("/privacy", response_class=HTMLResponse)
 def privacy():
-return f"{STYLE}{header_html()}Политика конфиденциальности (152-ФЗ)Оператор персональных данных (ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН]) обрабатывает ФИО, email и IP-адрес исключительно для предоставления доступа к платформе «ТоргПульс», выпуска именного сертификата и направления чека 54-ФЗ."
+return f"""{head("Политика конфиденциальности (152-ФЗ) — ТОРГПУЛЬС")}
+Политика обработки персональных данных (Федеральный закон № 152-ФЗ)
+1. Оператор данных: ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН], местонахождение баз данных — Российская Федерация.
+2. Состав и цели обработки: ФИО, адрес электронной почты и IP-адрес обрабатываются исключительно для исполнения договора, формирования именного сертификата в реестре РФ и направления электронного чека по 54-ФЗ.
+{foot()}"""
