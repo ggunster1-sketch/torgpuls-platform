@@ -1,4 +1,3 @@
-javascript
 let state = JSON.parse(localStorage.getItem('tp_state') || 'null') || {
   user: { fio: 'Гость (Демо-режим)', email: 'demo@torgpuls.ru', course: 'Менеджер маркетплейсов: Ozon + Wildberries', paid: false, prog: 25, cert: '', ref: 'TP2026' },
   registry: [
@@ -8,19 +7,23 @@ let state = JSON.parse(localStorage.getItem('tp_state') || 'null') || {
 };
 let selectedCourse = { name: 'Менеджер маркетплейсов: Ozon + Wildberries', price: 24900 };
 
-function save() { localStorage.setItem('tp_state', JSON.stringify(state)); }
+function save() {
+  localStorage.setItem('tp_state', JSON.stringify(state));
+}
 
 function showPage(id) {
-  ['home', 'buy', 'cab', 'adm', 'oferta', 'privacy'].forEach(p => {
-    document.getElementById('page-' + p).style.display = (p === id) ? 'block' : 'none';
-  });
+  const pages = ['home', 'buy', 'cab', 'adm', 'oferta', 'privacy'];
+  for (let i = 0; i < pages.length; i++) {
+    const el = document.getElementById('page-' + pages[i]);
+    if (el) el.style.display = (pages[i] === id) ? 'block' : 'none';
+  }
   window.scrollTo(0, 0);
   if (id === 'cab') renderCab();
   if (id === 'adm') renderAdm();
 }
 
 function openBuy(name, price) {
-  selectedCourse = { name, price };
+  selectedCourse = { name: name, price: price };
   document.getElementById('buyCourseName').innerText = name;
   document.getElementById('buyCoursePrice').innerHTML = price.toLocaleString('ru-RU') + ' ₽ <span style="font-size:13px;color:#10b981;">(рассрочка 0%)</span>';
   showPage('buy');
@@ -29,14 +32,17 @@ function openBuy(name, price) {
 function completeBuy() {
   const fio = document.getElementById('buyFio').value.trim();
   const email = document.getElementById('buyEmail').value.trim();
-  if (!fio || !email) { alert('Пожалуйста, укажите ваши ФИО и Email.'); return; }
-  state.user = { fio, email, course: selectedCourse.name, paid: true, prog: 25, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
+  if (!fio || !email) {
+    alert('Пожалуйста, укажите ваши ФИО и Email.');
+    return;
+  }
+  state.user = { fio: fio, email: email, course: selectedCourse.name, paid: true, prog: 25, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
   save();
   showPage('cab');
   showAlert('cabAlert', '✅ Доступ оплачен (чек 54-ФЗ сформирован) и активирован! Все 4 модуля открыты.');
 }
 
-function showAlert(elId, text, isErr = false) {
+function showAlert(elId, text, isErr) {
   const bg = isErr ? '#fee2e2' : '#dcfce7';
   const col = isErr ? '#991b1b' : '#166534';
   document.getElementById(elId).innerHTML = `<div style="padding:14px;background:${bg};color:${col};border-radius:10px;margin-bottom:18px;font-weight:600;">${text}</div>`;
@@ -47,10 +53,12 @@ function renderCab() {
   document.getElementById('cabUserName').innerText = 'Ученик: ' + u.fio;
   document.getElementById('cabCourseInfo').innerText = `Курс: ${u.course} • Прогресс: ${u.prog}%`;
   document.getElementById('cabRefCode').innerText = 'torgpuls.ru/?ref=' + u.ref;
-  [2, 3, 4].forEach(n => {
+
+  for (let n = 2; n <= 4; n++) {
     document.getElementById('lock' + n).innerText = u.paid ? '▶' : '🔒';
     document.getElementById('modBtn' + n).className = u.paid ? 'mod-link' : 'mod-link lock';
-  });
+  }
+
   const cb = document.getElementById('certBlock');
   if (u.cert) {
     cb.style.display = 'block';
@@ -82,7 +90,9 @@ function openModule(n) {
     showAlert('cabAlert', '🔒 Этот модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ себе в разделе «Админка» (пароль: 2026).', true);
     return;
   }
-  [1, 2, 3, 4].forEach(i => document.getElementById('modBtn' + i).classList.toggle('on', i === n));
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('modBtn' + i).classList.toggle('on', i === n);
+  }
   const area = document.getElementById('lessonArea');
   const wm = `<div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЗАЩИТА КОНТЕНТА • ${state.user.email}</div>`;
   if (n === 1) {
@@ -111,7 +121,8 @@ function openModule(n) {
 function checkCalc() {
   const v = Number(document.getElementById('calcAns').value);
   if (v === 860) {
-    state.user.prog = Math.max(state.user.prog, 50); save();
+    state.user.prog = Math.max(state.user.prog, 50);
+    save();
     document.getElementById('cabCourseInfo').innerText = `Курс: ${state.user.course} • Прогресс: ${state.user.prog}%`;
     showAlert('cabAlert', '✅ Идеально! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли (маржа 43%). Переходите к Модулю 3!');
   } else {
@@ -123,7 +134,8 @@ function checkSeo() {
   const t = document.getElementById('seoAns').value.trim();
   const low = t.toLowerCase();
   if (t.length >= 25 && t.length <= 60 && low.includes('худи') && low.includes('оверсайз')) {
-    state.user.prog = Math.max(state.user.prog, 75); save();
+    state.user.prog = Math.max(state.user.prog, 75);
+    save();
     document.getElementById('cabCourseInfo').innerText = `Курс: ${state.user.course} • Прогресс: ${state.user.prog}%`;
     showAlert('cabAlert', `✅ Алгоритм зачел карточку! Длина ${t.length} симв., ключевые слова на месте. Переходите к Модулю 4!`);
   } else {
@@ -153,8 +165,8 @@ function verifyCert() {
   const found = state.registry.find(r => r.cert === id);
   const el = document.getElementById('verifyResult');
   if (found) {
-el.innerHTML = <p style="margin-top:12px;padding:12px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:8px;">✅ <strong>Документ подлинный!</strong> Выпускник: ${found.fio} • Программа: «${found.course}» • Выдан: ${found.dt}</p>;
-} else {
+    el.innerHTML = `<p style="margin-top:12px;padding:12px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:8px;">✅ <strong>Документ подлинный!</strong> Выпускник: ${found.fio} • Программа: «${found.course}» • Выдан: ${found.dt}</p>`;
+  } else {
 el.innerHTML = <p style="margin-top:12px;padding:12px;background:rgba(239,68,68,0.2);color:#fca5a5;border-radius:8px;">❌ Сертификат № ${id} в реестре не найден.</p>;
 }
 }
@@ -164,15 +176,22 @@ document.getElementById('admRegistry').innerHTML = state.registry.map(r =>
 ).join('');
 }
 function issueVip() {
-if (document.getElementById('admPwd').value !== '2026') { showAlert('admAlert', '❌ Неверный пароль администратора!', true); return; }
+if (document.getElementById('admPwd').value !== '2026') {
+showAlert('admAlert', '❌ Неверный пароль администратора!', true);
+return;
+}
 const fio = document.getElementById('admFio').value.trim();
 const email = document.getElementById('admEmail').value.trim();
 const course = document.getElementById('admCourse').value;
-if (!fio || !email) { alert('Введите ФИО и Email ученика'); return; }
+if (!fio || !email) {
+alert('Введите ФИО и Email ученика');
+return;
+}
 const cid = 'TP-2026-' + Math.floor(1005 + Math.random() * 8990);
-state.user = { fio, email, course, paid: true, prog: 100, cert: cid, ref: 'VIP' + Math.floor(100 + Math.random() * 899) };
-state.registry.unshift({ cert: cid, fio, course, dt: '29.11.2026' });
+state.user = { fio: fio, email: email, course: course, paid: true, prog: 100, cert: cid, ref: 'VIP' + Math.floor(100 + Math.random() * 899) };
+state.registry.unshift({ cert: cid, fio: fio, course: course, dt: '29.11.2026' });
 save();
 renderAdm();
 showAlert('admAlert', ✅ Готово! Для ${fio} открыт полный VIP-доступ и выписан сертификат № ${cid}. Нажмите «Кабинет / Демо» в шапке, чтобы увидеть его!);
 }
+showPage('home');
