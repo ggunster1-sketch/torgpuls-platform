@@ -5,180 +5,216 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ТОРГПУЛЬС — Платформа-тренажер Ozon и Wildberries 2026</title>
   <link rel="stylesheet" href="style.css">
+  <style>.page { display: none; } .page.active { display: block; }</style>
 </head>
 <body>
   <header class="top">
     <div class="w top-in">
-      <a href="#home" onclick="showPage('home')" class="logo">ТОРГ<span>ПУЛЬС</span></a>
+      <a href="#home" onclick="go('home');return false" class="logo">ТОРГ<span>ПУЛЬС</span></a>
       <nav class="nav">
-        <a href="#compare" onclick="showPage('home')">Почему мы</a>
-        <a href="#courses" onclick="showPage('home')">Программы</a>
-        <a href="#verify" onclick="showPage('home')">Проверка сертификата</a>
-        <a href="#oferta" onclick="showPage('oferta')">Документы</a>
+        <a href="#compare" onclick="go('home')">Почему мы</a>
+        <a href="#courses" onclick="go('home')">Программы</a>
+        <a href="#verify" onclick="go('home')">Проверка сертификата</a>
+        <a href="#oferta" onclick="go('oferta');return false">Документы</a>
       </nav>
       <div class="nav-btns">
-        <button onclick="showPage('cab')" class="btn btn-sm b-glass">Кабинет / Демо</button>
-        <button onclick="showPage('adm')" class="btn btn-sm b-gold">Админка</button>
+        <button onclick="go('cab')" class="btn btn-sm b-glass">Кабинет / Демо</button>
+        <button onclick="go('adm')" class="btn btn-sm b-gold">Админка</button>
       </div>
     </div>
   </header>
 
-  <!-- ГЛАВНАЯ СТРАНИЦА -->
-  <main id="page-home">
-    <section class="hero">
-      <div class="w hero-grid">
-        <div>
-          <span class="pill">Работает в РФ 24/7 без VPN • Стандарты 2026 года</span>
-          <h1>Освойте профессии на <span>Ozon и Wildberries</span> на интерактивных тренажерах</h1>
-          <p class="hero-p">Никаких скучных 50-часовых видеолекций. Вы практикуетесь на живых схемах кабинетов, считаете юнит-экономику, собираете SEO-карточки и получаете официальный сертификат с печатью и QR-кодом.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="#courses" class="btn b-blue">Выбрать программу обучения</a>
-            <button onclick="showPage('cab')" class="btn b-glass">Открыть демо-кабинет</button>
-          </div>
-          <div class="metrics">
-            <div><strong>2–4 нед.</strong><span>до выхода на заказы</span></div>
-            <div><strong>3 сек.</strong><span>автопроверка 24/7</span></div>
-            <div><strong>от 825 ₽</strong><span>в месяц в рассрочку</span></div>
-          </div>
-        </div>
-        <div class="glass">
-          <h3>Что получает выпускник «ТоргПульс»:</h3>
-          <ul>
-            <li>Твердый навык работы в кабинетах Ozon Seller и WB Партнеры</li>
-            <li>Встроенные калькуляторы юнит-экономики и шаблоны Figma</li>
-            <li>Готовое портфолио из 6 продающих карточек для заказчиков</li>
-            <li>Официальный именной сертификат с печатью, подписью и QR-кодом</li>
-            <li>Партнерская программа (10% бонусами за каждого друга)</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <div id="p-home" class="page active"></div>
+  <div id="p-buy" class="page"></div>
+  <div id="p-cab" class="page"></div>
+  <div id="p-adm" class="page"></div>
+  <div id="p-oferta" class="page"></div>
+  <div id="p-privacy" class="page"></div>
 
-    <section id="compare" class="sec">
-      <div class="w">
-        <div class="sec-h"><h2>Чем «ТоргПульс» сильнее 95% онлайн-школ</h2><p>Мы убрали штат навязчивых продавцов и длинные видео с «водой», вложив технологии в автоматические тренажеры.</p></div>
-        <div class="tbl-box">
-          <table>
-            <thead><tr><th>Критерий обучения</th><th>Обычные курсы конкурентов</th><th class="win">Платформа «ТОРГПУЛЬС»</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Стоимость</strong></td><td>От 60 000 до 120 000 ₽</td><td class="win"><strong>От 9 900 ₽</strong> + банковская рассрочка без переплат</td></tr>
-              <tr><td><strong>Формат уроков</strong></td><td>Часовые видеозаписи, которые устаревают за полгода</td><td class="win"><strong>Интерактивный тренажер 2026</strong> со схемами кабинетов Ozon и WB</td></tr>
-              <tr><td><strong>Проверка работ</strong></td><td>Ожидание ответа куратора по 2–4 дня</td><td class="win"><strong>Мгновенная автопроверка за 3 сек.</strong> + ИИ-наставник 24/7</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="courses" class="sec bg-w">
-      <div class="w">
-        <div class="sec-h"><h2>Программы обучения с рассрочкой для каждого</h2><p>Официальная оплата с чеком по 54-ФЗ. Доступ открывается автоматически.</p></div>
-        <div class="grid3">
-          <div class="card">
-            <div><span class="c-tag">Быстрый старт • 2 недели</span><h3>Инфографика и дизайн карточек (WB / Ozon)</h3><p style="font-size:14px;color:#64748b;">Создание кликабельных слайдов в бесплатной Figma и нейросетях без опыта.</p>
-            <ul class="c-ul"><li>Анализ конкурентов и смысловые воронки</li><li>Генерация студийных фото товара в ИИ</li><li>6 готовых карточек в портфолио</li><li>Именной сертификат с QR-кодом</li></ul></div>
-            <div><div class="price">9 900 ₽ <s>16 000 ₽</s></div><div class="rass">или в рассрочку от 825 ₽/мес.</div><button onclick="openBuy('Инфографика и дизайн карточек (WB / Ozon)', 9900)" class="btn b-blue full">Оформить доступ</button></div>
-          </div>
-          <div class="card hit">
-            <div class="ribbon">Выбор 78% учеников</div>
-            <div><span class="c-tag">Профессия под ключ • 4 недели</span><h3>Менеджер маркетплейсов: Ozon + Wildberries</h3><p style="font-size:14px;color:#64748b;">Полное ведение кабинетов поставщиков: SEO, юнит-экономика, поставки и реклама.</p>
-            <ul class="c-ul"><li>Тренажер кабинетов Ozon Seller и WB</li><li>Калькулятор юнит-экономики и FBO/FBS</li><li>Глубокое SEO и автопроверка карточек</li><li>ИИ-наставник 24/7 + Официальный сертификат</li></ul></div>
-            <div><div class="price">24 900 ₽ <s>45 000 ₽</s></div><div class="rass">или в рассрочку от 2 075 ₽/мес.</div><button onclick="openBuy('Менеджер маркетплейсов: Ozon + Wildberries', 24900)" class="btn b-blue full">Оформить доступ</button></div>
-          </div>
-          <div class="card">
-            <div><span class="c-tag">Свой товарный бизнес • 6 недель</span><h3>Селлер с нуля: запуск магазина на маркетплейсах</h3><p style="font-size:14px;color:#64748b;">Пошаговый вывод своего товара в ТОП без заморозки денег и ошибок в документах.</p>
-            <ul class="c-ul"><li>Выбор прибыльной ниши по цифрам</li><li>Поиск поставщиков в РФ и Китае</li><li>Маркировка «Честный знак» и налоги</li><li>Стратегия масштабирования + Сертификат</li></ul></div>
-            <div><div class="price">39 900 ₽ <s>69 000 ₽</s></div><div class="rass">или в рассрочку от 3 325 ₽/мес.</div><button onclick="openBuy('Селлер с нуля: запуск магазина на маркетплейсах', 39900)" class="btn b-blue full">Оформить доступ</button></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="verify" class="sec dark-sec">
-      <div class="w v-grid">
-        <div>
-          <h2>Реестр проверки подлинности сертификатов</h2>
-          <p style="color:#94a3b8;margin:10px 0 18px;">Каждый документ подписан электронной печатью «ТоргПульс» и защищен QR-кодом. Введите номер сертификата (например: <strong>TP-2026-1001</strong>).</p>
-          <div style="display:flex;gap:10px;max-width:480px;">
-            <input type="text" id="verifyInput" value="TP-2026-1001" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">
-            <button onclick="verifyCert()" class="btn b-blue">Проверить</button>
-          </div>
-          <div id="verifyResult"></div>
-        </div>
-        <div class="cert-mini"><div class="cert-mini-in">
-          <p style="font-size:11px;font-weight:800;color:#2563eb;">ТОРГПУЛЬС • РЕЕСТР РФ</p>
-          <h3 style="font-size:22px;letter-spacing:2px;margin:6px 0;">СЕРТИФИКАТ</h3>
-          <p style="font-size:13px;color:#475569;">Официальный документ с печатью, подписью руководителя и QR-кодом</p>
-          <span style="display:inline-block;margin-top:10px;padding:4px 12px;border:1.5px solid #10b981;color:#059669;font-size:11px;font-weight:800;border-radius:6px;">ПРОВЕРЕНО • ПОДЛИННЫЙ ДОКУМЕНТ</span>
-        </div></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ОФОРМЛЕНИЕ ДОСТУПА -->
-  <section id="page-buy" class="w" style="display:none;max-width:500px;padding:50px 20px;">
-    <div class="box">
-      <h2>Оформление доступа</h2>
-      <p id="buyCourseName" style="color:#2563eb;font-weight:700;margin:6px 0;"></p>
-      <h3 id="buyCoursePrice" style="font-size:24px;margin-bottom:16px;"></h3>
-      <label>Ваши ФИО (для договора и именного сертификата):</label>
-      <input type="text" id="buyFio" placeholder="Иванова Анна Сергеевна">
-      <label>Ваш Email (логин для входа в кабинет):</label>
-      <input type="email" id="buyEmail" placeholder="anna@mail.ru">
-      <label>Промокод друга на скидку 1 000 ₽ (если есть):</label>
-      <input type="text" id="buyPromo" placeholder="Например: ELENA10">
-      <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Оплачивая доступ, вы принимаете условия <a href="#oferta" onclick="showPage('oferta')">Публичной оферты</a> (70% лицензия на ПО, 30% поэтапные модули) и <a href="#privacy" onclick="showPage('privacy')">Политики 152-ФЗ</a>.</p>
-      <button onclick="completeBuy()" class="btn b-blue full">Оплатить и открыть личный кабинет</button>
+  <footer class="foot">
+    <div class="w foot-grid">
+      <div><strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong><p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.</p></div>
+      <div><h4>Юридическая защита (Законы РФ)</h4><p style="margin-bottom:6px;"><a href="#oferta" onclick="go('oferta');return false">• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)</a></p><p><a href="#privacy" onclick="go('privacy');return false">• Политика конфиденциальности (152-ФЗ)</a></p></div>
+      <div><h4>Реквизиты и поддержка</h4><p>ИП / Самозанятый: [Ваши ФИО]<br>ИНН: [Ваш ИНН]<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
     </div>
-  </section>
-
-  <!-- ЛИЧНЫЙ КАБИНЕТ -->
-  <section id="page-cab" class="w" style="display:none;padding:30px 20px;">
-    <div style="background:#070b14;color:#fff;padding:24px;border-radius:16px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
-      <div><h2 id="cabUserName">Ученик: Гость (Демо)</h2><p id="cabCourseInfo" style="color:#93c5fd;font-size:14px;">Курс: Менеджер маркетплейсов • Прогресс: 25%</p></div>
-      <div style="background:rgba(255,255,255,0.1);padding:10px 16px;border-radius:10px;font-size:13px;">Партнерка (10% бонусами): <strong id="cabRefCode">torgpuls.ru/?ref=TP2026</strong></div>
+  </footer>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТОРГПУЛЬС — Платформа-тренажер Ozon и Wildberries 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <style>.page { display: none; } .page.active { display: block; }</style>
+</head>
+<body>
+  <header class="top">
+    <div class="w top-in">
+      <a href="#home" onclick="go('home');return false" class="logo">ТОРГ<span>ПУЛЬС</span></a>
+      <nav class="nav">
+        <a href="#compare" onclick="go('home')">Почему мы</a>
+        <a href="#courses" onclick="go('home')">Программы</a>
+        <a href="#verify" onclick="go('home')">Проверка сертификата</a>
+        <a href="#oferta" onclick="go('oferta');return false">Документы</a>
+      </nav>
+      <div class="nav-btns">
+        <button onclick="go('cab')" class="btn btn-sm b-glass">Кабинет / Демо</button>
+        <button onclick="go('adm')" class="btn btn-sm b-gold">Админка</button>
+      </div>
     </div>
-    <div id="cabAlert"></div>
-    <div id="certBlock" style="display:none;" class="box"></div>
-    <div class="cab-grid">
+  </header>
+
+  <div id="p-home" class="page active"></div>
+  <div id="p-buy" class="page"></div>
+  <div id="p-cab" class="page"></div>
+  <div id="p-adm" class="page"></div>
+  <div id="p-oferta" class="page"></div>
+  <div id="p-privacy" class="page"></div>
+
+  <footer class="foot">
+    <div class="w foot-grid">
+      <div><strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong><p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.</p></div>
+      <div><h4>Юридическая защита (Законы РФ)</h4><p style="margin-bottom:6px;"><a href="#oferta" onclick="go('oferta');return false">• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)</a></p><p><a href="#privacy" onclick="go('privacy');return false">• Политика конфиденциальности (152-ФЗ)</a></p></div>
+      <div><h4>Реквизиты и поддержка</h4><p>ИП / Самозанятый: [Ваши ФИО]<br>ИНН: [Ваш ИНН]<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
+    </div>
+  </footer>
+<script>
+const DB = JSON.parse(localStorage.getItem('tp_db') || 'null') || {
+  u: { fio: 'Гость (Демо)', email: 'demo@torgpuls.ru', course: 'Менеджер маркетплейсов: Ozon + Wildberries', paid: false, prog: 25, cert: '', ref: 'TP2026' },
+  reg: [
+    { cert: 'TP-2026-1001', fio: 'Смирнова Елена Викторовна', course: 'Менеджер маркетплейсов: Ozon + Wildberries', dt: '28.11.2026' },
+    { cert: 'TP-2026-1002', fio: 'Ковалев Дмитрий Андреевич', course: 'Селлер с нуля: запуск магазина', dt: '29.11.2026' }
+  ]
+};
+let sel = { name: 'Менеджер маркетплейсов: Ozon + Wildberries', price: 24900 };
+const save = () => localStorage.setItem('tp_db', JSON.stringify(DB));
+
+function go(id) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.getElementById('p-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'home') renderHome();
+  if (id === 'buy') renderBuy();
+  if (id === 'cab') renderCab();
+  if (id === 'adm') renderAdm();
+  if (id === 'oferta' || id === 'privacy') renderDoc(id);
+}
+
+function renderHome() {
+  document.getElementById('p-home').innerHTML = `
+    <section class="hero"><div class="w hero-grid">
       <div>
-        <div class="box">
-          <h3 style="margin-bottom:12px;">Модули обучения</h3>
-          <a href="#m1" onclick="openModule(1)" id="modBtn1" class="mod-link on"><span>1. Кабинеты Ozon / WB</span><span>✅</span></a>
-2. Юнит-экономика🔒
-3. SEO-тренажер🔒
-4. ИИ-наставник + Зачет🔒
+        <span class="pill">Работает в РФ 24/7 без VPN • Стандарты 2026 года</span>
+        <h1>Освойте профессии на <span>Ozon и Wildberries</span> на интерактивных тренажерах</h1>
+        <p class="hero-p">Никаких скучных 50-часовых видеолекций. Живые схемы кабинетов, калькулятор юнит-экономики, SEO и официальный сертификат с печатью.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#courses" class="btn b-blue">Выбрать программу</a><button onclick="go('cab')" class="btn b-glass">Открыть демо-кабинет</button></div>
+      </div>
+      <div class="glass"><h3>Что получает выпускник:</h3><ul><li>Навык работы в Ozon Seller и WB Партнеры</li><li>Калькулятор юнит-экономики и шаблоны Figma</li><li>Именной сертификат с печатью и QR-кодом</li></ul></div>
+    </div></section>
+    <section id="courses" class="sec bg-w"><div class="w">
+      <div class="sec-h"><h2>Программы обучения с рассрочкой</h2><p>Официальная оплата с чеком по 54-ФЗ.</p></div>
+      <div class="grid3">
+        <div class="card"><div><span class="c-tag">2 недели</span><h3>Инфографика карточек</h3></div><div><div class="price">9 900 ₽</div><div class="rass">от 825 ₽/мес.</div><button onclick="sel={name:'Инфографика карточек',price:9900};go('buy')" class="btn b-blue full">Оформить доступ</button></div></div>
+        <div class="card hit"><div class="ribbon">ХИТ</div><div><span class="c-tag">4 недели</span><h3>Менеджер Ozon + WB</h3></div><div><div class="price">24 900 ₽</div><div class="rass">от 2 075 ₽/мес.</div><button onclick="sel={name:'Менеджер Ozon + WB',price:24900};go('buy')" class="btn b-blue full">Оформить доступ</button></div></div>
+        <div class="card"><div><span class="c-tag">6 недель</span><h3>Селлер с нуля</h3></div><div><div class="price">39 900 ₽</div><div class="rass">от 3 325 ₽/мес.</div><button onclick="sel={name:'Селлер с нуля',price:39900};go('buy')" class="btn b-blue full">Оформить доступ</button></div></div>
+      </div>
+    </div></section>
+    <section id="verify" class="sec dark-sec"><div class="w">
+      <h2>Реестр проверки сертификатов РФ</h2>
+      <div style="display:flex;gap:10px;max-width:460px;margin-top:14px;"><input id="vIn" value="TP-2026-1001" style="margin:0;"><button onclick="checkCert()" class="btn b-blue">Проверить</button></div>
+      <div id="vOut"></div>
+    </div></section>`;
+}
+function checkCert() {
+  const id = document.getElementById('vIn').value.trim().toUpperCase();
+  const f = DB.reg.find(r => r.cert === id);
+  document.getElementById('vOut').innerHTML = f
+    ? `<p style="margin-top:12px;color:#6ee7b7;font-weight:700;">✅ Подлинный документ! Владелец: ${f.fio} • Курс: «${f.course}» • Выдан: ${f.dt}</p>`
+    : `<p style="margin-top:12px;color:#fca5a5;font-weight:700;">❌ Номер ${id} в реестре не найден.</p>`;
+}
 
+function renderBuy() {
+  document.getElementById('p-buy').innerHTML = `<div class="w" style="max-width:480px;padding:40px 20px;"><div class="box">
+    <h2>Оформление: ${sel.name}</h2><h3 style="color:#2563eb;margin:8px 0 16px;">К оплате: ${sel.price.toLocaleString('ru-RU')} ₽</h3>
+    <label>Ваши ФИО (для сертификата):</label><input id="bFio" placeholder="Иванова Анна Сергеевна">
+    <label>Ваш Email:</label><input id="bMail" type="email" placeholder="anna@mail.ru">
+    <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Принимаю условия <a href="#oferta" onclick="go('oferta');return false">Оферты</a> и <a href="#privacy" onclick="go('privacy');return false">152-ФЗ</a>.</p>
+    <button onclick="pay()" class="btn b-blue full">Оплатить и открыть кабинет</button>
+  </div></div>`;
+}
 
-Оцените платформу:
-Подарим закрытый гайд «50 лучших ниш 2026» за отзыв!
-★★★★★ (5)
-1–4 ★
+function pay() {
+  const fio = document.getElementById('bFio').value.trim();
+  const email = document.getElementById('bMail').value.trim();
+  if (!fio || !email) return alert('Введите ФИО и Email');
+  DB.u = { fio, email, course: sel.name, paid: true, prog: 25, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
+  save(); go('cab');
+}
 
+function renderCab(m = 1, msg = '') {
+  const u = DB.u;
+  if (m > 1 && !u.paid) { msg = '🔒 Модуль закрыт. Оформите доступ или выдайте VIP в Админке (пароль: 2026).'; m = 1; }
+  const lessons = {
+    1: `<h3>Модуль 1. Кабинеты Ozon и Wildberries</h3><div class="wb-screen"><p><strong>Правило:</strong> Всегда проверяйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает логистику WB на 35%.</p></div>`,
+    2: `<h3>Модуль 2. Юнит-экономика</h3><p style="margin:8px 0;">Цена 2 000 ₽, закупка 600 ₽, комиссия 300 ₽, логистика 120 ₽, налог 120 ₽. Введите чистую прибыль:</p><input type="number" id="cAns" placeholder="Введите 860"><button onclick="chkCalc()" class="btn b-blue">Проверить</button>`,
+    3: `<h3>Модуль 3. SEO-карточка</h3><p style="margin:8px 0;">Заголовок для худи (25–60 симв., слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>):</p><input id="sAns" placeholder="Худи женское оверсайз теплое с начесом"><button onclick="chkSeo()" class="btn b-blue">Проверить SEO</button>`,
+    4: `<h3>Модуль 4. ИИ-наставник + Экзамен</h3><div style="background:#eff6ff;padding:14px;border-radius:10px;margin:12px 0;">🤖 <strong>ИИ:</strong> FBO — хранение на складе МП (быстрее доставка), FBS — хранение у вас.</div><button onclick="exam()" class="btn b-gold full">Сдать зачет и получить сертификат</button>`
+  };
+  const certHtml = u.cert ? `<div class="box" style="border:2px solid #10b981;"><h3 style="color:#059669;">🎓 Ваш сертификат готов!</h3><div id="printCert" class="cert-a4"><div class="cert-frame"><div class="cert-top"><span>ТОРГПУЛЬС • РФ</span><span>№ <strong>${u.cert}</strong></span></div><div class="cert-h1">СЕРТИФИКАТ</div><div class="cert-fio">${u.fio.toUpperCase()}</div><p>Успешно завершил(а) курс <strong>«${u.course}»</strong></p><div class="cert-bot"><span>29.11.2026</span><div class="seal">ТОРГПУЛЬС<br>РФ • 2026</div><span>QR-КОД</span></div></div></div><button onclick="window.print()" class="btn b-blue">Скачать PDF / Печать</button></div>` : '';
+  document.getElementById('p-cab').innerHTML = `<div class="w" style="padding:30px 20px;">
+    <div style="background:#070b14;color:#fff;padding:22px;border-radius:16px;margin-bottom:20px;"><h2>Ученик: ${u.fio}</h2><p style="color:#93c5fd;">${u.course} • Прогресс: ${u.prog}% • Реф. код: ${u.ref}</p></div>
+    ${msg ? `<div style="padding:14px;background:#dcfce7;color:#166534;border-radius:10px;margin-bottom:18px;font-weight:600;">${msg}</div>` : ''}${certHtml}
+    <div class="cab-grid"><div class="box"><h3 style="margin-bottom:10px;">Уроки</h3>
+      <a href="#m1" onclick="renderCab(1);return false" class="mod-link ${m===1?'on':''}"><span>1. Кабинеты Ozon / WB</span><span>✅</span></a>
+      <a href="#m2" onclick="renderCab(2);return false" class="mod-link ${m===2?'on':(!u.paid?'lock':'')}"><span>2. Юнит-экономика</span><span>${u.paid?'▶':'🔒'}</span></a>
+      <a href="#m3" onclick="renderCab(3);return false" class="mod-link ${m===3?'on':(!u.paid?'lock':'')}"><span>3. SEO-тренажер</span><span>${u.paid?'▶':'🔒'}</span></a>
+      <a href="#m4" onclick="renderCab(4);return false" class="mod-link ${m===4?'on':(!u.paid?'lock':'')}"><span>4. ИИ + Экзамен</span><span>${u.paid?'▶':'🔒'}</span></a>
+    </div><div class="box">${lessons[m]}</div></div></div>`;
+}
+function chkCalc() {
+  if (Number(document.getElementById('cAns').value) === 860) { DB.u.prog = Math.max(DB.u.prog, 50); save(); renderCab(2, '✅ Верно! Чистая прибыль 860 ₽.'); }
+  else renderCab(2, '❌ Ошибка: вычтите 600 + 300 + 120 + 120 из 2000 ₽.');
+}
 
+function chkSeo() {
+  const t = document.getElementById('sAns').value.trim(), l = t.toLowerCase();
+  if (t.length >= 25 && t.length <= 60 && l.includes('худи') && l.includes('оверсайз')) { DB.u.prog = Math.max(DB.u.prog, 75); save(); renderCab(3, '✅ SEO-заголовок зачтен!'); }
+  else renderCab(3, '❌ Нужно 25–60 символов и слова «худи» и «оверсайз».');
+}
 
+function exam() {
+  if (!DB.u.cert) { const id = 'TP-2026-' + Math.floor(2000 + Math.random() * 7999); DB.u.cert = id; DB.u.prog = 100; DB.reg.unshift({ cert: id, fio: DB.u.fio, course: DB.u.course, dt: '29.11.2026' }); save(); }
+  renderCab(4, '🎉 Поздравляем! Официальный сертификат выпущен!');
+}
 
-Закрытая панель управления «ТОРГПУЛЬС»
-Выдача VIP-доступов близким, мгновенные сертификаты и юридические логи
-Выдать VIP-доступ + Сертификат
-Для сестры, родственников или первых 3 участников фокус-группы.
-Пароль администратора (по умолчанию: 2026):
-ФИО ученика:
-Email ученика:
-Программа:
-Менеджер маркетплейсов: Ozon + WildberriesИнфографика и дизайн карточек (WB / Ozon)Селлер с нуля: запуск магазина на маркетплейсах
-Открыть доступ и выписать сертификат
+function renderAdm(msg = '') {
+  const list = DB.reg.map(r => `<div style="padding:10px 0;border-bottom:1px solid #e2e8f0;"><strong>${r.fio}</strong> • ${r.course} • <strong style="color:#2563eb;">${r.cert}</strong></div>`).join('');
+  document.getElementById('p-adm').innerHTML = `<div class="w" style="padding:30px 20px;"><div class="cab-grid">
+    <div class="box"><h3>Выдать VIP-доступ + Сертификат</h3>${msg ? `<p style="color:#10b981;font-weight:700;margin:8px 0;">${msg}</p>` : ''}
+      <input id="aPwd" type="password" value="2026" placeholder="Пароль (2026)"><input id="aFio" placeholder="ФИО ученика"><input id="aMail" placeholder="Email ученика">
+      <select id="aC"><option>Менеджер Ozon + WB</option><option>Инфографика карточек</option><option>Селлер с нуля</option></select>
+      <button onclick="vip()" class="btn b-gold full">Выдать доступ и сертификат</button>
+    </div><div class="box"><h3>Реестр сертификатов</h3>${list}</div>
+  </div></div>`;
+}
 
-Реестр учеников и сертификатов
-Договор публичной оферты «ТОРГПУЛЬС»
-1. Предмет договора (ГК РФ ст. 429.4, 782, 1235): Исполнитель предоставляет Заказчику неисключительную лицензию на использование ПО-тренажера «ТоргПульс» (70% стоимости тарифа) и оказывает услуги поэтапного открытия модулей (30% стоимости тарифа).
-2. Порядок оказания услуг: Лицензия на ПО считается предоставленной с момента активации личного кабинета. Услуги по модулям считаются оказанными поэтапно по мере открытия каждого модуля.
-3. Интеллектуальная собственность: Схемы, калькуляторы и база знаний защищены авторским правом. Копирование и складчина запрещены (штраф 100 000 ₽ по ст. 1301 ГК РФ).
-Политика конфиденциальности (152-ФЗ)
-1. Оператор данных: ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН]. Серверы и базы данных размещены на территории Российской Федерации.
-2. Цели обработки: ФИО, email и IP-адрес используются исключительно для исполнения договора, выпуска именного сертификата в реестре РФ и отправки чека 54-ФЗ.
-ТОРГПУЛЬСЗакрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.
-Юридическая защита (Законы РФ)• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)• Политика конфиденциальности (152-ФЗ)
-Реквизиты и поддержкаИП / Самозанятый: [Ваши ФИО]
-ИНН: [Ваш ИНН]
-Почта: support@torgpuls.ru • Telegram: @torgpuls_help
+function vip() {
+  if (document.getElementById('aPwd').value !== '2026') return alert('Неверный пароль!');
+  const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim(), course = document.getElementById('aC').value;
+  if (!fio || !email) return alert('Введите ФИО и Email');
+  const id = 'TP-2026-' + Math.floor(1005 + Math.random() * 8990);
+  DB.u = { fio, email, course, paid: true, prog: 100, cert: id, ref: 'VIP10' };
+  DB.reg.unshift({ cert: id, fio, course, dt: '29.11.2026' }); save();
+  renderAdm(`✅ Готово! Выписан сертификат № ${id}. Нажмите «Кабинет / Демо» в шапке.`);
+}
+
+function renderDoc(k) {
+  const t = k === 'oferta' ? 'Договор публичной оферты «ТОРГПУЛЬС»' : 'Политика конфиденциальности (152-ФЗ)';
+  const p = k === 'oferta' ? '1. Предмет договора (ГК РФ ст. 429.4, 782, 1235): лицензия на ПО-тренажер (70% стоимости) и услуги поэтапного открытия модулей (30% стоимости).' : 'Оператор данных: ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН]. Серверы и базы данных размещены в РФ.';
+  document.getElementById('p-' + k).innerHTML = `<div class="w" style="padding:40px 20px;"><div class="box"><h2>${t}</h2><p style="margin-top:14px;">${p}</p></div></div>`;
+}
+
+renderHome();
+</script>
+</body>
+</html>
