@@ -1,204 +1,184 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ТОРГПУЛЬС — Закрытая платформа-тренажер Ozon и Wildberries 2026</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТОРГПУЛЬС — Платформа-тренажер Ozon и Wildberries 2026</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="top">
+    <div class="w top-in">
+      <a href="#home" onclick="showPage('home')" class="logo">ТОРГ<span>ПУЛЬС</span></a>
+      <nav class="nav">
+        <a href="#compare" onclick="showPage('home')">Почему мы</a>
+        <a href="#courses" onclick="showPage('home')">Программы</a>
+        <a href="#verify" onclick="showPage('home')">Проверка сертификата</a>
+        <a href="#oferta" onclick="showPage('oferta')">Документы</a>
+      </nav>
+      <div class="nav-btns">
+        <button onclick="showPage('cab')" class="btn btn-sm b-glass">Кабинет / Демо</button>
+        <button onclick="showPage('adm')" class="btn btn-sm b-gold">Админка</button>
+      </div>
+    </div>
+  </header>
 
-    <header class="header">
-        <div class="container nav-wrap">
-            <a href="index.html" class="logo" style="text-decoration:none;">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                    <rect width="32" height="32" rx="8" fill="#2563EB"/>
-                    <path d="M8 21L13.5 15L18 18.5L24 10" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="24" cy="10" r="3" fill="#10B981"/>
-                </svg>
-                <span>ТОРГ<strong>ПУЛЬС</strong></span>
-            </a>
-            <nav class="nav">
-                <a href="#compare">Почему мы</a>
-                <a href="#courses">Программы</a>
-                <a href="#verify">Проверка сертификата</a>
-                <a href="#reviews">Отзывы</a>
-            </nav>
-            <div class="nav-btns">
-                <a href="cabinet.html" class="btn btn-glass btn-sm">Кабинет / Демо</a>
-                <a href="admin.html" class="btn btn-gold btn-sm">Админка</a>
-            </div>
-        </div>
-    </header>
-
+  <!-- ГЛАВНАЯ СТРАНИЦА -->
+  <main id="page-home">
     <section class="hero">
-        <div class="container hero-grid">
-            <article>
-                <p class="pill-badge"><span class="dot-live"></span> Работает в РФ 24/7 без VPN • Стандарты 2026 года</p>
-                <h1>Освойте профессии на <span>Ozon и Wildberries</span> на интерактивных тренажерах</h1>
-                <p class="hero-sub">Никаких скучных 50-часовых видеолекций и устаревших записей. Вы практикуетесь на живых схемах кабинетов, считаете юнит-экономику, собираете SEO-карточки и получаете официальный сертификат с QR-кодом.</p>
-                <p class="hero-actions">
-                    <a href="#courses" class="btn btn-primary">Выбрать программу обучения</a>
-                    <a href="cabinet.html" class="btn btn-glass">Открыть демо-кабинет</a>
-                </p>
-                <section class="hero-metrics">
-                    <p><strong>2–4 нед.</strong><span>до выхода на заказы</span></p>
-                    <p><strong>3 сек.</strong><span>автопроверка 24/7</span></p>
-                    <p><strong>от 825 ₽</strong><span>в месяц в рассрочку</span></p>
-                </section>
-            </article>
-            <aside class="glass-panel">
-                <h3>Что получает выпускник «ТоргПульс»:</h3>
-                <ul class="feature-list">
-                    <li>Твердый навык работы в кабинетах Ozon Seller и WB Партнеры</li>
-                    <li>Встроенные калькуляторы юнит-экономики и шаблоны Figma</li>
-                    <li>Готовое портфолио из 6 продающих карточек для заказчиков</li>
-                    <li>Официальный именной сертификат с печатью, подписью и QR-кодом</li>
-                    <li>Партнерская программа (10% бонусами за каждого друга)</li>
-                </ul>
-            </aside>
+      <div class="w hero-grid">
+        <div>
+          <span class="pill">Работает в РФ 24/7 без VPN • Стандарты 2026 года</span>
+          <h1>Освойте профессии на <span>Ozon и Wildberries</span> на интерактивных тренажерах</h1>
+          <p class="hero-p">Никаких скучных 50-часовых видеолекций. Вы практикуетесь на живых схемах кабинетов, считаете юнит-экономику, собираете SEO-карточки и получаете официальный сертификат с печатью и QR-кодом.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#courses" class="btn b-blue">Выбрать программу обучения</a>
+            <button onclick="showPage('cab')" class="btn b-glass">Открыть демо-кабинет</button>
+          </div>
+          <div class="metrics">
+            <div><strong>2–4 нед.</strong><span>до выхода на заказы</span></div>
+            <div><strong>3 сек.</strong><span>автопроверка 24/7</span></div>
+            <div><strong>от 825 ₽</strong><span>в месяц в рассрочку</span></div>
+          </div>
         </div>
+        <div class="glass">
+          <h3>Что получает выпускник «ТоргПульс»:</h3>
+          <ul>
+            <li>Твердый навык работы в кабинетах Ozon Seller и WB Партнеры</li>
+            <li>Встроенные калькуляторы юнит-экономики и шаблоны Figma</li>
+            <li>Готовое портфолио из 6 продающих карточек для заказчиков</li>
+            <li>Официальный именной сертификат с печатью, подписью и QR-кодом</li>
+            <li>Партнерская программа (10% бонусами за каждого друга)</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section id="compare" class="section bg-soft">
-        <div class="container">
-            <header class="sec-head">
-                <h2>Чем «ТоргПульс» сильнее 95% онлайн-школ</h2>
-                <p>Мы убрали штат навязчивых продавцов и длинные видео с «водой», вложив технологии в автоматические тренажеры.</p>
-            </header>
-            <article class="compare-box">
-                <table class="compare-table">
-                    <thead>
-                        <tr>
-                            <th>Критерий обучения</th>
-                            <th>Обычные курсы конкурентов</th>
-                            <th class="col-win">Платформа «ТОРГПУЛЬС»</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Стоимость обучения</strong></td>
-                            <td>От 60 000 до 120 000 ₽</td>
-                            <td class="col-win"><strong>От 9 900 ₽</strong> + банковская рассрочка без переплат</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Формат уроков</strong></td>
-                            <td>Часовые видеозаписи, которые устаревают за полгода</td>
-                            <td class="col-win"><strong>Интерактивный тренажер 2026</strong> со схемами кабинетов Ozon и WB</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Проверка домашних работ</strong></td>
-                            <td>Ожидание ответа куратора по 2–4 дня</td>
-                            <td class="col-win"><strong>Мгновенная автопроверка за 3 сек.</strong> + ИИ-наставник 24/7</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Рабочие инструменты</strong></td>
-                            <td>Приходится докупать дорогие сервисы аналитики</td>
-                            <td class="col-win"><strong>Все калькуляторы, промпты и шаблоны</strong> вшиты внутрь</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </article>
+    <section id="compare" class="sec">
+      <div class="w">
+        <div class="sec-h"><h2>Чем «ТоргПульс» сильнее 95% онлайн-школ</h2><p>Мы убрали штат навязчивых продавцов и длинные видео с «водой», вложив технологии в автоматические тренажеры.</p></div>
+        <div class="tbl-box">
+          <table>
+            <thead><tr><th>Критерий обучения</th><th>Обычные курсы конкурентов</th><th class="win">Платформа «ТОРГПУЛЬС»</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Стоимость</strong></td><td>От 60 000 до 120 000 ₽</td><td class="win"><strong>От 9 900 ₽</strong> + банковская рассрочка без переплат</td></tr>
+              <tr><td><strong>Формат уроков</strong></td><td>Часовые видеозаписи, которые устаревают за полгода</td><td class="win"><strong>Интерактивный тренажер 2026</strong> со схемами кабинетов Ozon и WB</td></tr>
+              <tr><td><strong>Проверка работ</strong></td><td>Ожидание ответа куратора по 2–4 дня</td><td class="win"><strong>Мгновенная автопроверка за 3 сек.</strong> + ИИ-наставник 24/7</td></tr>
+            </tbody>
+          </table>
         </div>
+      </div>
     </section>
 
-    <section id="courses" class="section">
-        <div class="container">
-            <header class="sec-head">
-                <h2>Программы обучения с рассрочкой для каждого</h2>
-                <p>Официальная оплата с чеком по 54-ФЗ. Доступ к Модулю 1 открывается автоматически сразу после оплаты.</p>
-            </header>
-            <section class="courses-grid">
-                <article class="course-card">
-                    <header>
-                        <p class="c-tag">Быстрый старт • 2 недели</p>
-                        <h3>Инфографика и дизайн карточек (WB / Ozon)</h3>
-                        <p class="course-desc">Научитесь создавать кликабельные слайды в бесплатной Figma и нейросетях без опыта в дизайне.</p>
-                        <ul class="c-list">
-                            <li>Анализ конкурентов и смысловые воронки</li>
-                            <li>Генерация студийных фото товара в ИИ</li>
-                            <li>6 готовых карточек в ваше портфолио</li>
-                            <li>Именной сертификат с QR-кодом</li>
-                        </ul>
-                    </header>
-                    <footer class="c-bottom">
-                        <p class="c-price">9 900 ₽ <span>16 000 ₽</span></p>
-                        <p class="c-rassrochka">или в рассрочку от 825 ₽/мес.</p>
-                        <button class="btn btn-primary full-width" onclick="openBuyModal('Инфографика и дизайн карточек', 9900)">Оформить доступ</button>
-                    </footer>
-                </article>
-
-                <article class="course-card featured">
-                    <span class="ribbon">Выбор 78% учеников</span>
-                    <header>
-                        <p class="c-tag">Профессия под ключ • 4 недели</p>
-                        <h3>Менеджер маркетплейсов: Ozon + Wildberries</h3>
-                        <p class="course-desc">Полное ведение кабинетов поставщиков: от SEO и юнит-экономики до поставок и рекламы.</p>
-                        <ul class="c-list">
-                            <li>Тренажер кабинетов Ozon Seller и WB</li>
-                            <li>Калькулятор юнит-экономики и FBO/FBS</li>
-                            <li>Глубокое SEO и автопроверка карточек</li>
-                            <li>ИИ-наставник 24/7 + Официальный сертификат</li>
-                        </ul>
-                    </header>
-                    <footer class="c-bottom">
-                        <p class="c-price">24 900 ₽ <span>45 000 ₽</span></p>
-                        <p class="c-rassrochka">или в рассрочку от 2 075 ₽/мес.</p>
-                        <button class="btn btn-primary full-width" onclick="openBuyModal('Менеджер маркетплейсов: Ozon + Wildberries', 24900)">Оформить доступ</button>
-                    </footer>
-                </article>
-
-                <article class="course-card">
-                    <header>
-                        <p class="c-tag">Свой товарный бизнес • 6 недель</p>
-                        <h3>Селлер с нуля: запуск магазина на маркетплейсах</h3>
-                        <p class="course-desc">Пошаговый вывод своего товара в ТОП без заморозки денег и ошибок в документах.</p>
-                        <ul class="c-list">
-                            <li>Выбор прибыльной ниши по цифрам</li>
-                            <li>Поиск поставщиков в РФ и Китае</li>
-                            <li>Маркировка «Честный знак» и налоги</li>
-                            <li>Стратегия масштабирования + Сертификат</li>
-                        </ul>
-                    </header>
-                    <footer class="c-bottom">
-                        <p class="c-price">39 900 ₽ <span>69 000 ₽</span></p>
-                        <p class="c-rassrochka">или в рассрочку от 3 325 ₽/мес.</p>
-                        <button class="btn btn-primary full-width" onclick="openBuyModal('Селлер с нуля: запуск магазина на маркетплейсах', 39900)">Оформить доступ</button>
-                    </footer>
-                </article>
-            </section>
+    <section id="courses" class="sec bg-w">
+      <div class="w">
+        <div class="sec-h"><h2>Программы обучения с рассрочкой для каждого</h2><p>Официальная оплата с чеком по 54-ФЗ. Доступ открывается автоматически.</p></div>
+        <div class="grid3">
+          <div class="card">
+            <div><span class="c-tag">Быстрый старт • 2 недели</span><h3>Инфографика и дизайн карточек (WB / Ozon)</h3><p style="font-size:14px;color:#64748b;">Создание кликабельных слайдов в бесплатной Figma и нейросетях без опыта.</p>
+            <ul class="c-ul"><li>Анализ конкурентов и смысловые воронки</li><li>Генерация студийных фото товара в ИИ</li><li>6 готовых карточек в портфолио</li><li>Именной сертификат с QR-кодом</li></ul></div>
+            <div><div class="price">9 900 ₽ <s>16 000 ₽</s></div><div class="rass">или в рассрочку от 825 ₽/мес.</div><button onclick="openBuy('Инфографика и дизайн карточек (WB / Ozon)', 9900)" class="btn b-blue full">Оформить доступ</button></div>
+          </div>
+          <div class="card hit">
+            <div class="ribbon">Выбор 78% учеников</div>
+            <div><span class="c-tag">Профессия под ключ • 4 недели</span><h3>Менеджер маркетплейсов: Ozon + Wildberries</h3><p style="font-size:14px;color:#64748b;">Полное ведение кабинетов поставщиков: SEO, юнит-экономика, поставки и реклама.</p>
+            <ul class="c-ul"><li>Тренажер кабинетов Ozon Seller и WB</li><li>Калькулятор юнит-экономики и FBO/FBS</li><li>Глубокое SEO и автопроверка карточек</li><li>ИИ-наставник 24/7 + Официальный сертификат</li></ul></div>
+            <div><div class="price">24 900 ₽ <s>45 000 ₽</s></div><div class="rass">или в рассрочку от 2 075 ₽/мес.</div><button onclick="openBuy('Менеджер маркетплейсов: Ozon + Wildberries', 24900)" class="btn b-blue full">Оформить доступ</button></div>
+          </div>
+          <div class="card">
+            <div><span class="c-tag">Свой товарный бизнес • 6 недель</span><h3>Селлер с нуля: запуск магазина на маркетплейсах</h3><p style="font-size:14px;color:#64748b;">Пошаговый вывод своего товара в ТОП без заморозки денег и ошибок в документах.</p>
+            <ul class="c-ul"><li>Выбор прибыльной ниши по цифрам</li><li>Поиск поставщиков в РФ и Китае</li><li>Маркировка «Честный знак» и налоги</li><li>Стратегия масштабирования + Сертификат</li></ul></div>
+            <div><div class="price">39 900 ₽ <s>69 000 ₽</s></div><div class="rass">или в рассрочку от 3 325 ₽/мес.</div><button onclick="openBuy('Селлер с нуля: запуск магазина на маркетплейсах', 39900)" class="btn b-blue full">Оформить доступ</button></div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section id="verify" class="section verify-sec">
-        <div class="container verify-grid">
-            <article>
-                <h2>Реестр проверки подлинности сертификатов</h2>
-                <p style="color:#94a3b8; margin-top:10px;">Каждый документ подписан электронной печатью «ТоргПульс» и защищен QR-кодом. Введите номер сертификата (например, <strong>TP-2026-1001</strong>), чтобы проверить выпускника.</p>
-                <p class="verify-input-group">
-Проверить
-ТОРГПУЛЬС • РЕЕСТР РФ
-СЕРТИФИКАТ
-Официальный документ с печатью, подписью руководителя и QR-верификацией
-ПРОВЕРЕНО • ПОДЛИННЫЙ ДОКУМЕНТ
+    <section id="verify" class="sec dark-sec">
+      <div class="w v-grid">
+        <div>
+          <h2>Реестр проверки подлинности сертификатов</h2>
+          <p style="color:#94a3b8;margin:10px 0 18px;">Каждый документ подписан электронной печатью «ТоргПульс» и защищен QR-кодом. Введите номер сертификата (например: <strong>TP-2026-1001</strong>).</p>
+          <div style="display:flex;gap:10px;max-width:480px;">
+            <input type="text" id="verifyInput" value="TP-2026-1001" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">
+            <button onclick="verifyCert()" class="btn b-blue">Проверить</button>
+          </div>
+          <div id="verifyResult"></div>
+        </div>
+        <div class="cert-mini"><div class="cert-mini-in">
+          <p style="font-size:11px;font-weight:800;color:#2563eb;">ТОРГПУЛЬС • РЕЕСТР РФ</p>
+          <h3 style="font-size:22px;letter-spacing:2px;margin:6px 0;">СЕРТИФИКАТ</h3>
+          <p style="font-size:13px;color:#475569;">Официальный документ с печатью, подписью руководителя и QR-кодом</p>
+          <span style="display:inline-block;margin-top:10px;padding:4px 12px;border:1.5px solid #10b981;color:#059669;font-size:11px;font-weight:800;border-radius:6px;">ПРОВЕРЕНО • ПОДЛИННЫЙ ДОКУМЕНТ</span>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ОФОРМЛЕНИЕ ДОСТУПА -->
+  <section id="page-buy" class="w" style="display:none;max-width:500px;padding:50px 20px;">
+    <div class="box">
+      <h2>Оформление доступа</h2>
+      <p id="buyCourseName" style="color:#2563eb;font-weight:700;margin:6px 0;"></p>
+      <h3 id="buyCoursePrice" style="font-size:24px;margin-bottom:16px;"></h3>
+      <label>Ваши ФИО (для договора и именного сертификата):</label>
+      <input type="text" id="buyFio" placeholder="Иванова Анна Сергеевна">
+      <label>Ваш Email (логин для входа в кабинет):</label>
+      <input type="email" id="buyEmail" placeholder="anna@mail.ru">
+      <label>Промокод друга на скидку 1 000 ₽ (если есть):</label>
+      <input type="text" id="buyPromo" placeholder="Например: ELENA10">
+      <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Оплачивая доступ, вы принимаете условия <a href="#oferta" onclick="showPage('oferta')">Публичной оферты</a> (70% лицензия на ПО, 30% поэтапные модули) и <a href="#privacy" onclick="showPage('privacy')">Политики 152-ФЗ</a>.</p>
+      <button onclick="completeBuy()" class="btn b-blue full">Оплатить и открыть личный кабинет</button>
+    </div>
+  </section>
+
+  <!-- ЛИЧНЫЙ КАБИНЕТ -->
+  <section id="page-cab" class="w" style="display:none;padding:30px 20px;">
+    <div style="background:#070b14;color:#fff;padding:24px;border-radius:16px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+      <div><h2 id="cabUserName">Ученик: Гость (Демо)</h2><p id="cabCourseInfo" style="color:#93c5fd;font-size:14px;">Курс: Менеджер маркетплейсов • Прогресс: 25%</p></div>
+      <div style="background:rgba(255,255,255,0.1);padding:10px 16px;border-radius:10px;font-size:13px;">Партнерка (10% бонусами): <strong id="cabRefCode">torgpuls.ru/?ref=TP2026</strong></div>
+    </div>
+    <div id="cabAlert"></div>
+    <div id="certBlock" style="display:none;" class="box"></div>
+    <div class="cab-grid">
+      <div>
+        <div class="box">
+          <h3 style="margin-bottom:12px;">Модули обучения</h3>
+          <a href="#m1" onclick="openModule(1)" id="modBtn1" class="mod-link on"><span>1. Кабинеты Ozon / WB</span><span>✅</span></a>
+2. Юнит-экономика🔒
+3. SEO-тренажер🔒
+4. ИИ-наставник + Зачет🔒
 
 
-Отзывы выпускников с подтвержденными сертификатами
-Нажмите на номер сертификата в любом отзыве, чтобы проверить его подлинность в реестре.
-ТОРГПУЛЬС
-Образовательная платформа-тренажер. Работает в РФ 24/7 без VPN.
-Документы (Защита по законам РФ)
-• Договор публичной оферты (ГК РФ)
-• Политика конфиденциальности (152-ФЗ)
-Реквизиты и связь
-Самозанятый / ИП: [Ваши ФИО]
+Оцените платформу:
+Подарим закрытый гайд «50 лучших ниш 2026» за отзыв!
+★★★★★ (5)
+1–4 ★
+
+
+
+
+Закрытая панель управления «ТОРГПУЛЬС»
+Выдача VIP-доступов близким, мгновенные сертификаты и юридические логи
+Выдать VIP-доступ + Сертификат
+Для сестры, родственников или первых 3 участников фокус-группы.
+Пароль администратора (по умолчанию: 2026):
+ФИО ученика:
+Email ученика:
+Программа:
+Менеджер маркетплейсов: Ozon + WildberriesИнфографика и дизайн карточек (WB / Ozon)Селлер с нуля: запуск магазина на маркетплейсах
+Открыть доступ и выписать сертификат
+
+Реестр учеников и сертификатов
+Договор публичной оферты «ТОРГПУЛЬС»
+1. Предмет договора (ГК РФ ст. 429.4, 782, 1235): Исполнитель предоставляет Заказчику неисключительную лицензию на использование ПО-тренажера «ТоргПульс» (70% стоимости тарифа) и оказывает услуги поэтапного открытия модулей (30% стоимости тарифа).
+2. Порядок оказания услуг: Лицензия на ПО считается предоставленной с момента активации личного кабинета. Услуги по модулям считаются оказанными поэтапно по мере открытия каждого модуля.
+3. Интеллектуальная собственность: Схемы, калькуляторы и база знаний защищены авторским правом. Копирование и складчина запрещены (штраф 100 000 ₽ по ст. 1301 ГК РФ).
+Политика конфиденциальности (152-ФЗ)
+1. Оператор данных: ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН]. Серверы и базы данных размещены на территории Российской Федерации.
+2. Цели обработки: ФИО, email и IP-адрес используются исключительно для исполнения договора, выпуска именного сертификата в реестре РФ и отправки чека 54-ФЗ.
+ТОРГПУЛЬСЗакрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.
+Юридическая защита (Законы РФ)• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)• Политика конфиденциальности (152-ФЗ)
+Реквизиты и поддержкаИП / Самозанятый: [Ваши ФИО]
 ИНН: [Ваш ИНН]
 Почта: support@torgpuls.ru • Telegram: @torgpuls_help
-×
-Оформление доступа
-К оплате: 0 ₽ (доступна рассрочка 0%)
-Оплатить и открыть Модуль 1
-
-
-×
-Документ
