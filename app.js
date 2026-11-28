@@ -63,6 +63,7 @@ function renderHome() {
     </div></section>
     <section class="sec"><div class="w"><div class="sec-h"><h2>Отзывы выпускников</h2></div><div class="grid3">${revs}</div></div></section>`;
 }
+
 function checkCert() {
   const id = document.getElementById('vIn').value.trim().toUpperCase();
   const f = DB.reg.find(r => r.cert === id);
@@ -101,66 +102,38 @@ function certTemplate(u) {
       <div class="cert-bot">
         <div>Дата выдачи: <strong>29.11.2026</strong><br><span style="color:#2563eb;font-weight:700;">Проверка: torgpuls.ru/?vid=${u.cert}</span></div>
         <div style="text-align:center;"><div class="seal">ТОРГПУЛЬС<br>ОФИЦИАЛЬНО<br>РФ • 2026</div><span style="font-size:11px;color:#64748b;">Подпись руководителя</span></div>
-        <svg width="64" height="64" viewBox="0 0 36 36" style="border:2px solid #0f172a;padding:2px;background:#fff;"><path d="M2 2h10v10H2zm2 2v6h6V4zm2 2h2v2H6zm18-4h10v10H24zm2 2v6h6V4zm2 2h2v2h-2zM2 24h10v10H2zm2 2v6h6v-6zm2 2h2v2H6zm12-12h4v4h-4zm6 4h4v4h-4zm-6 6h4v8h-4zm8 2h6v6h-6z" fill="#0f172a"/></svg>
-      </div>
-    </div></div><button onclick="window.print()" class="btn b-blue">Скачать PDF / Распечатать сертификат</button></div>`;
+Скачать PDF / Распечатать сертификат`;
 }
-
 function renderCab(m = 1, msg = '') {
-  const u = DB.u;
-  if (m > 1 && !u.paid) { msg = '🔒 Модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ в Админке (пароль: 2026).'; m = 1; }
-  const lessons = {
-    1: `<h3>Модуль 1. Устройство кабинетов Ozon Seller и Wildberries</h3><div class="wb-screen"><div class="wb-pills"><span class="act">Товары и цены</span><span>Поставки FBO/FBS</span><span>Аналитика</span><span>Реклама</span></div><p style="font-size:14px;"><strong>Правило тренажера:</strong> Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает логистику WB на 35%.</p></div>`,
-    2: `<h3>Модуль 2. Симулятор юнит-экономики (Автопроверка 3 сек.)</h3><p style="margin:8px 0;"><strong>Задача:</strong> Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>. Введите чистую прибыль:</p><input type="number" id="cAns" placeholder="Введите 860"><button onclick="chkCalc()" class="btn b-blue">Проверить расчет</button>`,
-    3: `<h3>Модуль 3. Алгоритмическая проверка SEO-карточки</h3><p style="margin:8px 0;"><strong>Задача:</strong> Составьте заголовок для худи (25–60 симв., слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>):</p><input id="sAns" placeholder="Худи женское оверсайз теплое с начесом"><button onclick="chkSeo()" class="btn b-blue">Проверить SEO</button>`,
-    4: `<h3>Модуль 4. ИИ-наставник 24/7 + Финальный зачет</h3><div style="background:#eff6ff;padding:14px;border-radius:10px;margin:12px 0;font-size:14px;">🤖 <strong>ИИ-наставник:</strong> По FBO товар хранится на складе маркетплейса (быстрая доставка и выше в поиске). По FBS товар хранится у вас.</div><button onclick="exam()" class="btn b-gold full">Сдать финальный зачет и получить официальный сертификат</button>`
-  };
-  document.getElementById('p-cab').innerHTML = `<div class="w" style="padding:30px 20px;">
-    <div style="background:#070b14;color:#fff;padding:22px;border-radius:16px;margin-bottom:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div><h2>Ученик: ${u.fio}</h2><p style="color:#93c5fd;">Курс: ${u.course} • Прогресс: ${u.prog}%</p></div>
-      <div style="background:rgba(255,255,255,0.1);padding:10px 14px;border-radius:10px;font-size:13px;">Партнерка 10%: <strong>torgpuls.ru/?ref=${u.ref}</strong></div>
-    </div>
-    ${msg ? `<div style="padding:14px;background:#dcfce7;color:#166534;border-radius:10px;margin-bottom:18px;font-weight:600;">${msg}</div>` : ''}${u.cert ? certTemplate(u) : ''}
-    <div class="cab-grid"><div><div class="box"><h3 style="margin-bottom:10px;">Модули обучения</h3>
-      <a href="#m1" onclick="renderCab(1);return false" class="mod-link ${m===1?'on':''}"><span>1. Кабинеты Ozon / WB</span><span>✅</span></a>
-      <a href="#m2" onclick="renderCab(2);return false" class="mod-link ${m===2?'on':(!u.paid?'lock':'')}"><span>2. Юнит-экономика</span><span>${u.paid?'▶':'🔒'}</span></a>
-      <a href="#m3" onclick="renderCab(3);return false" class="mod-link ${m===3?'on':(!u.paid?'lock':'')}"><span>3. SEO-тренажер</span><span>${u.paid?'▶':'🔒'}</span></a>
-      <a href="#m4" onclick="renderCab(4);return false" class="mod-link ${m===4?'on':(!u.paid?'lock':'')}"><span>4. ИИ + Экзамен</span><span>${u.paid?'▶':'🔒'}</span></a>
-    </div><div class="box"><h4>Оцените платформу:</h4><p style="font-size:12px;color:#64748b;margin:4px 0 8px;">Подарим гайд «50 лучших ниш 2026» за отзыв!</p>
-      <button onclick="renderCab(${m},'⭐ Спасибо за 5 звезд! Закрытый гайд уже открыт.')" class="btn btn-sm b-gold">★★★★★ (5)</button>
-      <button onclick="renderCab(${m},'Спасибо! Передали ваше пожелание руководителю.')" class="btn btn-sm b-out">1–4 ★</button>
-    </div></div><div class="box" style="user-select:none;"><div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЗАЩИТА КОНТЕНТА • ${u.email}</div>${lessons[m]}</div></div></div>`;
+const u = DB.u;
+if (m > 1 && !u.paid) { msg = '🔒 Модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ в Админке (пароль: 2026).'; m = 1; }
+const lessons = {
+1: <h3>Модуль 1. Устройство кабинетов Ozon Seller и Wildberries</h3><div class="wb-screen"><div class="wb-pills"><span class="act">Товары и цены</span><span>Поставки FBO/FBS</span><span>Аналитика</span><span>Реклама</span></div><p style="font-size:14px;"><strong>Правило тренажера:</strong> Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает логистику WB на 35%.</p></div>,
+2: <h3>Модуль 2. Симулятор юнит-экономики (Автопроверка 3 сек.)</h3><p style="margin:8px 0;"><strong>Задача:</strong> Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>. Введите чистую прибыль:</p><input type="number" id="cAns" placeholder="Введите 860"><button onclick="chkCalc()" class="btn b-blue">Проверить расчет</button>,
+3: <h3>Модуль 3. Алгоритмическая проверка SEO-карточки</h3><p style="margin:8px 0;"><strong>Задача:</strong> Составьте заголовок для худи (25–60 симв., слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>):</p><input id="sAns" placeholder="Худи женское оверсайз теплое с начесом"><button onclick="chkSeo()" class="btn b-blue">Проверить SEO</button>,
+4: <h3>Модуль 4. ИИ-наставник 24/7 + Финальный зачет</h3><div style="background:#eff6ff;padding:14px;border-radius:10px;margin:12px 0;font-size:14px;">🤖 <strong>ИИ-наставник:</strong> По FBO товар хранится на складе маркетплейса (быстрая доставка и выше в поиске). По FBS товар хранится у вас.</div><button onclick="exam()" class="btn b-gold full">Сдать финальный зачет и получить официальный сертификат</button>
+};
+document.getElementById('p-cab').innerHTML = <div class="w" style="padding:30px 20px;"> <div style="background:#070b14;color:#fff;padding:22px;border-radius:16px;margin-bottom:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;"> <div><h2>Ученик: ${u.fio}</h2><p style="color:#93c5fd;">Курс: ${u.course} • Прогресс: ${u.prog}%</p></div> <div style="background:rgba(255,255,255,0.1);padding:10px 14px;border-radius:10px;font-size:13px;">Партнерка 10%: <strong>torgpuls.ru/?ref=${u.ref}</strong></div> </div> ${msg ? ${msg} : ''}${u.cert ? certTemplate(u) : ''} <div class="cab-grid"><div><div class="box"><h3 style="margin-bottom:10px;">Модули обучения</h3> <a href="#m1" onclick="renderCab(1);return false" class="mod-link ${m===1?'on':''}"><span>1. Кабинеты Ozon / WB</span><span>✅</span></a> <a href="#m2" onclick="renderCab(2);return false" class="mod-link ${m===2?'on':(!u.paid?'lock':'')}"><span>2. Юнит-экономика</span><span>${u.paid?'▶':'🔒'}</span></a> <a href="#m3" onclick="renderCab(3);return false" class="mod-link ${m===3?'on':(!u.paid?'lock':'')}"><span>3. SEO-тренажер</span><span>${u.paid?'▶':'🔒'}</span></a> <a href="#m4" onclick="renderCab(4);return false" class="mod-link ${m===4?'on':(!u.paid?'lock':'')}"><span>4. ИИ + Экзамен</span><span>${u.paid?'▶':'🔒'}</span></a> </div><div class="box"><h4>Оцените платформу:</h4><p style="font-size:12px;color:#64748b;margin:4px 0 8px;">Подарим гайд «50 лучших ниш 2026» за отзыв!</p> <button onclick="renderCab(${m},'⭐ Спасибо за 5 звезд! Закрытый гайд уже открыт.')" class="btn btn-sm b-gold">★★★★★ (5)</button> <button onclick="renderCab(${m},'Спасибо! Передали ваше пожелание руководителю.')" class="btn btn-sm b-out">1–4 ★</button> </div></div><div class="box" style="user-select:none;"><div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЗАЩИТА КОНТЕНТА • ${u.email}</div>${lessons[m]}</div></div></div>;
 }
-
 function chkCalc() {
-  if (Number(document.getElementById('cAns').value) === 860) { DB.u.prog = Math.max(DB.u.prog, 50); save(); renderCab(2, '✅ Верно! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли.'); }
-  else renderCab(2, '❌ Ошибка: вычтите 600 + 300 + 120 + 120 из 2000 ₽.');
+if (Number(document.getElementById('cAns').value) === 860) { DB.u.prog = Math.max(DB.u.prog, 50); save(); renderCab(2, '✅ Верно! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли.'); }
+else renderCab(2, '❌ Ошибка: вычтите 600 + 300 + 120 + 120 из 2000 ₽.');
 }
-
 function chkSeo() {
-  const t = document.getElementById('sAns').value.trim(), l = t.toLowerCase();
-  if (t.length >= 25 && t.length <= 60 && l.includes('худи') && l.includes('оверсайз')) { DB.u.prog = Math.max(DB.u.prog, 75); save(); renderCab(3, '✅ Алгоритм зачел SEO-заголовок!'); }
-  else renderCab(3, '❌ Нужно 25–60 символов и слова «худи» и «оверсайз».');
+const t = document.getElementById('sAns').value.trim(), l = t.toLowerCase();
+if (t.length >= 25 && t.length <= 60 && l.includes('худи') && l.includes('оверсайз')) { DB.u.prog = Math.max(DB.u.prog, 75); save(); renderCab(3, '✅ Алгоритм зачел SEO-заголовок!'); }
+else renderCab(3, '❌ Нужно 25–60 символов и слова «худи» и «оверсайз».');
 }
-
 function exam() {
-  if (!DB.u.cert) { const id = 'TP-2026-' + Math.floor(2000 + Math.random() * 7999); DB.u.cert = id; DB.u.prog = 100; DB.reg.unshift({ cert: id, fio: DB.u.fio, course: DB.u.course, dt: '29.11.2026' }); save(); }
-  renderCab(4, '🎉 Поздравляем! Официальный сертификат выпущен!');
+if (!DB.u.cert) { const id = 'TP-2026-' + Math.floor(2000 + Math.random() * 7999); DB.u.cert = id; DB.u.prog = 100; DB.reg.unshift({ cert: id, fio: DB.u.fio, course: DB.u.course, dt: '29.11.2026' }); save(); }
+renderCab(4, '🎉 Поздравляем! Официальный сертификат выпущен!');
 }
-
 function renderAdm(msg = '') {
-  const list = DB.reg.map(r => `<div style="padding:10px 0;border-bottom:1px solid #e2e8f0;"><strong>${r.fio}</strong> • ${r.course} • <strong style="color:#2563eb;">${r.cert}</strong></div>`).join('');
-  document.getElementById('p-adm').innerHTML = `<div class="w" style="padding:30px 20px;"><div class="cab-grid">
-    <div class="box"><h3>Выдать VIP-доступ + Сертификат</h3>${msg ? `<p style="color:#10b981;font-weight:700;margin:8px 0;">${msg}</p>` : ''}
-      <input id="aPwd" type="password" value="2026" placeholder="Пароль (2026)"><input id="aFio" placeholder="ФИО ученика"><input id="aMail" placeholder="Email ученика">
-      <select id="aC"><option>Менеджер маркетплейсов: Ozon + Wildberries</option><option>Инфографика и дизайн карточек</option><option>Селлер с нуля: запуск магазина</option></select>
-      <button onclick="vip()" class="btn b-gold full">Выдать доступ и сертификат</button>
-    </div><div class="box"><h3>Реестр сертификатов</h3>${list}</div>
-  </div></div>`;
+const list = DB.reg.map(r => <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;"><strong>${r.fio}</strong> • ${r.course} • <strong style="color:#2563eb;">${r.cert}</strong></div>).join('');
+document.getElementById('p-adm').innerHTML = <div class="w" style="padding:30px 20px;"><div class="cab-grid"> <div class="box"><h3>Выдать VIP-доступ + Сертификат</h3>${msg ? ${msg} : ''} <input id="aPwd" type="password" value="2026" placeholder="Пароль (2026)"><input id="aFio" placeholder="ФИО ученика"><input id="aMail" placeholder="Email ученика"> <select id="aC"><option>Менеджер маркетплейсов: Ozon + Wildberries</option><option>Инфографика и дизайн карточек</option><option>Селлер с нуля: запуск магазина</option></select> <button onclick="vip()" class="btn b-gold full">Выдать доступ и сертификат</button> </div><div class="box"><h3>Реестр сертификатов</h3>${list}</div> </div></div>;
 }
-
 function vip() {
-  if (document.getElementById('aPwd').value !== '2026') return alert('Неверный пароль!');
+if (document.getElementById('aPwd').value !== '2026') return alert('Неверный пароль!');
 const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim(), course = document.getElementById('aC').value;
 if (!fio || !email) return alert('Введите ФИО и Email');
 const id = 'TP-2026-' + Math.floor(1005 + Math.random() * 8990);
