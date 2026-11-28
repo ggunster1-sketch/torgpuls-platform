@@ -1,22 +1,43 @@
-:root { --dark: #070b14; --soft: #f8fafc; --blue: #2563eb; --blue-d: #1d4ed8; --gold: #f59e0b; --green: #10b981; --text: #0f172a; --muted: #64748b; --line: #e2e8f0; }
+:root {
+  --dark: #070b14;
+  --dark-card: #0f172a;
+  --soft: #f8fafc;
+  --white: #ffffff;
+  --blue: #2563eb;
+  --blue-d: #1d4ed8;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 body { background: var(--soft); color: var(--text); line-height: 1.6; }
 .w { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+/* Шапка */
 .top { background: var(--dark); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; }
 .top-in { display: flex; justify-content: space-between; align-items: center; height: 72px; }
 .logo { color: #fff; text-decoration: none; font-size: 22px; font-weight: 900; letter-spacing: 1px; }
 .logo span { color: #60a5fa; }
-.nav { display: flex; gap: 20px; }
-.nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
+.nav { display: flex; gap: 22px; }
+.nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav a:hover { color: #fff; }
 .nav-btns { display: flex; gap: 10px; }
+
+/* Кнопки */
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; border: none; transition: 0.2s; }
 .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
-.b-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }
-.b-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #070b14; font-weight: 700; }
+.b-blue { background: linear-gradient(135deg, var(--blue), var(--blue-d)); color: #fff; box-shadow: 0 6px 16px -4px rgba(37,99,235,0.45); }
+.b-blue:hover { transform: translateY(-1px); }
+.b-gold { background: linear-gradient(135deg, var(--gold), #d97706); color: var(--dark); font-weight: 700; }
 .b-glass { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-.b-out { background: #fff; color: #2563eb; border: 1.5px solid #2563eb; }
+.b-out { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); }
 .full { width: 100%; }
-.hero { background: radial-gradient(circle at 80% 20%, #1e293b 0%, #070b14 68%); color: #fff; padding: 68px 0; }
+
+/* Первый экран */
+.hero { background: radial-gradient(circle at 80% 20%, #1e293b 0%, var(--dark) 68%); color: #fff; padding: 68px 0; }
 .hero-grid { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 36px; align-items: center; }
 .pill { display: inline-block; background: rgba(37,99,235,0.22); border: 1px solid #60a5fa; color: #93c5fd; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
 .hero h1 { font-size: 38px; line-height: 1.16; margin-bottom: 16px; }
@@ -25,12 +46,15 @@ body { background: var(--soft); color: var(--text); line-height: 1.6; }
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 18px; margin-top: 26px; }
 .metrics strong { display: block; font-size: 22px; }
 .metrics span { font-size: 13px; color: #94a3b8; }
-.glass { background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 26px; }
+
+.glass { background: rgba(15,23,42,0.88); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 26px; }
 .glass ul { list-style: none; margin-top: 12px; }
 .glass li { padding: 8px 0 8px 24px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; font-size: 14px; }
-.glass li:before { content: "✓"; position: absolute; left: 0; color: #10b981; font-weight: 900; }
+.glass li:before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
+
+/* Секции и таблицы */
 .sec { padding: 64px 0; }
-.bg-w { background: #fff; }
+.bg-w { background: var(--white); }
 .sec-h { text-align: center; max-width: 680px; margin: 0 auto 40px; }
 .sec-h h2 { font-size: 30px; margin-bottom: 10px; }
 .sec-h p { color: var(--muted); }
@@ -38,11 +62,13 @@ body { background: var(--soft); color: var(--text); line-height: 1.6; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: 15px 20px; border-bottom: 1px solid var(--line); font-size: 14px; }
 th { background: #f1f5f9; }
-.win { background: #eff6ff; color: #1e3a8a; border-left: 2px solid #2563eb; }
+.win { background: #eff6ff; color: #1e3a8a; border-left: 2px solid var(--blue); }
+
+/* Тарифы и карточки */
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
-.card.hit { border: 2px solid #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 32%); }
-.ribbon { position: absolute; top: -12px; right: 20px; background: var(--gold); color: #070b14; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; }
+.card.hit { border: 2px solid var(--blue); background: linear-gradient(180deg, #eff6ff 0%, #ffffff 32%); }
+.ribbon { position: absolute; top: -12px; right: 20px; background: var(--gold); color: var(--dark); font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; }
 .c-tag { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; }
 .card h3 { font-size: 20px; margin: 8px 0 10px; min-height: 52px; }
 .c-ul { list-style: none; margin: 14px 0 20px; }
@@ -51,10 +77,14 @@ th { background: #f1f5f9; }
 .price { font-size: 28px; font-weight: 800; border-top: 1px solid var(--line); padding-top: 14px; }
 .price s { font-size: 15px; color: #94a3b8; font-weight: 400; margin-left: 8px; }
 .rass { color: var(--green); font-size: 13px; font-weight: 700; margin: 4px 0 14px; }
+
+/* Реестр проверки */
 .dark-sec { background: var(--dark); color: #fff; }
 .v-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
 .cert-mini { background: #fff; color: var(--text); padding: 14px; border-radius: 14px; }
 .cert-mini-in { border: 3px double var(--blue-d); padding: 24px; text-align: center; border-radius: 8px; background: radial-gradient(circle, #fff 55%, #eff6ff 100%); }
+
+/* Кабинет и формы */
 .box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 22px; }
 .cab-grid { display: grid; grid-template-columns: 310px 1fr; gap: 24px; }
 .mod-link { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; }
@@ -64,19 +94,32 @@ th { background: #f1f5f9; }
 .wb-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .wb-pills span { background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 6px; font-size: 12px; }
 .wb-pills span.act { background: var(--green); font-weight: 700; }
-input, select { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 15px; margin: 6px 0 14px; }
+input, select, textarea { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 15px; margin: 6px 0 14px; }
+.stars { display: flex; gap: 8px; margin: 10px 0; }
+
+/* Официальный сертификат А4 */
 .cert-a4 { background: #fff; border: 3px solid #0f172a; padding: 14px; margin: 16px 0; }
-.cert-frame { border: 4px double #1d4ed8; padding: 32px; text-align: center; background: radial-gradient(circle, #ffffff 55%, #eff6ff 100%); }
+.cert-frame { border: 4px double var(--blue-d); padding: 32px; text-align: center; background: radial-gradient(circle, #ffffff 55%, #eff6ff 100%); }
 .cert-top { display: flex; justify-content: space-between; border-bottom: 1px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 18px; font-size: 12px; }
 .cert-h1 { font-size: 34px; font-weight: 900; letter-spacing: 3px; }
-.cert-sub { color: #1d4ed8; font-weight: 800; font-size: 12px; margin-bottom: 16px; }
+.cert-sub { color: var(--blue-d); font-weight: 800; font-size: 12px; margin-bottom: 16px; }
 .cert-fio { font-size: 24px; font-weight: 800; color: #1e3a8a; border-bottom: 2px solid #0f172a; display: inline-block; padding: 4px 28px; margin: 10px 0 14px; }
 .cert-skills { background: rgba(37,99,235,0.08); padding: 11px; border-radius: 8px; font-size: 13px; margin: 16px 0; font-weight: 600; }
 .cert-bot { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; font-size: 12px; text-align: left; }
-.seal { width: 92px; height: 92px; border: 2.5px solid #1d4ed8; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 900; color: #1d4ed8; transform: rotate(-12deg); }
+.seal { width: 92px; height: 92px; border: 2.5px solid var(--blue-d); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 900; color: var(--blue-d); transform: rotate(-12deg); }
+
+/* Футер */
 .foot { background: #04070d; color: #94a3b8; padding: 44px 0; font-size: 13px; }
 .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .foot h4 { color: #fff; margin-bottom: 10px; }
 .foot a { color: #94a3b8; text-decoration: none; }
-@media (max-width: 900px) { .nav { display: none; } .hero-grid, .grid3, .v-grid, .cab-grid, .foot-grid { grid-template-columns: 1fr; } }
-@media print { body * { visibility: hidden; } #printCert, #printCert * { visibility: visible; } #printCert { position: fixed; left: 0; top: 0; width: 100%; } }
+
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .hero-grid, .grid3, .v-grid, .cab-grid, .foot-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  body * { visibility: hidden; }
+  #printCert, #printCert * { visibility: visible; }
+  #printCert { position: fixed; left: 0; top: 0; width: 100%; }
+}
