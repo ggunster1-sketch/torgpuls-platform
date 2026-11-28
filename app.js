@@ -21,8 +21,47 @@ function go(id) {
 }
 
 function renderHome() {
-  // Логика отрисовки главной страницы, блока сравнения курсов, карточек программ и формы проверки сертификатов
-  // Полный исходный код функций доступен в рабочей структуре проекта
+  const quotes = [
+    'Никакой воды! За 3 недели прошла тренажеры юнит-экономики и SEO. Сразу после сертификата взяла первый магазин на ведение.',
+    'Удобно, что не нужно смотреть скучные видео — открываешь схему кабинета, считаешь цифры, система сама проверяет.',
+    'Оформляла в рассрочку за 825 руб/мес. Окупила обучение с первых двух заказов инфографики для WB!'
+  ];
+  const revs = DB.reg.slice(0, 3).map((r, i) =>
+    `<div class="card"><div><p style="font-size:12px;color:#2563eb;font-weight:700;margin-bottom:8px;">Сертификат № ${r.cert} ✓ • Яндекс Карты ★★★★★</p><p style="font-size:14px;color:#334155;margin-bottom:14px;">«${quotes[i % 3]}»</p></div><strong>${r.fio}</strong></div>`
+  ).join('');
+
+  document.getElementById('p-home').innerHTML = `
+    <section class="hero"><div class="w hero-grid">
+      <div>
+        <span class="pill">Работает в РФ 24/7 без VPN • Стандарты 2026 года</span>
+        <h1>Освойте профессии на <span>Ozon и Wildberries</span> на интерактивных тренажерах</h1>
+        <p class="hero-p">Никаких скучных 50-часовых видеолекций. Живые схемы кабинетов, калькулятор юнит-экономики, SEO и официальный сертификат с печатью.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#courses" class="btn b-blue">Выбрать программу</a><button onclick="go('cab')" class="btn b-glass">Открыть демо-кабинет</button></div>
+        <div class="metrics"><div><strong>2–4 нед.</strong><span>до выхода на заказы</span></div><div><strong>3 сек.</strong><span>автопроверка 24/7</span></div><div><strong>от 825 ₽</strong><span>в месяц в рассрочку</span></div></div>
+      </div>
+      <div class="glass"><h3>Что получает выпускник:</h3><ul><li>Навык работы в кабинетах Ozon Seller и WB Партнеры</li><li>Калькулятор юнит-экономики и шаблоны Figma</li><li>6 готовых карточек в портфолио для заказчиков</li><li>Официальный сертификат с печатью и QR-кодом</li></ul></div>
+    </div></section>
+    <section id="compare" class="sec"><div class="w">
+      <div class="sec-h"><h2>Чем «ТоргПульс» сильнее 95% онлайн-школ</h2></div>
+      <div class="tbl-box"><table><thead><tr><th>Критерий</th><th>Обычные курсы</th><th class="win">Платформа «ТОРГПУЛЬС»</th></tr></thead>
+      <tbody><tr><td><strong>Стоимость</strong></td><td>От 60 000 до 120 000 ₽</td><td class="win"><strong>От 9 900 ₽</strong> + рассрочка 0%</td></tr>
+      <tr><td><strong>Формат</strong></td><td>Устаревающие видеозаписи</td><td class="win"><strong>Интерактивный тренажер 2026</strong></td></tr>
+      <tr><td><strong>Проверка</strong></td><td>Ожидание ответа 2–4 дня</td><td class="win"><strong>Автопроверка за 3 сек.</strong> + ИИ 24/7</td></tr></tbody></table></div>
+    </div></section>
+    <section id="courses" class="sec bg-w"><div class="w">
+      <div class="sec-h"><h2>Программы обучения с рассрочкой</h2><p>Официальная оплата с чеком по 54-ФЗ.</p></div>
+      <div class="grid3">
+        <div class="card"><div><span class="c-tag">2 недели</span><h3>Инфографика и дизайн карточек</h3><ul class="c-ul"><li>Слайды в Figma и нейросетях</li><li>6 готовых работ в портфолио</li><li>Именной сертификат с QR-кодом</li></ul></div><div><div class="price">9 900 ₽ <s>16 000 ₽</s></div><div class="rass">от 825 ₽/мес.</div><button onclick="sel={name:'Инфографика и дизайн карточек',price:9900};go('buy')" class="btn b-blue full">Оформить доступ</button></div></div>
+        <div class="card hit"><div class="ribbon">Выбор 78% учеников</div><div><span class="c-tag">4 недели</span><h3>Менеджер маркетплейсов: Ozon + Wildberries</h3><ul class="c-ul"><li>Тренажер кабинетов Ozon и WB</li><li>Юнит-экономика и SEO-автопроверка</li><li>ИИ-наставник 24/7 + Сертификат</li></ul></div><div><div class="price">24 900 ₽ <s>45 000 ₽</s></div><div class="rass">от 2 075 ₽/мес.</div><button onclick="sel={name:'Менеджер маркетплейсов: Ozon + Wildberries',price:24900};go('buy')" class="btn b-blue full">Оформить доступ</button></div></div>
+        <div class="card"><div><span class="c-tag">6 недель</span><h3>Селлер с нуля: запуск магазина</h3><ul class="c-ul"><li>Выбор прибыльной ниши по цифрам</li><li>Поставщики РФ/Китай и Честный знак</li><li>Масштабирование + Сертификат</li></ul></div><div><div class="price">39 900 ₽ <s>69 000 ₽</s></div><div class="rass">от 3 325 ₽/мес.</div><button onclick="sel={name:'Селлер с нуля: запуск магазина',price:39900};go('buy')" class="btn b-blue full">Оформить доступ</button></div></div>
+      </div>
+    </div></section>
+    <section id="verify" class="sec dark-sec"><div class="w v-grid">
+      <div><h2>Реестр проверки сертификатов РФ</h2><p style="color:#94a3b8;margin:10px 0 18px;">Введите номер документа (например: <strong>TP-2026-1001</strong>).</p>
+      <div style="display:flex;gap:10px;max-width:460px;"><input id="vIn" value="TP-2026-1001" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;"><button onclick="checkCert()" class="btn b-blue">Проверить</button></div><div id="vOut"></div></div>
+      <div class="cert-mini"><div class="cert-mini-in"><p style="font-size:11px;font-weight:800;color:#2563eb;">ТОРГПУЛЬС • РЕЕСТР РФ</p><h3 style="font-size:22px;letter-spacing:2px;margin:6px 0;">СЕРТИФИКАТ</h3><p style="font-size:13px;color:#475569;">Официальный документ с печатью, подписью и QR-кодом</p></div></div>
+    </div></section>
+    <section class="sec"><div class="w"><div class="sec-h"><h2>Отзывы выпускников</h2></div><div class="grid3">${revs}</div></div></section>`;
 }
 function checkCert() {
   const id = document.getElementById('vIn').value.trim().toUpperCase();
@@ -66,25 +105,15 @@ function certTemplate(u) {
       </div>
     </div></div><button onclick="window.print()" class="btn b-blue">Скачать PDF / Распечатать сертификат</button></div>`;
 }
+
 function renderCab(m = 1, msg = '') {
   const u = DB.u;
-  if (m > 1 && !u.paid) {
-    msg = '🔒 Модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ в Админке (пароль: 2026).';
-    m = 1;
-  }
+  if (m > 1 && !u.paid) { msg = '🔒 Модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ в Админке (пароль: 2026).'; m = 1; }
   const lessons = {
-    1: `<h3>Модуль 1. Устройство кабинетов Ozon Seller и Wildberries</h3>
-        <div class="wb-screen"><div class="wb-pills"><span class="act">Товары и цены</span><span>Поставки FBO/FBS</span><span>Аналитика</span><span>Реклама</span></div>
-        <p style="font-size:14px;"><strong>Правило тренажера:</strong> Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает логистику WB на 35%.</p></div>`,
-    2: `<h3>Модуль 2. Симулятор юнит-экономики (Автопроверка 3 сек.)</h3>
-        <p style="margin:8px 0;"><strong>Задача:</strong> Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>. Введите чистую прибыль:</p>
-        <input type="number" id="cAns" placeholder="Введите 860"><button onclick="chkCalc()" class="btn b-blue">Проверить расчет</button>`,
-    3: `<h3>Модуль 3. Алгоритмическая проверка SEO-карточки</h3>
-        <p style="margin:8px 0;"><strong>Задача:</strong> Составьте заголовок для худи (25–60 симв., слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>):</p>
-        <input id="sAns" placeholder="Худи женское оверсайз теплое с начесом"><button onclick="chkSeo()" class="btn b-blue">Проверить SEO</button>`,
-    4: `<h3>Модуль 4. ИИ-наставник 24/7 + Финальный зачет</h3>
-        <div style="background:#eff6ff;padding:14px;border-radius:10px;margin:12px 0;font-size:14px;">🤖 <strong>ИИ-наставник:</strong> По FBO товар хранится на складе маркетплейса (быстрая доставка и выше в поиске). По FBS товар хранится у вас.</div>
-        <button onclick="exam()" class="btn b-gold full">Сдать финальный зачет и получить официальный сертификат</button>`
+    1: `<h3>Модуль 1. Устройство кабинетов Ozon Seller и Wildberries</h3><div class="wb-screen"><div class="wb-pills"><span class="act">Товары и цены</span><span>Поставки FBO/FBS</span><span>Аналитика</span><span>Реклама</span></div><p style="font-size:14px;"><strong>Правило тренажера:</strong> Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает логистику WB на 35%.</p></div>`,
+    2: `<h3>Модуль 2. Симулятор юнит-экономики (Автопроверка 3 сек.)</h3><p style="margin:8px 0;"><strong>Задача:</strong> Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>. Введите чистую прибыль:</p><input type="number" id="cAns" placeholder="Введите 860"><button onclick="chkCalc()" class="btn b-blue">Проверить расчет</button>`,
+    3: `<h3>Модуль 3. Алгоритмическая проверка SEO-карточки</h3><p style="margin:8px 0;"><strong>Задача:</strong> Составьте заголовок для худи (25–60 симв., слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>):</p><input id="sAns" placeholder="Худи женское оверсайз теплое с начесом"><button onclick="chkSeo()" class="btn b-blue">Проверить SEO</button>`,
+    4: `<h3>Модуль 4. ИИ-наставник 24/7 + Финальный зачет</h3><div style="background:#eff6ff;padding:14px;border-radius:10px;margin:12px 0;font-size:14px;">🤖 <strong>ИИ-наставник:</strong> По FBO товар хранится на складе маркетплейса (быстрая доставка и выше в поиске). По FBS товар хранится у вас.</div><button onclick="exam()" class="btn b-gold full">Сдать финальный зачет и получить официальный сертификат</button>`
   };
   document.getElementById('p-cab').innerHTML = `<div class="w" style="padding:30px 20px;">
     <div style="background:#070b14;color:#fff;padding:22px;border-radius:16px;margin-bottom:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
@@ -102,27 +131,20 @@ function renderCab(m = 1, msg = '') {
       <button onclick="renderCab(${m},'Спасибо! Передали ваше пожелание руководителю.')" class="btn btn-sm b-out">1–4 ★</button>
     </div></div><div class="box" style="user-select:none;"><div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЗАЩИТА КОНТЕНТА • ${u.email}</div>${lessons[m]}</div></div></div>`;
 }
+
 function chkCalc() {
-  if (Number(document.getElementById('cAns').value) === 860) {
-    DB.u.prog = Math.max(DB.u.prog, 50); save();
-    renderCab(2, '✅ Верно! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли.');
-  } else renderCab(2, '❌ Ошибка: вычтите 600 + 300 + 120 + 120 из 2000 ₽.');
+  if (Number(document.getElementById('cAns').value) === 860) { DB.u.prog = Math.max(DB.u.prog, 50); save(); renderCab(2, '✅ Верно! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли.'); }
+  else renderCab(2, '❌ Ошибка: вычтите 600 + 300 + 120 + 120 из 2000 ₽.');
 }
 
 function chkSeo() {
   const t = document.getElementById('sAns').value.trim(), l = t.toLowerCase();
-  if (t.length >= 25 && t.length <= 60 && l.includes('худи') && l.includes('оверсайз')) {
-    DB.u.prog = Math.max(DB.u.prog, 75); save();
-    renderCab(3, '✅ Алгоритм зачел SEO-заголовок!');
-  } else renderCab(3, '❌ Нужно 25–60 символов и слова «худи» и «оверсайз».');
+  if (t.length >= 25 && t.length <= 60 && l.includes('худи') && l.includes('оверсайз')) { DB.u.prog = Math.max(DB.u.prog, 75); save(); renderCab(3, '✅ Алгоритм зачел SEO-заголовок!'); }
+  else renderCab(3, '❌ Нужно 25–60 символов и слова «худи» и «оверсайз».');
 }
 
 function exam() {
-  if (!DB.u.cert) {
-    const id = 'TP-2026-' + Math.floor(2000 + Math.random() * 7999);
-    DB.u.cert = id; DB.u.prog = 100;
-    DB.reg.unshift({ cert: id, fio: DB.u.fio, course: DB.u.course, dt: '29.11.2026' }); save();
-  }
+  if (!DB.u.cert) { const id = 'TP-2026-' + Math.floor(2000 + Math.random() * 7999); DB.u.cert = id; DB.u.prog = 100; DB.reg.unshift({ cert: id, fio: DB.u.fio, course: DB.u.course, dt: '29.11.2026' }); save(); }
   renderCab(4, '🎉 Поздравляем! Официальный сертификат выпущен!');
 }
 
@@ -139,20 +161,18 @@ function renderAdm(msg = '') {
 
 function vip() {
   if (document.getElementById('aPwd').value !== '2026') return alert('Неверный пароль!');
-  const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim(), course = document.getElementById('aC').value;
-  if (!fio || !email) return alert('Введите ФИО и Email');
-  const id = 'TP-2026-' + Math.floor(1005 + Math.random() * 8990);
-  DB.u = { fio, email, course, paid: true, prog: 100, cert: id, ref: 'VIP10' };
-  DB.reg.unshift({ cert: id, fio, course, dt: '29.11.2026' }); save();
-  renderAdm(`✅ Готово! Выписан сертификат № ${id}. Нажмите «Кабинет / Демо» в шапке.`);
+const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim(), course = document.getElementById('aC').value;
+if (!fio || !email) return alert('Введите ФИО и Email');
+const id = 'TP-2026-' + Math.floor(1005 + Math.random() * 8990);
+DB.u = { fio, email, course, paid: true, prog: 100, cert: id, ref: 'VIP10' };
+DB.reg.unshift({ cert: id, fio, course, dt: '29.11.2026' }); save();
+renderAdm(✅ Готово! Выписан сертификат № ${id}. Нажмите «Кабинет / Демо» в шапке.);
 }
-
 function renderDoc(k) {
-  const t = k === 'oferta' ? 'Договор публичной оферты «ТОРГПУЛЬС»' : 'Политика конфиденциальности (152-ФЗ)';
-  const p = k === 'oferta'
-    ? `<p><strong>1. Предмет договора (ст. 429.4, 782, 1235 ГК РФ):</strong> Исполнитель предоставляет Заказчику неисключительную лицензию на ПО-тренажер «ТоргПульс» (70% стоимости тарифа) и услуги поэтапного открытия учебных модулей (30% стоимости тарифа).</p><p style="margin-top:12px;"><strong>2. Порядок оказания услуг и возвратов:</strong> Лицензия на ПО считается переданной с момента активации кабинета (70%). Услуги по модулям (30%) считаются оказанными поэтапно по мере открытия каждого модуля.</p><p style="margin-top:12px;"><strong>3. Защита авторских прав:</strong> Копирование материалов и передача доступа третьим лицам запрещены (штраф 100 000 ₽ по ст. 1301 ГК РФ).</p>`
-    : `<p><strong>1. Оператор персональных данных:</strong> ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН]. Серверы и базы данных размещены на территории Российской Федерации.</p><p style="margin-top:12px;"><strong>2. Цели и защита:</strong> ФИО, email и IP-адрес используются исключительно для исполнения договора, выпуска именного сертификата в реестре РФ и отправки чека 54-ФЗ.</p>`;
-  document.getElementById('p-' + k).innerHTML = `<div class="w" style="padding:40px 20px;"><div class="box"><h2>${t}</h2><div style="margin-top:14px;">${p}</div></div></div>`;
+const t = k === 'oferta' ? 'Договор публичной оферты «ТОРГПУЛЬС»' : 'Политика конфиденциальности (152-ФЗ)';
+const p = k === 'oferta'
+? <p><strong>1. Предмет договора (ст. 429.4, 782, 1235 ГК РФ):</strong> Исполнитель предоставляет Заказчику неисключительную лицензию на ПО-тренажер «ТоргПульс» (70% стоимости тарифа) и услуги поэтапного открытия учебных модулей (30% стоимости тарифа).</p><p style="margin-top:12px;"><strong>2. Порядок оказания услуг и возвратов:</strong> Лицензия на ПО считается переданной с момента активации кабинета (70%). Услуги по модулям (30%) считаются оказанными поэтапно по мере открытия каждого модуля.</p><p style="margin-top:12px;"><strong>3. Защита авторских прав:</strong> Копирование материалов и передача доступа третьим лицам запрещены (штраф 100 000 ₽ по ст. 1301 ГК РФ).</p>
+: <p><strong>1. Оператор персональных данных:</strong> ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН]. Серверы и базы данных размещены на территории Российской Федерации.</p><p style="margin-top:12px;"><strong>2. Цели и защита:</strong> ФИО, email и IP-адрес используются исключительно для исполнения договора, выпуска именного сертификата в реестре РФ и отправки чека 54-ФЗ.</p>;
+document.getElementById('p-' + k).innerHTML = <div class="w" style="padding:40px 20px;"><div class="box"><h2>${t}</h2><div style="margin-top:14px;">${p}</div></div></div>;
 }
-
 renderHome();
