@@ -1,8 +1,10 @@
-var certDB = [
+var defaultCerts = [
     { id: 'TP-2026-1001', fio: 'Смирнова Елена Викторовна', course: 'Менеджер маркетплейсов: Ozon + Wildberries', date: '25.11.2026', note: 'Подтвержден в реестре' },
     { id: 'TP-2026-1002', fio: 'Ковалев Дмитрий Андреевич', course: 'Селлер с нуля: запуск магазина на маркетплейсах', date: '26.11.2026', note: 'Подтвержден в реестре' },
     { id: 'TP-2026-1003', fio: 'Морозова Анна Сергеевна', course: 'Инфографика и дизайн карточек', date: '27.11.2026', note: 'Подтвержден в реестре' }
 ];
+
+var certDB = JSON.parse(localStorage.getItem('tp_certs')) || defaultCerts;
 
 var reviewsList = [
     { name: 'Елена Смирнова', certId: 'TP-2026-1001', source: 'Яндекс Карты ★★★★★', text: 'Никакой воды! За 3 недели прошла тренажеры по юнит-экономике и SEO карточек. Сразу после получения сертификата взяла первый магазин на ведение.' },
@@ -10,7 +12,7 @@ var reviewsList = [
     { name: 'Анна Морозова', certId: 'TP-2026-1003', source: 'Telegram-канал отзывов', text: 'Оформляла в рассрочку за 825 руб/мес на курс по инфографике. Окупила обучение с первых двух заказов карточек для WB!' }
 ];
 
-var student = {
+var student = JSON.parse(localStorage.getItem('tp_student')) || {
     name: 'Гость (Ознакомительный режим)',
     email: 'demo@torgpuls.ru',
     paid: false,
@@ -26,13 +28,13 @@ var modules = [
         free: true,
         content: '<h3>Урок 1. Интерактивная схема кабинета Ozon / WB</h3>' +
             '<p style="color:#64748b; font-size:0.9rem; margin:6px 0 14px;">Ознакомительный экран. В полной версии открыты все схемы разделов, таблицы и ИИ-наставник.</p>' +
-            '<div class="wb-screen"><div class="wb-tabs"><span class="wb-tab on">Товары и цены</span><span class="wb-tab">Поставки FBO/FBS</span><span class="wb-tab">Аналитика</span><span class="wb-tab">Реклама</span></div>' +
-            '<p style="font-size:0.9rem;"><strong>Совет тренажера:</strong> Всегда проверяйте габариты упаковки в см перед отправкой на склад — ошибка на 2 см увеличивает стоимость логистики WB на 35%.</p></div>' +
+            '<section class="wb-screen"><p class="wb-tabs"><span class="wb-tab on">Товары и цены</span><span class="wb-tab">Поставки FBO/FBS</span><span class="wb-tab">Аналитика</span><span class="wb-tab">Реклама</span></p>' +
+            '<p style="font-size:0.9rem;"><strong>Совет тренажера:</strong> Всегда проверяйте габариты упаковки в см перед отправкой на склад — ошибка на 2 см увеличивает стоимость логистики WB на 35%.</p></section>' +
             '<p style="margin:14px 0 8px;"><strong>Мини-тест:</strong> Что нужно проверить в первую очередь, чтобы не переплачивать за логистику?</p>' +
-            '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+            '<p style="display:flex; gap:10px; flex-wrap:wrap;">' +
             '<button class="btn btn-outline btn-sm" onclick="testQ(false)">Цвет фона на обложке</button>' +
-            '<button class="btn btn-outline btn-sm" onclick="testQ(true)">Точные габариты упаковки в см</button></div>' +
-            '<div id="qOut" style="margin-top:10px; font-weight:600;"></div>'
+            '<button class="btn btn-outline btn-sm" onclick="testQ(true)">Точные габариты упаковки в см</button></p>' +
+            '<p id="qOut" style="margin-top:10px; font-weight:600;"></p>'
     },
     {
         id: 2,
@@ -40,10 +42,10 @@ var modules = [
         free: false,
         content: '<h3>Урок 2. Практический расчет прибыли товара</h3>' +
             '<p style="color:#64748b; font-size:0.92rem; margin:6px 0 14px;">Задача: Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>.</p>' +
-            '<div class="sim-panel"><label style="display:block; margin-bottom:8px; font-weight:600;">Введите чистую прибыль с 1 продажи (в рублях):</label>' +
+            '<section class="sim-panel"><label style="display:block; margin-bottom:8px; font-weight:600;">Введите чистую прибыль с 1 продажи (в рублях):</label>' +
             '<input type="number" id="inUnit" class="form-input" placeholder="Введите число (подсказка: 860)">' +
             '<button class="btn btn-primary btn-sm" onclick="testUnit()">Проверить расчет за 3 сек.</button>' +
-            '<div id="unitOut" style="margin-top:10px; font-weight:600;"></div></div>'
+            '<p id="unitOut" style="margin-top:10px; font-weight:600;"></p></section>'
     },
     {
         id: 3,
@@ -51,9 +53,9 @@ var modules = [
         free: false,
         content: '<h3>Урок 3. Тренажер SEO-заголовка</h3>' +
             '<p style="color:#64748b; font-size:0.92rem; margin:6px 0 14px;">Составьте заголовок для женского худи (длина от 25 до 60 символов, обязательно слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>).</p>' +
-            '<div class="sim-panel"><input type="text" id="inSeo" class="form-input" placeholder="Например: Худи женское оверсайз теплое с начесом">' +
+            '<section class="sim-panel"><input type="text" id="inSeo" class="form-input" placeholder="Например: Худи женское оверсайз теплое с начесом">' +
             '<button class="btn btn-primary btn-sm" onclick="testSeo()">Проверить SEO-алгоритмом</button>' +
-            '<div id="seoOut" style="margin-top:10px; font-weight:600;"></div></div>'
+            '<p id="seoOut" style="margin-top:10px; font-weight:600;"></p></section>'
     },
     {
         id: 4,
@@ -61,29 +63,17 @@ var modules = [
         free: false,
         content: '<h3>Урок 4. Консультация с ИИ-наставником</h3>' +
             '<p style="color:#64748b; font-size:0.92rem; margin:6px 0 14px;">Задайте вопрос по работе на маркетплейсах — нейросеть ответит круглосуточно.</p>' +
-            '<div class="sim-panel"><input type="text" id="inAi" class="form-input" value="В чем разница между FBO и FBS?">' +
+            '<section class="sim-panel"><input type="text" id="inAi" class="form-input" value="В чем разница между FBO и FBS?">' +
             '<button class="btn btn-primary btn-sm" onclick="testAi()">Спросить ИИ-наставника</button>' +
-            '<div id="aiOut" style="margin-top:12px; font-size:0.92rem; color:#1e293b;"></div></div>'
+            '<p id="aiOut" style="margin-top:12px; font-size:0.92rem; color:#1e293b;"></p></section>'
     }
 ];
 
 var currentModIdx = 0;
 
-function goScreen(name) {
-    document.getElementById('screen-landing').style.display = name === 'landing' ? 'block' : 'none';
-    document.getElementById('screen-cabinet').style.display = name === 'cabinet' ? 'block' : 'none';
-    document.getElementById('screen-admin').style.display = name === 'admin' ? 'block' : 'none';
-    window.scrollTo(0, 0);
-    if (name === 'cabinet') drawCabinet();
-    if (name === 'admin') drawAdmin();
-}
-
-function jumpTo(id) {
-    goScreen('landing');
-    setTimeout(function() {
-        var el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
+function saveState() {
+    localStorage.setItem('tp_certs', JSON.stringify(certDB));
+    localStorage.setItem('tp_student', JSON.stringify(student));
 }
 
 function drawReviews() {
@@ -92,18 +82,18 @@ function drawReviews() {
     var html = '';
     for (var i = 0; i < reviewsList.length; i++) {
         var r = reviewsList[i];
-        html += '<div class="rev-card"><div><div class="rev-head">' +
+        html += '<article class="rev-card"><header><p class="rev-head">' +
             '<span class="rev-cert-link" onclick="verifyFromReview(\'' + r.certId + '\')">Сертификат № ' + r.certId + ' ✓</span>' +
-            '<span class="rev-badge">' + r.source + '</span></div>' +
-            '<p style="font-size:0.94rem; color:#334155; margin-bottom:12px;">«' + r.text + '»</p></div>' +
-            '<strong>' + r.name + '</strong></div>';
+            '<span class="rev-badge">' + r.source + '</span></p>' +
+            '<p style="font-size:0.94rem; color:#334155; margin-bottom:12px;">«' + r.text + '»</p></header>' +
+            '<strong>' + r.name + '</strong></article>';
     }
     box.innerHTML = html;
 }
 
 function verifyFromReview(id) {
     document.getElementById('verifyCodeInput').value = id;
-    jumpTo('verify');
+    document.getElementById('verify').scrollIntoView({ behavior: 'smooth' });
     runVerify();
 }
 
@@ -142,9 +132,10 @@ function completeBuy(e) {
     student.name = document.getElementById('buyerName').value;
     student.email = document.getElementById('buyerEmail').value;
     student.paid = true;
+    saveState();
     closeWin('buyModal');
-    alert('Оплата прошла успешно! Чек 54-ФЗ направлен на ' + student.email + '. Согласие с Офертой и Политикой 152-ФЗ зафиксировано.');
-    goScreen('cabinet');
+    alert('Оплата прошла успешно! Чек 54-ФЗ направлен на ' + student.email + '. Переходим в личный кабинет.');
+    window.location.href = 'cabinet.html';
 }
 
 function setCabTab(tab) {
@@ -153,7 +144,9 @@ function setCabTab(tab) {
 }
 
 function drawCabinet() {
-    document.getElementById('cabTitle').innerText = 'Ученик: ' + student.name;
+    var titleEl = document.getElementById('cabTitle');
+    if (!titleEl) return;
+    titleEl.innerText = 'Ученик: ' + student.name;
     document.getElementById('cabSub').innerText = student.paid ? ('Активный курс: ' + student.course) : 'Модуль 1 открыт для ознакомления • Модули 2–4 закрыты до оплаты';
     document.getElementById('wmText').innerText = 'ТОРГПУЛЬС • ' + student.email;
 
@@ -172,19 +165,19 @@ function drawCabinet() {
     var mod = modules[currentModIdx];
     var doneNow = student.done.indexOf(mod.id) !== -1;
     document.getElementById('lessonBody').innerHTML = mod.content +
-        '<div style="margin-top:24px; padding-top:16px; border-top:1px solid #e2e8f0;">' +
-        '<button class="btn btn-primary" onclick="markModDone(' + mod.id + ')">' + (doneNow ? 'Модуль освоен ✓' : 'Подтвердить освоение модуля ✓') + '</button></div>';
+        '<p style="margin-top:24px; padding-top:16px; border-top:1px solid #e2e8f0;">' +
+        '<button class="btn btn-primary" onclick="markModDone(' + mod.id + ')">' + (doneNow ? 'Модуль освоен ✓' : 'Подтвердить освоение модуля ✓') + '</button></p>';
 
     var pct = Math.round((student.done.length / modules.length) * 100);
     document.getElementById('progPct').innerText = pct + '%';
     document.getElementById('progBar').style.width = pct + '%';
 
     var certBtn = document.getElementById('btnOpenCert');
-var certHint = document.getElementById('certHint');
-if (pct === 100 || student.certId) {
-certBtn.disabled = false;
-certHint.innerText = 'Поздравляем! Официальный сертификат сформирован.';
-if (!student.certId) {
+    var certHint = document.getElementById('certHint');
+    if (pct === 100 || student.certId) {
+        certBtn.disabled = false;
+        certHint.innerText = 'Поздравляем! Официальный сертификат сформирован.';
+        if (!student.certId) {
 student.certId = 'TP-2026-' + Math.floor(2000 + Math.random() * 7000);
 certDB.unshift({
 id: student.certId,
@@ -193,13 +186,14 @@ course: student.course,
 date: new Date().toLocaleDateString('ru-RU'),
 note: 'Сдан итоговый практикум (100%)'
 });
+saveState();
 }
 }
 }
 function pickModule(idx) {
 var mod = modules[idx];
 if (!mod.free && !student.paid) {
-alert('Этот модуль закрыт. Чтобы открыть тренажеры юнит-экономики, SEO и получить сертификат — оформите доступ на главной странице или выдайте VIP-доступ себе в разделе «Админка»!');
+alert('Этот модуль закрыт. Оформите доступ на главной странице или выдайте VIP-доступ себе в Админке!');
 return;
 }
 currentModIdx = idx;
@@ -208,6 +202,7 @@ drawCabinet();
 function markModDone(id) {
 if (student.done.indexOf(id) === -1) {
 student.done.push(id);
+saveState();
 }
 drawCabinet();
 }
@@ -261,8 +256,9 @@ date: new Date().toLocaleDateString('ru-RU'),
 note: 'VIP-доступ администратора (' + mail + ')'
 });
 student = { name: fio, email: mail, paid: true, course: tariff, done: [], certId: newCode };
+saveState();
 drawAdmin();
-alert('Готово! Для ' + fio + ' открыт полный доступ ко всем модулям и выписан сертификат № ' + newCode + '. Нажмите «Открыть» рядом с фамилией, чтобы увидеть документ!');
+alert('Готово! Для ' + fio + ' открыт полный доступ ко всем модулям и выписан сертификат № ' + newCode + '. Нажмите «Открыть» рядом с фамилией!');
 }
 function drawAdmin() {
 var box = document.getElementById('adminRegistryBox');
