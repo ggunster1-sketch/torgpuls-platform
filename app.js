@@ -183,18 +183,72 @@ function delCert(idx) {
   if (mode === 'study') {
     DB.u = { fio, email, cid, paid: true, done: Array.of(), cert: '', ref: 'TP' + CUR_YEAR };
     save();
-    renderAdm(`✅ Открыт доступ к обучению для ${fio}.`);
+   let admAuth = false, admFails = 0;
+function renderAdm(msg = '') {
+  if (!admAuth) {
+    document.getElementById('p-adm').innerHTML = `<div class="w" style="max-width:420px;padding:60px 20px;"><div class="box">
+      <h3>Закрытая панель управления</h3><p style="font-size:13px;color:#64748b;margin:6px 0 14px;">Защищенный вход для руководителя платформы.</p>
+      <input id="aLoginPwd" type="password" placeholder="Пароль администратора">
+      <button onclick="loginAdm()" class="btn b-gold full">Авторизоваться</button>
+    </div></div>`;
+    return;
+  }
+  const list = DB.reg.map((r, i) => `<div style="padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div><strong>${r.fio}</strong> • ${r.course} • <strong style="color:#1d4ed8;">${r.cert}</strong></div>
+    <button onclick="DB.reg.splice(${i},1);save();renderAdm('🗑 Запись удалена.');" class="btn btn-sm b-dark">Удалить</button>
+  </div>`).join('');
+  document.getElementById('p-adm').innerHTML = `<div class="w" style="padding:30px 20px;"><div class="cab-grid">
+    <div class="box"><h3>Выдача доступа + отправка на Email</h3>${msg ? `<div style="padding:10px;background:#ecfdf5;color:#065f46;border-radius:8px;font-size:13px;font-weight:600;margin:8px 0;">${msg}</div>` : ''}
+      <input id="aFio" placeholder="ФИО ученика"><input id="aMail" type="email" placeholder="Email ученика">
+      <select id="aC"><option value="manager">Менеджер маркетплейсов: Ozon + Wildberries</option><option value="design">Инфографика и дизайн карточек</option><option value="seller">Селлер с нуля: запуск магазина</option></select>
+      <select id="aMode"><option value="study">Полный доступ к обучению (с экзаменом)</option><option value="vip">VIP-доступ + крипто-сертификат сразу</option></select>
+      <button onclick="vip()" class="btn b-gold full" style="margin-bottom:10px;">Выдать доступ и отправить письмо</button>
+      <button onclick="selfTest()" class="btn b-teal full">🧪 Открыть тест-доступ себе (Анастасия)</button>
+    </div><div class="box"><h3>Реестр сертификатов РФ</h3>${list}</div>
+  </div></div>`;
+}  
+
+function loginAdm() {
+  if (admFails >= 3) return alert('Вход временно заблокирован.');
+  if (document.getElementById('aLoginPwd').value === '2026') { admAuth = true; renderAdm(); }
+  else { admFails++; alert('Неверный пароль. Осталось попыток: ' + (3 - admFails)); }
+}
+
+function sendAccessMail(fio, email, pass, cTitle, certId) {
+  fetch('api.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'send_access', fio, email, pass, course: cTitle, cert: certId })
+  }).catch(() => {});
+}
+
+function vip() {
+  const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim(), cid = document.getElementById('aC').value, mode = document.getElementById('aMode').value;
+  if (!fio || !email) return alert('Введите ФИО и Email ученика');
+  const cTitle = COURSES_DB[cid].title, pass = 'TP-' + Math.floor(100000 + Math.random() * 899999);
+  if (mode === 'study') {
+    DB.u = { fio, email, pass, cid, paid: true, done: Array.of(), cert: '', ref: 'TP' + CUR_YEAR };
+    save(); sendAccessMail(fio, email, pass, cTitle, '');
+    renderAdm(`✅ Доступ открыт для ${fio}. Письмо отправлено на ${email}.<br>Логин: <strong>${email}</strong> • Пароль: <strong>${pass}</strong>`);
   } else {
     const id = genSecureCertId();
-    DB.u = { fio, email, cid, paid: true, done: Array.of(0, 1, 2), cert: id, ref: 'VIP' };
+    DB.u = { fio, email, pass, cid, paid: true, done: Array.of(0, 1, 2, 3), cert: id, ref: 'VIP' };
     DB.reg.unshift({ cert: id, fio, course: cTitle, dt: TODAY_STR });
-    save();
-    renderAdm(`✅ Выдан VIP-доступ и сертификат № ${id} для ${fio}.`);
+    save(); sendAccessMail(fio, email, pass, cTitle, id);
+    renderAdm(`✅ VIP-доступ и сертификат № ${id} выданы для ${fio}.<br>Письмо отправлено на ${email} (Пароль: <strong>${pass}</strong>)`);
   }
 }
 
+function selfTest() {
+  const cid = document.getElementById('aC').value;
+  DB.u = { fio: 'Козина Анастасия Сергеевна (Тест)', email: 'support@torgpuls.ru', pass: 'ADMIN2026', cid, paid: true, done: Array.of(), cert: '', ref: 'OWNER' };
+  save(); go('cab');
+}
+
 window.addEventListener('load', () => {
+  if (!document.getElementById('cookieBar') && !localStorage.getItem('tp_ck')) {
+    document.body.insertAdjacentHTML('beforeend', `<div id="cookieBar" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:0 auto;background:#0f172a;color:#fff;padding:16px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.35);z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid rgba(255,255,255,0.12);font-size:13px;"><span>Мы используем файлы cookie для работы тренажера и сохранения прогресса по <a href="privacy.html" style="color:#60a5fa;text-decoration:underline;">152-ФЗ</a>.</span><button onclick="localStorage.setItem('tp_ck','1');document.getElementById('cookieBar').style.display='none'" class="btn btn-sm b-teal">Принять</button></div>`);
+  }
   const h = location.hash.replace('#', '');
   if (['cab', 'adm'].includes(h)) go(h);
 });
-  
