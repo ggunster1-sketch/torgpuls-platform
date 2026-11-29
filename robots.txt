@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /cabinet.html
+
+User-agent: Yandex
+Allow: /
+Disallow: /admin.html
+Disallow: /cabinet.html
+Clean-param: ref&vid /
+
+Sitemap: https://torgpuls.ru/sitemap.xml
