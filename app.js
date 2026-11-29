@@ -2,7 +2,7 @@ const DB = JSON.parse(localStorage.getItem('tp_db') || 'null') || {
   u: { fio: 'Гость (Демо)', email: 'demo@torgpuls.ru', course: 'Менеджер маркетплейсов: Ozon + Wildberries', paid: false, prog: 25, cert: '', ref: 'TP2026' },
   reg: [
     { cert: 'TP-2026-1001', fio: 'Смирнова Елена Викторовна', course: 'Менеджер маркетплейсов: Ozon + Wildberries', dt: '28.11.2026' },
-    { cert: 'TP-2026-1002', fio: 'Ковалев Дмитрий Андреевич', course: 'Селлер с нуля: запуск магазина на маркетплейсах', dt: '29.11.2026' }
+    { cert: 'TP-2026-1002', fio: 'Ковалев Дмитрий Андреевич', course: 'Селлер с нуля: запуск магазина', dt: '29.11.2026' }
   ]
 };
 let sel = { name: 'Менеджер маркетплейсов: Ozon + Wildberries', price: 24900 };
@@ -10,8 +10,8 @@ const save = () => localStorage.setItem('tp_db', JSON.stringify(DB));
 
 function go(id) {
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-  const target = document.getElementById('p-' + id);
-  if (target) target.classList.add('active');
+  const t = document.getElementById('p-' + id);
+  if (t) t.classList.add('active');
   window.scrollTo(0, 0);
   if (id === 'cab') renderCab();
   if (id === 'adm') renderAdm();
@@ -30,14 +30,20 @@ function openBuy(name, price) {
   sel = { name, price };
   document.getElementById('p-buy').innerHTML = `<div class="w" style="max-width:500px;padding:44px 20px;"><div class="box">
     <h2>Оформление доступа</h2><p style="color:#2563eb;font-weight:700;margin:6px 0;">${sel.name}</p>
-    <h3 style="font-size:24px;margin-bottom:16px;">К оплате: ${sel.price.toLocaleString('ru-RU')} ₽ <span style="font-size:13px;color:#10b981;">(рассрочка 0%)</span></h3>
+    <h3 id="bSum" style="font-size:24px;margin-bottom:16px;">К оплате: ${sel.price.toLocaleString('ru-RU')} ₽ <span style="font-size:13px;color:#10b981;">(рассрочка 0%)</span></h3>
     <label>Ваши ФИО (для договора и именного сертификата):</label><input id="bFio" placeholder="Иванова Анна Сергеевна">
     <label>Ваш Email (логин для входа в кабинет):</label><input id="bMail" type="email" placeholder="anna@mail.ru">
-    <label>Промокод друга на скидку 1 000 ₽ (если есть):</label><input id="bPromo" placeholder="Например: ELENA10">
+    <label>Промокод друга на скидку 1 000 ₽:</label><input id="bPromo" oninput="applyPromo()" placeholder="Например: ELENA10">
     <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Оплачивая доступ, вы принимаете <a href="#oferta" onclick="go('oferta');return false">Публичную оферту</a> (70% ПО, 30% модули) и <a href="#privacy" onclick="go('privacy');return false">Политику 152-ФЗ</a>.</p>
     <button onclick="pay()" class="btn b-blue full">Оплатить и открыть личный кабинет</button>
   </div></div>`;
   go('buy');
+}
+
+function applyPromo() {
+  const code = document.getElementById('bPromo').value.trim();
+  const finalPrice = code.length >= 4 ? Math.max(1000, sel.price - 1000) : sel.price;
+  document.getElementById('bSum').innerHTML = `К оплате: ${finalPrice.toLocaleString('ru-RU')} ₽ ${code.length >= 4 ? '<span style="font-size:13px;color:#10b981;">(скидка 1 000 ₽ применена!)</span>' : '<span style="font-size:13px;color:#10b981;">(рассрочка 0%)</span>'}`;
 }
 
 function pay() {
@@ -46,7 +52,6 @@ function pay() {
   DB.u = { fio, email, course: sel.name, paid: true, prog: 25, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
   save(); go('cab');
 }
-
 function certTemplate(u) {
   return `<div class="box" style="border:2px solid #10b981;"><h3 style="color:#059669;">🎓 Ваш официальный сертификат сформирован и внесен в реестр РФ!</h3>
     <div id="printCert" class="cert-a4"><div class="cert-frame">
@@ -62,9 +67,10 @@ function certTemplate(u) {
       </div>
     </div></div><button onclick="window.print()" class="btn b-blue">Скачать PDF / Распечатать сертификат</button></div>`;
 }
+
 function renderCab(m = 1, msg = '') {
   const u = DB.u;
-  if (m > 1 && !u.paid) { msg = '🔒 Модуль закрыт. Оформите доступ на главной или выдайте VIP-доступ в Админке (пароль: 2026).'; m = 1; }
+  if (m > 1 && !u.paid) { msg = '🔒 Модуль закрыт. Оформите доступ на главной странице.'; m = 1; }
   const lessons = {
     1: `<h3>Модуль 1. Устройство кабинетов Ozon Seller и Wildberries</h3><div class="wb-screen"><div class="wb-pills"><span class="act">Товары и цены</span><span>Поставки FBO/FBS</span><span>Аналитика</span><span>Реклама</span></div><p style="font-size:14px;"><strong>Правило тренажера:</strong> Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает логистику WB на 35%.</p></div>`,
     2: `<h3>Модуль 2. Симулятор юнит-экономики (Автопроверка 3 сек.)</h3><p style="margin:8px 0;"><strong>Задача:</strong> Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>. Введите чистую прибыль:</p><input type="number" id="cAns" placeholder="Введите 860"><button onclick="chkCalc()" class="btn b-blue">Проверить расчет</button>`,
@@ -87,7 +93,6 @@ function renderCab(m = 1, msg = '') {
       <button onclick="renderCab(${m},'Спасибо! Передали ваше пожелание руководителю.')" class="btn btn-sm b-out">1–4 ★</button>
     </div></div><div class="box" style="user-select:none;"><div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЗАЩИТА КОНТЕНТА • ${u.email}</div>${lessons[m]}</div></div></div>`;
 }
-
 function chkCalc() {
   if (Number(document.getElementById('cAns').value) === 860) { DB.u.prog = Math.max(DB.u.prog, 50); save(); renderCab(2, '✅ Верно! 2000 - 600 - 300 - 120 - 120 = 860 ₽ чистой прибыли.'); }
   else renderCab(2, '❌ Ошибка: вычтите 600 + 300 + 120 + 120 из 2000 ₽.');
@@ -104,19 +109,27 @@ function exam() {
   renderCab(4, '🎉 Поздравляем! Официальный сертификат выпущен!');
 }
 
+let admAuth = false;
 function renderAdm(msg = '') {
+  if (!admAuth) {
+    document.getElementById('p-adm').innerHTML = `<div class="w" style="max-width:420px;padding:60px 20px;"><div class="box">
+      <h3>Закрытый раздел управления</h3><p style="font-size:13px;color:#64748b;margin:6px 0 14px;">Доступ только для владельца платформы «ТОРГПУЛЬС».</p>
+      <input id="aLoginPwd" type="password" placeholder="Введите пароль администратора">
+      <button onclick="if(document.getElementById('aLoginPwd').value==='2026'){admAuth=true;renderAdm();}else alert('Неверный пароль');" class="btn b-gold full">Войти в панель</button>
+    </div></div>`;
+    return;
+  }
   const list = DB.reg.map(r => `<div style="padding:10px 0;border-bottom:1px solid #e2e8f0;"><strong>${r.fio}</strong> • ${r.course} • <strong style="color:#2563eb;">${r.cert}</strong></div>`).join('');
   document.getElementById('p-adm').innerHTML = `<div class="w" style="padding:30px 20px;"><div class="cab-grid">
     <div class="box"><h3>Выдать VIP-доступ + Сертификат</h3>${msg ? `<p style="color:#10b981;font-weight:700;margin:8px 0;">${msg}</p>` : ''}
-      <input id="aPwd" type="password" value="2026" placeholder="Пароль (2026)"><input id="aFio" placeholder="ФИО ученика"><input id="aMail" placeholder="Email ученика">
+      <input id="aFio" placeholder="ФИО ученика (например, для сестры)"><input id="aMail" placeholder="Email ученика">
       <select id="aC"><option>Менеджер маркетплейсов: Ozon + Wildberries</option><option>Инфографика и дизайн карточек</option><option>Селлер с нуля: запуск магазина</option></select>
       <button onclick="vip()" class="btn b-gold full">Выдать доступ и сертификат</button>
-    </div><div class="box"><h3>Реестр сертификатов</h3>${list}</div>
+    </div><div class="box"><h3>Реестр сертификатов РФ</h3>${list}</div>
   </div></div>`;
 }
 
 function vip() {
-  if (document.getElementById('aPwd').value !== '2026') return alert('Неверный пароль!');
   const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim(), course = document.getElementById('aC').value;
   if (!fio || !email) return alert('Введите ФИО и Email');
   const id = 'TP-2026-' + Math.floor(1005 + Math.random() * 8990);
@@ -132,3 +145,8 @@ function renderDoc(k) {
     : `<p><strong>1. Оператор персональных данных:</strong> ИП / Самозанятый [Ваши ФИО], ИНН [Ваш ИНН]. Серверы и базы данных размещены на территории Российской Федерации.</p><p style="margin-top:12px;"><strong>2. Цели и защита:</strong> ФИО, email и IP-адрес используются исключительно для исполнения договора, выпуска именного сертификата в реестре РФ и отправки чека 54-ФЗ.</p>`;
   document.getElementById('p-' + k).innerHTML = `<div class="w" style="padding:40px 20px;"><div class="box"><h2>${t}</h2><div style="margin-top:14px;">${p}</div></div></div>`;
 }
+
+window.addEventListener('load', () => {
+  const h = location.hash.replace('#', '');
+  if (['cab', 'adm', 'oferta', 'privacy'].includes(h)) go(h);
+});
