@@ -123,3 +123,21 @@ input, select, textarea { width: 100%; padding: 11px 14px; border: 1px solid #cb
   #printCert, #printCert * { visibility: visible; }
   #printCert { position: fixed; left: 0; top: 0; width: 100%; }
 }
+/* Фирменная палитра кнопок ТОРГПУЛЬС 2026–2027 */
+.b-blue { background: linear-gradient(135deg, #1d4ed8, #1e40af) !important; color: #fff !important; border: none; }
+.b-blue:hover { background: linear-gradient(135deg, #1e40af, #172554) !important; transform: translateY(-1px); }
+.b-teal { background: linear-gradient(135deg, #0f766e, #115e59) !important; color: #fff !important; border: none; }
+.b-teal:hover { background: linear-gradient(135deg, #115e59, #134e4a) !important; transform: translateY(-1px); }
+.b-gold { background: linear-gradient(135deg, #b45309, #92400e) !important; color: #fff !important; border: none; }
+.b-gold:hover { background: linear-gradient(135deg, #92400e, #78350f) !important; transform: translateY(-1px); }
+.b-dark { background: #334155 !important; color: #fff !important; border: 1px solid #475569; }
+.b-dark:hover { background: #1e293b !important; }
+
+/* Защитный водяной знак и анти-копирование */
+.sec-lesson { position: relative; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.wm-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(-18deg); font-size: 15px; font-weight: 800;
+  color: rgba(15, 23, 42, 0.045); letter-spacing: 2px; text-align: center;
+}
