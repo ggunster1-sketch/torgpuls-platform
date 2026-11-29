@@ -176,12 +176,21 @@ function delCert(idx) {
   DB.reg.splice(idx, 1); save(); renderAdm('🗑 Запись удалена из реестра.');
 }
 
-function vip() {
+  function vip() {
   const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim(), cid = document.getElementById('aC').value, mode = document.getElementById('aMode').value;
   if (!fio || !email) return alert('Введите ФИО и Email');
   const cTitle = COURSES_DB[cid].title;
-  if (mode === 'study') { DB.u = { fio, email, cid, paid: true, done: [], cert: '', ref: 'TP' + CUR_YEAR }; save(); renderAdm(`✅ Открыт доступ к обучению для ${fio}.`); }
-  else { const id = genSecureCertId(); DB.u = { fio, email, cid, paid: true, done:, cert: id, ref: 'VIP' }; DB.reg.unshift({ cert: id, fio, course: cTitle, dt: TODAY_STR }); save(); renderAdm(`✅ Выдан VIP-доступ и сертификат № ${id} для ${fio}.`); }
+  if (mode === 'study') {
+    DB.u = { fio, email, cid, paid: true, done: Array.of(), cert: '', ref: 'TP' + CUR_YEAR };
+    save();
+    renderAdm(`✅ Открыт доступ к обучению для ${fio}.`);
+  } else {
+    const id = genSecureCertId();
+    DB.u = { fio, email, cid, paid: true, done: Array.of(0, 1, 2), cert: id, ref: 'VIP' };
+    DB.reg.unshift({ cert: id, fio, course: cTitle, dt: TODAY_STR });
+    save();
+    renderAdm(`✅ Выдан VIP-доступ и сертификат № ${id} для ${fio}.`);
+  }
 }
 
 window.addEventListener('load', () => {
