@@ -81,12 +81,7 @@ function certTemplate(u) {
 function renderCab(m = 1, msg = '') {
   const u = DB.u;
   if (m > 1 && !u.paid) { msg = '🔒 Модуль закрыт. Оформите доступ на главной странице.'; m = 1; }
-  const lessons = {
-    1: `<h3>Модуль 1. Устройство кабинетов Ozon Seller и Wildberries</h3><div class="wb-screen"><div class="wb-pills"><span class="act">Товары и цены</span><span>Поставки FBO/FBS</span><span>Аналитика</span><span>Реклама</span></div><p style="font-size:14px;"><strong>Правило тренажера:</strong> Всегда измеряйте габариты упаковки в см перед отгрузкой — ошибка на 2 см увеличивает логистику WB на 35%.</p></div>`,
-    2: `<h3>Модуль 2. Симулятор юнит-экономики (Автопроверка 3 сек.)</h3><p style="margin:8px 0;"><strong>Задача:</strong> Цена продажи <strong>2 000 ₽</strong>, закупка <strong>600 ₽</strong>, комиссия МП <strong>15% (300 ₽)</strong>, логистика <strong>120 ₽</strong>, налог <strong>6% (120 ₽)</strong>. Введите чистую прибыль:</p><input type="number" id="cAns" placeholder="Введите 860"><button onclick="chkCalc()" class="btn b-blue">Проверить расчет</button>`,
-    3: `<h3>Модуль 3. Алгоритмическая проверка SEO-карточки</h3><p style="margin:8px 0;"><strong>Задача:</strong> Составьте заголовок для худи (25–60 симв., слова <strong>«худи»</strong> и <strong>«оверсайз»</strong>):</p><input id="sAns" placeholder="Худи женское оверсайз теплое с начесом"><button onclick="chkSeo()" class="btn b-blue">Проверить SEO</button>`,
-    4: `<h3>Модуль 4. ИИ-наставник 24/7 + Финальный зачет</h3><div style="background:#eff6ff;padding:14px;border-radius:10px;margin:12px 0;font-size:14px;">🤖 <strong>ИИ-наставник:</strong> По FBO товар хранится на складе маркетплейса (быстрая доставка и выше в поиске). По FBS товар хранится у вас.</div><button onclick="exam()" class="btn b-gold full">Сдать финальный зачет и получить официальный сертификат</button>`
-  };
+    const lessons = typeof LESSONS_DATA !== 'undefined' ? LESSONS_DATA : {};
   document.getElementById('p-cab').innerHTML = `<div class="w" style="padding:30px 20px;">
     <div style="background:#070b14;color:#fff;padding:22px;border-radius:16px;margin-bottom:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
       <div><h2>Ученик: ${u.fio}</h2><p style="color:#93c5fd;">Курс: ${u.course} • Прогресс: ${u.prog}%</p></div>
