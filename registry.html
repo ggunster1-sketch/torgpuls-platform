@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Реестр сертификатов выпускников РФ — ТОРГПУЛЬС 2026</title>
+  <meta name="description" content="Официальный реестр проверки подлинности сертификатов образовательной платформы ТОРГПУЛЬС по номеру документа или QR-коду.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="w top-in">
+      <a href="index.html" ondblclick="location.href='index.html#adm'" class="logo">ТОРГ<span>ПУЛЬС</span></a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="programs.html">Программы и тарифы</a>
+        <a href="about.html">О платформе</a>
+        <a href="registry.html" style="color:#fff;">Реестр сертификатов</a>
+        <a href="oferta.html">Документы РФ</a>
+      </nav>
+      <div class="nav-btns">
+        <a href="index.html#cab" class="btn btn-sm b-glass">Кабинет / Демо</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sec dark-sec" style="min-height:65vh;">
+    <div class="w v-grid">
+      <div>
+        <h1>Официальный реестр сертификатов РФ</h1>
+        <p style="color:#94a3b8;margin:10px 0 18px;line-height:1.6;">Для проверки подлинности документа введите регистрационный номер сертификата (например: <strong>TP-2026-1001</strong> или <strong>TP-2026-1002</strong>) или отсканируйте QR-код на бланке выпускника.</p>
+        <div style="display:flex;gap:10px;max-width:460px;">
+          <input id="vIn" value="TP-2026-1001" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;">
+          <button onclick="checkCert()" class="btn b-blue">Проверить</button>
+        </div>
+        <div id="vOut"></div>
+      </div>
+      <div class="cert-mini"><div class="cert-mini-in"><p style="font-size:11px;font-weight:800;color:#2563eb;">ТОРГПУЛЬС • РЕЕСТР РФ</p><h3 style="font-size:22px;letter-spacing:2px;margin:6px 0;">СЕРТИФИКАТ</h3><p style="font-size:13px;color:#475569;">Подтверждает успешную сдачу итоговой аттестации по стандартам 2026 года</p></div></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="w foot-grid">
+      <div><strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong><p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.</p></div>
+      <div><h4>Юридическая защита (Законы РФ)</h4><p style="margin-bottom:6px;"><a href="oferta.html">• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)</a></p><p style="margin-bottom:6px;"><a href="privacy.html">• Политика конфиденциальности и Cookie (152-ФЗ)</a></p><p><a href="consent.html">• Согласие на обработку персональных данных</a></p></div>
+      <div><h4>Реквизиты и поддержка</h4><p>Исполнитель: Козин Артём Игоревич (Самозанятый / ИП)<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
+    </div>
+  </footer>
+
+  <script src="courses_data.js?v=1"></script>
+  <script src="app.js?v=9"></script>
+  <script>
+    const pVid = new URLSearchParams(location.search).get('vid');
+    if (pVid) { document.getElementById('vIn').value = pVid; checkCert(); }
+  </script>
+</body>
+</html>
