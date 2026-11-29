@@ -34,7 +34,7 @@ function openBuy(name, price) {
     <label>Ваши ФИО (для договора и именного сертификата):</label><input id="bFio" placeholder="Иванова Анна Сергеевна">
     <label>Ваш Email (логин для входа в кабинет):</label><input id="bMail" type="email" placeholder="anna@mail.ru">
     <label>Промокод друга на скидку 1 000 ₽:</label><input id="bPromo" oninput="applyPromo()" placeholder="Например: ELENA10">
-    <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Оплачивая доступ, вы принимаете <a href="#oferta" onclick="go('oferta');return false">Публичную оферту</a> (70% ПО, 30% модули) и <a href="#privacy" onclick="go('privacy');return false">Политику 152-ФЗ</a>.</p>
+        <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Оплачивая доступ, вы принимаете <a href="oferta.html" target="_blank">Публичную оферту</a> (70% ПО, 30% модули) и <a href="privacy.html" target="_blank">Политику 152-ФЗ</a>.</p>
     <button onclick="pay()" class="btn b-blue full">Оплатить и открыть личный кабинет</button>
   </div></div>`;
   go('buy');
