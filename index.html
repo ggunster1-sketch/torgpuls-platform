@@ -8,37 +8,22 @@
   <style>.page { display: none; } .page.active { display: block; }</style>
 </head>
 <body>
-  <!-- Шапка и первый экран -->
   <header class="top">
-    <!-- Навигация и логотип -->
-  </header>
-  <main id="p-home" class="page active">
-    <!-- Hero-секция с оффером и метриками -->
-  </main>
-    <section id="compare" class="sec"><div class="w">
-      <div class="sec-h"><h2>Чем «ТоргПульс» сильнее онлайн-школ</h2></div>
-      <div class="tbl-box"><table><thead><tr><th>Критерий</th><th>Обычные курсы</th><th class="win">Платформа «ТОРГПУЛЬС»</th></tr></thead>
-      <tbody><tr><td><strong>Стоимость</strong></td><td>Высокая цена</td><td class="win"><strong>Доступный тариф</strong> + рассрочка</td></tr>
-      <tr><td><strong>Формат</strong></td><td>Видеозаписи</td><td class="win"><strong>Интерактивный тренажер</strong></td></tr>
-      <tr><td><strong>Проверка</strong></td><td>Ожидание ответа</td><td class="win"><strong>Быстрая автопроверка</strong></td></tr></tbody></table></div>
-    </div></section>
-
-    <section id="courses" class="sec bg-w"><div class="w">
-      <div class="sec-h"><h2>Программы обучения</h2><p>Официальная оплата.</p></div>
-      <div class="grid3">
-        <div class="card"><div><span class="c-tag">2 недели</span><h3>Инфографика и дизайн карточек</h3><ul class="c-ul"><li>Работа в Figma</li><li>Портфолио</li><li>Сертификат</li></ul></div><div><div class="price">9 900 ₽</div><button onclick="openBuy('Инфографика и дизайн карточек',9900)" class="btn b-blue full">Оформить доступ</button></div></div>
-        <div class="card hit"><div><span class="c-tag">4 недели</span><h3>Менеджер маркетплейсов: Ozon + Wildberries</h3><ul class="c-ul"><li>Тренажер кабинетов</li><li>Юнит-экономика</li><li>Сертификат</li></ul></div><div><div class="price">24 900 ₽</div><button onclick="openBuy('Менеджер маркетплейсов: Ozon + Wildberries',24900)" class="btn b-blue full">Оформить доступ</button></div></div>
-        <div class="card"><div><span class="c-tag">6 недель</span><h3>Селлер с нуля: запуск магазина</h3><ul class="c-ul"><li>Выбор ниши</li><li>Поставщики</li><li>Сертификат</li></ul></div><div><div class="price">39 900 ₽</div><button onclick="openBuy('Селлер с нуля: запуск магазина',39900)" class="btn b-blue full">Оформить доступ</button></div></div>
+    <div class="w top-in">
+      <a href="#home" onclick="go('home');return false" ondblclick="go('adm')" class="logo">ТОРГ<span>ПУЛЬС</span></a>
+      <nav class="nav">
+        <a href="#compare" onclick="go('home')">Почему мы</a>
+        <a href="#courses" onclick="go('home')">Программы</a>
+        <a href="#verify" onclick="go('home')">Проверка сертификата</a>
+        <a href="#oferta" onclick="go('oferta');return false">Оферта и 152-ФЗ</a>
+      </nav>
+      <div class="nav-btns">
+        <button onclick="go('cab')" class="btn btn-sm b-glass">Кабинет / Демо</button>
       </div>
-    </div></section>
-    <section id="verify" class="sec dark-sec">
-      <!-- Секция проверки сертификатов РФ -->
-    </section>
+    </div>
+  </header>
 
-    <section class="sec">
-      <!-- Блок с отзывами выпускников -->
-    </section>
-
+  <main id="p-home" class="page active"></main>
   <div id="p-buy" class="page"></div>
   <div id="p-cab" class="page"></div>
   <div id="p-adm" class="page"></div>
@@ -47,9 +32,12 @@
 
   <footer class="foot">
     <div class="w foot-grid">
-      <!-- Футер с информацией о платформе и юридическими ссылками -->
+      <div><strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong><p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.</p></div>
+      <div><h4>Юридическая защита (Законы РФ)</h4><p style="margin-bottom:6px;"><a href="#oferta" onclick="go('oferta');return false">• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)</a></p><p><a href="#privacy" onclick="go('privacy');return false">• Политика конфиденциальности (152-ФЗ)</a></p></div>
+      <div><h4>Реквизиты и поддержка</h4><p>ИП / Самозанятый: [Ваши ФИО]<br>ИНН: [Ваш ИНН]<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
     </div>
   </footer>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
+  <script src="home.js?v=5"></script>
 </body>
 </html>
