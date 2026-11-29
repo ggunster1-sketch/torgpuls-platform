@@ -21,7 +21,7 @@
         <a href="oferta.html">Документы РФ</a>
       </nav>
       <div class="nav-btns">
-        <button onclick="go('cab')" class="btn btn-sm b-glass">Кабинет / Демо</button>
+        <button onclick="go('cab')" class="btn btn-sm b-dark">Личный кабинет</button>
       </div>
     </div>
   </header>
@@ -34,7 +34,7 @@
       <p class="hero-p">Практика в симуляторах кабинетов Ozon/WB: SEO, юнит-экономика и вывод в ТОП-10.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="programs.html" class="btn b-blue">Выбрать программу</a>
-        <button onclick="go('cab')" class="btn b-glass">Открыть демо-кабинет</button>
+        <button onclick="go('cab')" class="btn b-teal">Открыть демо-тренажер</button>
       </div>
       <div class="metrics">
         <div><strong>2–6 нед.</strong><span>до первых заказов</span></div>
@@ -88,10 +88,10 @@
     </div>
   </div>
 </section>
-    <section id="verify" class="sec dark-sec"><div class="w v-grid">
-      <div><h2>Реестр проверки сертификатов РФ</h2><p style="color:#94a3b8;margin:10px 0 18px;">Введите номер документа (например: <strong>TP-2026-1001</strong>).</p>
-      <div style="display:flex;gap:10px;max-width:460px;"><input id="vIn" value="TP-2026-1001" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;"><button onclick="checkCert()" class="btn b-blue">Проверить</button></div><div id="vOut"></div></div>
-      <div class="cert-mini"><div class="cert-mini-in"><p style="font-size:11px;font-weight:800;color:#2563eb;">ТОРГПУЛЬС • РЕЕСТР РФ</p><h3 style="font-size:22px;letter-spacing:2px;margin:6px 0;">СЕРТИФИКАТ</h3><p style="font-size:13px;color:#475569;">Официальный документ с печатью, подписью и QR-кодом</p></div></div>
+       <section id="verify" class="sec dark-sec"><div class="w v-grid">
+      <div><h2>Официальный реестр сертификатов РФ</h2><p style="color:#94a3b8;margin:10px 0 18px;">Введите защищенный номер документа (например: <strong>TP-2026-8K4M9-W7</strong>).</p>
+      <div style="display:flex;gap:10px;max-width:480px;"><input id="vIn" value="TP-2026-8K4M9-W7" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;"><button onclick="checkCert()" class="btn b-teal">Проверить подлинность</button></div><div id="vOut"></div></div>
+      <div class="cert-mini"><div class="cert-mini-in"><p style="font-size:11px;font-weight:800;color:#1d4ed8;">ТОРГПУЛЬС • РЕЕСТР РФ</p><h3 style="font-size:22px;letter-spacing:2px;margin:6px 0;">СЕРТИФИКАТ</h3><p style="font-size:13px;color:#475569;">Криптографический номер, печать, подпись и QR-код</p></div></div>
     </div></section>
 
     <section class="sec"><div class="w"><div class="sec-h"><h2>Отзывы выпускников с сертификатами</h2></div><div class="grid3">
@@ -104,20 +104,15 @@
   <div id="p-cab" class="page"></div>
   <div id="p-adm" class="page"></div>
 
-  <footer class="foot">
+    <footer class="foot">
     <div class="w foot-grid">
-      <div><strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong><p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Работает в РФ 24/7 без VPN.</p></div>
-      <div><h4>Юридическая защита (Законы РФ)</h4><p style="margin-bottom:6px;"><a href="oferta.html">• Договор публичной оферты (ст. 429.4, 782, 1235 ГК РФ)</a></p><p style="margin-bottom:6px;"><a href="privacy.html">• Политика конфиденциальности и Cookie (152-ФЗ)</a></p><p><a href="consent.html">• Согласие на обработку персональных данных</a></p></div>
-      <div><h4>Реквизиты и поддержка</h4><p>Исполнитель: Козин Артём Игоревич (Самозанятый / ИП)<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
+      <div><strong style="color:#fff;font-size:18px;">ТОРГПУЛЬС</strong><p style="margin-top:8px;">Закрытая образовательная платформа-тренажер по Ozon и Wildberries. Корпоративное обучение менеджеров B2B. Работает в РФ 24/7 без VPN.</p></div>
+      <div><h4>Юридическая защита (Законы РФ)</h4><p style="margin-bottom:6px;"><a href="oferta.html">• Договор публичной оферты (ст. 421, 429.4, 782, 1235 ГК РФ)</a></p><p style="margin-bottom:6px;"><a href="privacy.html">• Политика конфиденциальности и Cookie (152-ФЗ)</a></p><p><a href="consent.html">• Согласие на обработку персональных данных</a></p></div>
+      <div><h4>Реквизиты Исполнителя</h4><p>Козина Анастасия Сергеевна (плательщик НПД / самозанятая)<br>ИНН: 253913599115 • Сайт: torgpuls.ru<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
     </div>
   </footer>
 
-  <div id="cookieBar" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:0 auto;background:#0f172a;color:#fff;padding:16px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.35);z-index:9999;display:none;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid rgba(255,255,255,0.12);font-size:13px;">
-    <span>Мы используем файлы cookie для работы тренажера и сохранения прогресса по <a href="privacy.html" style="color:#60a5fa;text-decoration:underline;">152-ФЗ</a>.</span>
-    <button onclick="localStorage.setItem('tp_ck','1');document.getElementById('cookieBar').style.display='none'" class="btn btn-sm b-blue">Принять</button>
-  </div>
-  <script>if(!localStorage.getItem('tp_ck'))document.getElementById('cookieBar').style.display='flex';</script>
-  <script src="courses_data.js?v=1"></script>
-  <script src="app.js?v=9"></script>
+  <script src="courses_data.js?v=2"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
