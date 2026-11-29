@@ -34,7 +34,14 @@ function openBuy(name, price) {
     <label>Ваши ФИО (для договора и именного сертификата):</label><input id="bFio" placeholder="Иванова Анна Сергеевна">
     <label>Ваш Email (логин для входа в кабинет):</label><input id="bMail" type="email" placeholder="anna@mail.ru">
     <label>Промокод друга на скидку 1 000 ₽:</label><input id="bPromo" oninput="applyPromo()" placeholder="Например: ELENA10">
-        <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Оплачивая доступ, вы принимаете <a href="oferta.html" target="_blank">Публичную оферту</a> (70% ПО, 30% модули) и <a href="privacy.html" target="_blank">Политику 152-ФЗ</a>.</p>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12px;margin:10px 0 8px;cursor:pointer;">
+      <input type="checkbox" id="chkOf" style="width:auto;margin-top:2px;">
+      <span>Я принимаю условия <a href="oferta.html" target="_blank">Договора публичной оферты</a> (70% лицензия на ПО, 30% учебные модули)</span>
+    </label>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12px;margin-bottom:14px;cursor:pointer;">
+      <input type="checkbox" id="chkPd" style="width:auto;margin-top:2px;">
+      <span>Даю <a href="consent.html" target="_blank">Согласие на обработку персональных данных</a> в соответствии с <a href="privacy.html" target="_blank">Политикой 152-ФЗ</a></span>
+    </label>
     <button onclick="pay()" class="btn b-blue full">Оплатить и открыть личный кабинет</button>
   </div></div>`;
   go('buy');
@@ -49,6 +56,9 @@ function applyPromo() {
 function pay() {
   const fio = document.getElementById('bFio').value.trim(), email = document.getElementById('bMail').value.trim();
   if (!fio || !email) return alert('Пожалуйста, укажите ФИО и Email.');
+  if (!document.getElementById('chkOf').checked || !document.getElementById('chkPd').checked) {
+    return alert('Пожалуйста, отметьте обе галочки согласия с Офертой и 152-ФЗ.');
+  }
   DB.u = { fio, email, course: sel.name, paid: true, prog: 25, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
   save(); go('cab');
 }
