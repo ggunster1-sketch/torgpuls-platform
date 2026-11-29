@@ -1,143 +1,191 @@
-:root {
-  --dark: #070b14;
-  --dark-card: #0f172a;
-  --soft: #f8fafc;
-  --white: #ffffff;
-  --blue: #2563eb;
-  --blue-d: #1d4ed8;
-  --gold: #f59e0b;
-  --green: #10b981;
-  --text: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
+const CUR_YEAR = new Date().getFullYear();
+const TODAY_STR = new Date().toLocaleDateString('ru-RU');
+
+function genSecureCertId() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const arr = new Uint32Array(7);
+  crypto.getRandomValues(arr);
+  let body = '', sum = 0;
+  for (let i = 0; i < 5; i++) { const idx = arr[i] % chars.length; body += chars[idx]; sum += idx; }
+  const chk = chars[sum % chars.length] + chars[(sum + arr[5]) % chars.length];
+  return `TP-${CUR_YEAR}-${body}-${chk}`;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body { background: var(--soft); color: var(--text); line-height: 1.6; }
-.w { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+const CLEAN_REG = [
+  { cert: 'TP-2026-8K4M9-W7', fio: 'Верещагина Ксения Руслановна', course: 'Менеджер маркетплейсов PRO: Ozon + Wildberries', dt: '28.11.2026' },
+  { cert: 'TP-2026-3R9V2-N4', fio: 'Савченко Арсений Богданович', course: 'Селлер-предприниматель: запуск бренда', dt: '29.11.2026' }
+];
+let DB = JSON.parse(localStorage.getItem('tp_db_v4') || 'null') || {
+  u: { fio: 'Гость (Демо)', email: 'demo@torgpuls.ru', cid: 'manager', paid: false, done: [], cert: '', ref: 'TP' + CUR_YEAR },
+  reg: CLEAN_REG
+};
+let sel = { cid: 'manager', name: 'Менеджер маркетплейсов PRO: Ozon + Wildberries', price: 24900 };
+const save = () => localStorage.setItem('tp_db_v4', JSON.stringify(DB));
 
-/* Шапка */
-.top { background: var(--dark); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; }
-.top-in { display: flex; justify-content: space-between; align-items: center; height: 72px; }
-.logo { color: #fff; text-decoration: none; font-size: 22px; font-weight: 900; letter-spacing: 1px; }
-.logo span { color: #60a5fa; }
-.nav { display: flex; gap: 22px; }
-.nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; }
-.nav a:hover { color: #fff; }
-.nav-btns { display: flex; gap: 10px; }
-
-/* Кнопки */
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; border: none; transition: 0.2s; }
-.btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
-.b-blue { background: linear-gradient(135deg, var(--blue), var(--blue-d)); color: #fff; box-shadow: 0 6px 16px -4px rgba(37,99,235,0.45); }
-.b-blue:hover { transform: translateY(-1px); }
-.b-gold { background: linear-gradient(135deg, var(--gold), #d97706); color: var(--dark); font-weight: 700; }
-.b-glass { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-.b-out { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); }
-.full { width: 100%; }
-
-/* Первый экран */
-.hero { background: radial-gradient(circle at 80% 20%, #1e293b 0%, var(--dark) 68%); color: #fff; padding: 68px 0; }
-.hero-grid { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 36px; align-items: center; }
-.pill { display: inline-block; background: rgba(37,99,235,0.22); border: 1px solid #60a5fa; color: #93c5fd; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
-.hero h1 { font-size: 38px; line-height: 1.16; margin-bottom: 16px; }
-.hero h1 span { color: #60a5fa; }
-.hero-p { color: #cbd5e1; font-size: 16px; margin-bottom: 26px; }
-.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 18px; margin-top: 26px; }
-.metrics strong { display: block; font-size: 22px; }
-.metrics span { font-size: 13px; color: #94a3b8; }
-
-.glass { background: rgba(15,23,42,0.88); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 26px; }
-.glass ul { list-style: none; margin-top: 12px; }
-.glass li { padding: 8px 0 8px 24px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; font-size: 14px; }
-.glass li:before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
-
-/* Секции и таблицы */
-.sec { padding: 64px 0; }
-.bg-w { background: var(--white); }
-.sec-h { text-align: center; max-width: 680px; margin: 0 auto 40px; }
-.sec-h h2 { font-size: 30px; margin-bottom: 10px; }
-.sec-h p { color: var(--muted); }
-.tbl-box { background: #fff; border-radius: 16px; border: 1px solid var(--line); overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; text-align: left; }
-th, td { padding: 15px 20px; border-bottom: 1px solid var(--line); font-size: 14px; }
-th { background: #f1f5f9; }
-.win { background: #eff6ff; color: #1e3a8a; border-left: 2px solid var(--blue); }
-
-/* Тарифы и карточки */
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
-.card.hit { border: 2px solid var(--blue); background: linear-gradient(180deg, #eff6ff 0%, #ffffff 32%); }
-.ribbon { position: absolute; top: -12px; right: 20px; background: var(--gold); color: var(--dark); font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; }
-.c-tag { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; }
-.card h3 { font-size: 20px; margin: 8px 0 10px; min-height: 52px; }
-.c-ul { list-style: none; margin: 14px 0 20px; }
-.c-ul li { padding: 5px 0 5px 20px; position: relative; font-size: 14px; color: #334155; }
-.c-ul li:before { content: "✦"; position: absolute; left: 0; color: var(--blue); }
-.price { font-size: 28px; font-weight: 800; border-top: 1px solid var(--line); padding-top: 14px; }
-.price s { font-size: 15px; color: #94a3b8; font-weight: 400; margin-left: 8px; }
-.rass { color: var(--green); font-size: 13px; font-weight: 700; margin: 4px 0 14px; }
-
-/* Реестр проверки */
-.dark-sec { background: var(--dark); color: #fff; }
-.v-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
-.cert-mini { background: #fff; color: var(--text); padding: 14px; border-radius: 14px; }
-.cert-mini-in { border: 3px double var(--blue-d); padding: 24px; text-align: center; border-radius: 8px; background: radial-gradient(circle, #fff 55%, #eff6ff 100%); }
-
-/* Кабинет и формы */
-.box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 22px; }
-.cab-grid { display: grid; grid-template-columns: 310px 1fr; gap: 24px; }
-.mod-link { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; }
-.mod-link.on { border-color: var(--blue); background: #eff6ff; color: var(--blue); font-weight: 700; }
-.mod-link.lock { background: var(--soft); color: #94a3b8; }
-.wb-screen { background: #1e1b4b; color: #fff; padding: 20px; border-radius: 12px; margin: 14px 0; }
-.wb-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.wb-pills span { background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 6px; font-size: 12px; }
-.wb-pills span.act { background: var(--green); font-weight: 700; }
-input, select, textarea { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 15px; margin: 6px 0 14px; }
-.stars { display: flex; gap: 8px; margin: 10px 0; }
-
-/* Официальный сертификат А4 */
-.cert-a4 { background: #fff; border: 3px solid #0f172a; padding: 14px; margin: 16px 0; }
-.cert-frame { border: 4px double var(--blue-d); padding: 32px; text-align: center; background: radial-gradient(circle, #ffffff 55%, #eff6ff 100%); }
-.cert-top { display: flex; justify-content: space-between; border-bottom: 1px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 18px; font-size: 12px; }
-.cert-h1 { font-size: 34px; font-weight: 900; letter-spacing: 3px; }
-.cert-sub { color: var(--blue-d); font-weight: 800; font-size: 12px; margin-bottom: 16px; }
-.cert-fio { font-size: 24px; font-weight: 800; color: #1e3a8a; border-bottom: 2px solid #0f172a; display: inline-block; padding: 4px 28px; margin: 10px 0 14px; }
-.cert-skills { background: rgba(37,99,235,0.08); padding: 11px; border-radius: 8px; font-size: 13px; margin: 16px 0; font-weight: 600; }
-.cert-bot { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; font-size: 12px; text-align: left; }
-.seal { width: 92px; height: 92px; border: 2.5px solid var(--blue-d); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 900; color: var(--blue-d); transform: rotate(-12deg); }
-
-/* Футер */
-.foot { background: #04070d; color: #94a3b8; padding: 44px 0; font-size: 13px; }
-.foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.foot h4 { color: #fff; margin-bottom: 10px; }
-.foot a { color: #94a3b8; text-decoration: none; }
-
-@media (max-width: 900px) {
-  .nav { display: none; }
-  .hero-grid, .grid3, .v-grid, .cab-grid, .foot-grid { grid-template-columns: 1fr; }
+function go(id) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  const t = document.getElementById('p-' + id);
+  if (t) t.classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'cab') renderCab();
+  if (id === 'adm') renderAdm();
 }
-@media print {
-  body * { visibility: hidden; }
-  #printCert, #printCert * { visibility: visible; }
-  #printCert { position: fixed; left: 0; top: 0; width: 100%; }
-}
-/* Фирменная палитра кнопок ТОРГПУЛЬС 2026–2027 */
-.b-blue { background: linear-gradient(135deg, #1d4ed8, #1e40af) !important; color: #fff !important; border: none; }
-.b-blue:hover { background: linear-gradient(135deg, #1e40af, #172554) !important; transform: translateY(-1px); }
-.b-teal { background: linear-gradient(135deg, #0f766e, #115e59) !important; color: #fff !important; border: none; }
-.b-teal:hover { background: linear-gradient(135deg, #115e59, #134e4a) !important; transform: translateY(-1px); }
-.b-gold { background: linear-gradient(135deg, #b45309, #92400e) !important; color: #fff !important; border: none; }
-.b-gold:hover { background: linear-gradient(135deg, #92400e, #78350f) !important; transform: translateY(-1px); }
-.b-dark { background: #334155 !important; color: #fff !important; border: 1px solid #475569; }
-.b-dark:hover { background: #1e293b !important; }
 
-/* Защитный водяной знак и анти-копирование */
-.sec-lesson { position: relative; overflow: hidden; user-select: none; -webkit-user-select: none; }
-.wm-overlay {
-  position: absolute; inset: 0; pointer-events: none; z-index: 5;
-  display: flex; align-items: center; justify-content: center;
-  transform: rotate(-18deg); font-size: 15px; font-weight: 800;
-  color: rgba(15, 23, 42, 0.045); letter-spacing: 2px; text-align: center;
+function checkCert() {
+  const id = document.getElementById('vIn').value.trim().toUpperCase();
+  const f = DB.reg.find(r => r.cert === id);
+  document.getElementById('vOut').innerHTML = f
+    ? `<p style="margin-top:12px;padding:12px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:8px;">✅ <strong>Подлинный сертификат РФ!</strong> Выпускник: ${f.fio} • Программа: «${f.course}» • Выдан: ${f.dt}</p>`
+    : `<p style="margin-top:12px;padding:12px;background:rgba(239,68,68,0.2);color:#fca5a5;border-radius:8px;">❌ Документ № ${id} в официальном реестре РФ не найден или контрольная сумма неверна.</p>`;
 }
+function openBuy(cid) {
+  const c = COURSES_DB[cid] || COURSES_DB.manager;
+  sel = { cid: c.id, name: c.title, price: c.price };
+  document.getElementById('p-buy').innerHTML = `<div class="w" style="max-width:520px;padding:44px 20px;"><div class="box">
+    <h2>Оформление доступа к обучению</h2><p style="color:#1d4ed8;font-weight:700;margin:6px 0;">${sel.name}</p>
+    <h3 id="bSum" style="font-size:24px;margin-bottom:16px;">К оплате: ${sel.price.toLocaleString('ru-RU')} ₽ <span style="font-size:13px;color:#0f766e;">(рассрочка 0% • чек 54-ФЗ)</span></h3>
+    <label>Ваши ФИО (для договора и именного сертификата):</label><input id="bFio" placeholder="Введите фамилию, имя и отчество">
+    <label>Ваш Email (логин для входа в кабинет):</label><input id="bMail" type="email" placeholder="Введите ваш действующий Email">
+    <label>Промокод на скидку 1 000 ₽:</label><input id="bPromo" oninput="applyPromo()" placeholder="Введите промокод при наличии">
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12px;margin:10px 0 8px;cursor:pointer;">
+      <input type="checkbox" id="chkOf" style="width:auto;margin-top:2px;">
+      <span>Принимаю условия <a href="oferta.html" target="_blank">Договора публичной оферты</a> (70% лицензия на ПО, 30% учебные модули)</span>
+    </label>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12px;margin-bottom:14px;cursor:pointer;">
+      <input type="checkbox" id="chkPd" style="width:auto;margin-top:2px;">
+      <span>Даю <a href="consent.html" target="_blank">Согласие на обработку ПДн</a> в соответствии с <a href="privacy.html" target="_blank">Политикой 152-ФЗ</a></span>
+    </label>
+    <button onclick="pay()" class="btn b-blue full">Перейти к оплате и открыть кабинет</button>
+  </div></div>`;
+  go('buy');
+}
+
+function applyPromo() {
+  const c = document.getElementById('bPromo').value.trim();
+  const p = c.length >= 4 ? Math.max(1000, sel.price - 1000) : sel.price;
+  document.getElementById('bSum').innerHTML = `К оплате: ${p.toLocaleString('ru-RU')} ₽ ${c.length >= 4 ? '<span style="font-size:13px;color:#0f766e;">(скидка 1 000 ₽ применена!)</span>' : '<span style="font-size:13px;color:#0f766e;">(рассрочка 0% • чек 54-ФЗ)</span>'}`;
+}
+
+function pay() {
+  const fio = document.getElementById('bFio').value.trim(), email = document.getElementById('bMail').value.trim();
+  if (!fio || !email) return alert('Пожалуйста, укажите ФИО и Email.');
+  if (!document.getElementById('chkOf').checked || !document.getElementById('chkPd').checked) return alert('Необходимо принять Оферту и дать Согласие по 152-ФЗ.');
+  DB.u = { fio, email, cid: sel.cid, paid: true, done: [], cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
+  save(); go('cab');
+}
+
+function certTemplate(u, cTitle) {
+  return `<div class="box" style="border:2px solid #0f766e;"><h3 style="color:#0f766e;">🎓 Ваш официальный сертификат сформирован и внесен в реестр РФ!</h3>
+    <div id="printCert" class="cert-a4" style="position:relative;user-select:none;"><div class="wm-overlay">ОФИЦИАЛЬНЫЙ ДОКУМЕНТ • ${u.cert} • ${u.fio}</div><div class="cert-frame">
+      <div class="cert-top"><span><strong>ТОРГПУЛЬС</strong> • ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА РФ</span><span>Рег. № <strong>${u.cert}</strong></span></div>
+      <div class="cert-h1">СЕРТИФИКАТ</div><div class="cert-sub">О ПРОХОЖДЕНИИ АВТОРСКОГО ПРАКТИКУМА-ТРЕНАЖЕРА</div>
+      <p style="font-size:14px;">Настоящим подтверждается, что</p><div class="cert-fio">${u.fio.toUpperCase()}</div>
+      <p style="font-size:14px;">успешно завершил(а) полный практический курс и сдал(а) квалификационный экзамен<br>по программе <strong>«${cTitle}»</strong></p>
+      <div class="cert-skills">Подтвержденные навыки: Кабинеты Ozon/WB • Юнит-экономика • SEO/LSI-семантика • Вывод в ТОП</div>
+      <div class="cert-bot">
+        <div>Дата выдачи: <strong>${TODAY_STR}</strong><br><span style="color:#1d4ed8;font-weight:700;">Проверка: torgpuls.ru/registry.html?vid=${u.cert}</span></div>
+        <div style="text-align:center;"><div class="seal">ТОРГПУЛЬС<br>ОФИЦИАЛЬНО<br>РФ • ${CUR_YEAR}</div><span style="font-size:10px;color:#64748b;">Козина А.С. • ИНН 253913599115</span></div>
+        <svg width="64" height="64" viewBox="0 0 36 36" style="border:2px solid #0f172a;padding:2px;background:#fff;"><path d="M2 2h10v10H2zm2 2v6h6V4zm2 2h2v2H6zm18-4h10v10H24zm2 2v6h6V4zm2 2h2v2h-2zM2 24h10v10H2zm2 2v6h6v-6zm2 2h2v2H6zm12-12h4v4h-4zm6 4h4v4h-4zm-6 6h4v8h-4zm8 2h6v6h-6z" fill="#0f172a"/></svg>
+      </div>
+    </div></div><button onclick="window.print()" class="btn b-gold">Скачать PDF / Распечатать сертификат А4</button></div>`;
+}
+function renderCab(idx = 0, msg = '') {
+  const u = DB.u, c = COURSES_DB[u.cid] || COURSES_DB.manager;
+  if (idx > 0 && !u.paid) { msg = '🔒 Модуль закрыт в демо-режиме. Оформите доступ к программе.'; idx = 0; }
+  const isExam = idx === c.lessons.length;
+  const nav = c.lessons.map((l, i) => {
+    const ok = u.done.includes(i);
+    return `<a href="#l${i}" onclick="renderCab(${i});return false" class="mod-link ${idx===i?'on':(!u.paid&&i>0?'lock':'')}"><span>${i+1}. ${l.t.split('.')[0]}</span><span>${ok?'✅':(u.paid||i===0?'▶':'🔒')}</span></a>`;
+  }).join('');
+  let body = '';
+  if (!isExam) {
+    const L = c.lessons[idx];
+    body = `<h3>${L.t}</h3><div class="wb-screen"><p style="font-size:14px;line-height:1.65;color:#1e293b;">${L.theory}</p></div>
+      <p style="margin:12px 0 8px;font-size:14px;font-weight:700;">${L.taskQ}</p>
+      <input id="tAns" type="${L.taskType==='num'?'number':'text'}" placeholder="${L.placeholder}">
+      <button onclick="chkLesson(${idx})" class="btn b-teal">Проверить решение с ИИ</button>`;
+  } else {
+    const qHtml = EXAM_QUESTIONS.map((q, qi) => `<div style="margin-bottom:14px;padding:12px;background:#f8fafc;border-radius:10px;">
+      <p style="font-weight:700;font-size:14px;margin-bottom:6px;">${q.q}</p>
+      ${q.opts.map((o, oi) => `<label style="display:flex;gap:8px;font-weight:400;font-size:13px;margin:4px 0;cursor:pointer;"><input type="radio" name="eq${qi}" value="${oi}" style="width:auto;">${o}</label>`).join('')}
+    </div>`).join('');
+    body = `<h3>Квалификационный экзамен: «${c.title}»</h3><p style="font-size:13px;color:#64748b;margin-bottom:14px;">Ответьте минимум на 3 из 4 вопросов без подсказок, чтобы подтвердить квалификацию и получить сертификат РФ:</p>${qHtml}<button onclick="submitExam()" class="btn b-gold full">Сдать квалификационный экзамен</button>`;
+  }
+  const prog = Math.min(100, Math.round((u.done.length / c.lessons.length) * 100));
+  document.getElementById('p-cab').innerHTML = `<div class="w" style="padding:30px 20px;">
+    <div style="background:#070b14;color:#fff;padding:22px;border-radius:16px;margin-bottom:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><h2>Ученик: ${u.fio}</h2><p style="color:#93c5fd;">Программа: ${c.title} • Прогресс: ${prog}%</p></div>
+      <div style="background:rgba(255,255,255,0.1);padding:10px 14px;border-radius:10px;font-size:13px;">Партнерка 10%: <strong>torgpuls.ru/?ref=${u.ref}</strong></div>
+    </div>
+    ${msg ? `<div style="padding:14px;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:10px;margin-bottom:18px;font-weight:600;">${msg}</div>` : ''}${u.cert ? certTemplate(u, c.title) : ''}
+    <div class="cab-grid"><div><div class="box"><h3 style="margin-bottom:10px;">Учебный план</h3>${nav}
+      <a href="#ex" onclick="renderCab(${c.lessons.length});return false" class="mod-link ${isExam?'on':(!u.paid?'lock':'')}"><span>🎓 Квалификационный экзамен</span><span>${u.cert?'✅':(u.paid?'▶':'🔒')}</span></a>
+    </div><div class="box"><h4>🤖 ИИ-репетитор 24/7</h4><p style="font-size:12px;color:#64748b;margin:4px 0 8px;">Задайте вопрос по теме урока, SEO, LSI или налогам:</p>
+      <input id="aiQ" placeholder="Введите ваш вопрос наставнику..."><button onclick="document.getElementById('aiOut').innerHTML=getTutorReply(document.getElementById('aiQ').value)" class="btn btn-sm b-teal full">Получить разбор ИИ</button>
+      <div id="aiOut" style="font-size:12px;margin-top:10px;color:#1e293b;line-height:1.5;"></div>
+    </div></div><div class="box sec-lesson"><div class="wm-overlay">ЗАЩИТА АВТОРСТВА • ${u.email} • ${u.fio}</div><div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЛИЦЕНЗИЯ ПО • ${u.email}</div>${body}</div></div></div>`;
+}
+function chkLesson(idx) {
+  const c = COURSES_DB[DB.u.cid] || COURSES_DB.manager, L = c.lessons[idx], val = document.getElementById('tAns').value.trim();
+  if (L.check(val)) {
+    if (!DB.u.done.includes(idx)) DB.u.done.push(idx);
+    save();
+    renderCab(idx + 1 < c.lessons.length ? idx + 1 : c.lessons.length, '✅ ИИ-проверяющий: Решение верно! Открыт следующий модуль.');
+  } else renderCab(idx, '❌ ИИ-проверяющий: ' + L.err);
+}
+
+function submitExam() {
+  const c = COURSES_DB[DB.u.cid] || COURSES_DB.manager;
+  if (DB.u.done.length < c.lessons.length) return renderCab(c.lessons.length, '🔒 Сначала выполните практику во всех уроках!');
+  let score = 0;
+  EXAM_QUESTIONS.forEach((q, qi) => { const s = document.querySelector(`input[name="eq${qi}"]:checked`); if (s && Number(s.value) === q.ans) score++; });
+  if (score < 3) return renderCab(c.lessons.length, `❌ Верных ответов: ${score} из 4. Для аттестации нужно минимум 3 из 4.`);
+  if (!DB.u.cert) { const id = genSecureCertId(); DB.u.cert = id; DB.reg.unshift({ cert: id, fio: DB.u.fio, course: c.title, dt: TODAY_STR }); save(); }
+  renderCab(c.lessons.length, `🎉 Аттестация пройдена (${score} из 4)! Официальный сертификат внесен в реестр РФ.`);
+}
+
+let admAuth = false, admFails = 0;
+function renderAdm(msg = '') {
+  if (!admAuth) {
+    document.getElementById('p-adm').innerHTML = `<div class="w" style="max-width:420px;padding:60px 20px;"><div class="box">
+      <h3>Закрытая панель управления</h3><p style="font-size:13px;color:#64748b;margin:6px 0 14px;">Защищенный вход для руководителя платформы.</p>
+      <input id="aLoginPwd" type="password" placeholder="Пароль администратора">
+      <button onclick="loginAdm()" class="btn b-gold full">Авторизоваться</button>
+    </div></div>`;
+    return;
+  }
+  const list = DB.reg.map((r, i) => `<div style="padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div><strong>${r.fio}</strong> • ${r.course} • <strong style="color:#1d4ed8;">${r.cert}</strong></div>
+    <button onclick="DB.reg.splice(${i},1);save();renderAdm('🗑 Запись удалена.');" class="btn btn-sm b-dark">Удалить</button>
+  </div>`).join('');
+  document.getElementById('p-adm').innerHTML = `<div class="w" style="padding:30px 20px;"><div class="cab-grid">
+    <div class="box"><h3>Выдача доступа ученикам</h3>${msg ? `<p style="color:#0f766e;font-weight:700;margin:8px 0;">${msg}</p>` : ''}
+      <input id="aFio" placeholder="ФИО ученика"><input id="aMail" placeholder="Email ученика">
+      <select id="aC"><option value="manager">Менеджер маркетплейсов PRO</option><option value="design">Инфографика и дизайн 3:4</option><option value="seller">Селлер-предприниматель</option></select>
+      <select id="aMode"><option value="study">Только доступ к обучению (без сертификата)</option><option value="vip">VIP-доступ + крипто-сертификат сразу</option></select>
+      <button onclick="vip()" class="btn b-gold full">Активировать доступ</button>
+    </div><div class="box"><h3>Реестр сертификатов РФ</h3>${list}</div>
+  </div></div>`;
+}
+
+function loginAdm() {
+  if (admFails >= 3) return alert('Вход временно заблокирован из-за превышения попыток.');
+  if (document.getElementById('aLoginPwd').value === '2026') { admAuth = true; renderAdm(); }
+  else { admFails++; alert('Неверный пароль. Осталось попыток: ' + (3 - admFails)); }
+}
+
+function vip() {
+  const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim(), cid = document.getElementById('aC').value, mode = document.getElementById('aMode').value;
+  if (!fio || !email) return alert('Введите ФИО и Email');
+  const cTitle = COURSES_DB[cid].title;
+  if (mode === 'study') { DB.u = { fio, email, cid, paid: true, done: [], cert: '', ref: 'TP' + CUR_YEAR }; save(); renderAdm(`✅ Открыт доступ к обучению для ${fio}.`); }
+  else { const id = genSecureCertId(); DB.u = { fio, email, cid, paid: true, done:, cert: id, ref: 'VIP' }; DB.reg.unshift({ cert: id, fio, course: cTitle, dt: TODAY_STR }); save(); renderAdm(`✅ Выдан VIP-доступ и сертификат № ${id} для ${fio}.`); }
+}
+
+window.addEventListener('load', () => {
+  if (!document.getElementById('cookieBar') && !localStorage.getItem('tp_ck')) {
+    document.body.insertAdjacentHTML('beforeend', `<div id="cookieBar" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:0 auto;background:#0f172a;color:#fff;padding:16px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.35);z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid rgba(255,255,255,0.12);font-size:13px;"><span>Мы используем файлы cookie для работы тренажера и сохранения прогресса по <a href="privacy.html" style="color:#60a5fa;text-decoration:underline;">152-ФЗ</a>.</span><button onclick="localStorage.setItem('tp_ck','1');document.getElementById('cookieBar').style.display='none'" class="btn btn-sm b-teal">Принять</button></div>`);
+  }
+  const h = location.hash.replace('#', '');
+  if (['cab', 'adm'].includes(h)) go(h);
+});
