@@ -47,10 +47,11 @@
       <div><h4>Реквизиты Исполнителя</h4><p>Козина Анастасия Сергеевна (плательщик НПД / самозанятая)<br>ИНН: 253913599115 • Сайт: torgpuls.ru<br>Почта: support@torgpuls.ru • Telegram: @torgpuls_help</p></div>
     </div>
   </footer>
-  <script src="course_design.js?v=1"></script>
+    <script src="course_design.js?v=1"></script>
   <script src="course_manager.js?v=1"></script>
   <script src="course_seller.js?v=1"></script>
   <script src="app.js?v=11"></script>
+  <script>
     document.getElementById('progList').innerHTML = Object.values(COURSES_DB).map(c => `
       <div class="card ${c.popular ? 'hit' : ''}">
         ${c.popular ? '<div class="ribbon">Выбор 78% учеников</div>' : ''}
