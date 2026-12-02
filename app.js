@@ -25,8 +25,12 @@ function go(id) {
     location.href = 'index.html#' + id;
     return;
   }
-  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el => {
+    el.classList.remove('active');
+    el.style.display = 'none';
+  });
   target.classList.add('active');
+  target.style.display = 'block';
   window.scrollTo(0, 0);
   if (id === 'cab') renderCab(DB.u && typeof DB.u.lastIdx === 'number' ? DB.u.lastIdx : 0);
   if (id === 'adm') renderAdm();
