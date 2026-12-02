@@ -276,3 +276,72 @@ function renderAdm(msg = '') {
     <div><strong>${x.fio}</strong> (${x.email})<br>Пароль: <strong style="color:#0f766e;">${x.pass}</strong> • Курс: ${x.cid} • Пройдено: ${x.done.length} мод.</div>
     <div style="display:flex;gap:6px;">
       <button onclick="DB.u=DB.users[${i}];save();go('cab');" class="btn btn-sm b-teal">Открыть кабинет</button>
+      Отозвать
+
+).join('') || '<p style="font-size:13px;color:#64748b;">Учеников по запросу не найдено.</p>'; const list = DB.reg.map((r, i) => 
+${r.fio} • ${r.course} • ${r.cert} (${r.dt})
+Удалить
+).join(''); document.getElementById('p-adm').innerHTML = 
+Выдача доступа + Договор на Email${msg ? <div style="padding:10px;background:#ecfdf5;color:#065f46;border-radius:8px;font-size:13px;font-weight:600;margin:8px 0;">${msg}</div> : ''}
+
+Менеджер маркетплейсов: Ozon + WB (10 мод.)Инфографика и дизайн карточек 3:4 (6 мод.)Аналитика маркетплейсов и ДРР (8 мод.)Селлер с нуля: запуск магазина (12 мод.)
+Полный доступ к обучению + Договор на почтуVIP-доступ + Сертификат сразу на почту
+Выдать доступ и отправить документы
+🧪 Открыть тест-кабинет руководителя (Анастасия)
+
+База учеников, пароли и прогресс (${DB.users.length})${uList}
+Официальный реестр сертификатов РФ (${DB.reg.length})${list}
+
+`;
+}
+async function loginAdm() {
+const lockUntil = Number(localStorage.getItem('tp_adm_lock') || 0);
+if (Date.now() < lockUntil) return alert('Вход временно заблокирован на 15 минут в целях безопасности.');
+const h = await sha256Hex(document.getElementById('aLoginPwd').value.trim());
+if (h === ADMIN_SHA256) {
+localStorage.removeItem('tp_adm_fails');
+admAuth = true; renderAdm();
+} else {
+const f = Number(localStorage.getItem('tp_adm_fails') || 0) + 1;
+localStorage.setItem('tp_adm_fails', String(f));
+if (f >= 3) { localStorage.setItem('tp_adm_lock', String(Date.now() + 900000)); return alert('3 неверные попытки. Вход заблокирован на 15 минут.'); }
+alert('Неверный пароль руководителя. Осталось попыток: ' + (3 - f));
+}
+}
+function vip() {
+const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim().toLowerCase(), cid = document.getElementById('aC').value, mode = document.getElementById('aMode').value;
+if (!fio || !email) return alert('Введите ФИО и Email ученика');
+const cTitle = window.COURSES_DB[cid].title, pass = 'TP-' + Math.floor(100000 + Math.random() * 899999);
+if (mode === 'study') {
+const uObj = { fio, email, pass, cid, paid: true, done: Array.of(), lastIdx: 0, lastStep: 0, cert: '', ref: 'TP' + CUR_YEAR };
+DB.u = uObj; DB.users.unshift(uObj); save();
+sendMailEvent({ action: 'paid_access', fio, email, pass, course: cTitle, price: window.COURSES_DB[cid].price, dt: TODAY_STR });
+renderAdm(✅ Доступ открыт для ${fio}. Письмо с договором и паролем отправлено на ${email}.<br>Логин: <strong>${email}</strong> • Пароль: <strong>${pass}</strong>);
+} else {
+const id = genSecureCertId();
+const uObj = { fio, email, pass, cid, paid: true, done: Array.of(0, 1, 2, 3, 4, 5), lastIdx: 0, lastStep: 0, cert: id, ref: 'VIP' };
+DB.u = uObj; DB.users.unshift(uObj); DB.reg.unshift({ cert: id, fio, course: cTitle, dt: TODAY_STR }); save();
+sendMailEvent({ action: 'paid_access', fio, email, pass, course: cTitle, price: window.COURSES_DB[cid].price, dt: TODAY_STR });
+sendMailEvent({ action: 'cert_issued', fio, email, course: cTitle, cert: id, dt: TODAY_STR });
+renderAdm(✅ VIP-доступ и сертификат № ${id} выданы для ${fio}. Все документы отправлены на ${email} (Пароль: <strong>${pass}</strong>));
+}
+}
+function selfTest() {
+const cid = document.getElementById('aC').value;
+DB.u = { fio: 'Козина Анастасия Сергеевна (Руководитель)', email: 'support@torgpuls.ru', pass: 'OWNER', cid, paid: true, done: Array.of(), lastIdx: 0, lastStep: 0, cert: '', ref: 'OWNER' };
+save(); go('cab');
+}
+function handleRoute() {
+document.querySelectorAll('.cur-yr').forEach(el => el.textContent = CUR_YEAR);
+renderHomeCourses();
+const h = location.hash.replace('#', '');
+if (h.startsWith('buy=')) { openBuy(h.split('=')[1]); return; }
+if (['cab', 'adm'].includes(h)) go(h);
+}
+window.addEventListener('load', () => {
+if (!document.getElementById('cookieBar') && !localStorage.getItem('tp_ck')) {
+document.body.insertAdjacentHTML('beforeend', <div id="cookieBar" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:0 auto;background:#0f172a;color:#fff;padding:16px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.35);z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid rgba(255,255,255,0.12);font-size:13px;"><span>Мы используем файлы cookie для сохранения вашего прогресса обучения по <a href="privacy.html" style="color:#60a5fa;text-decoration:underline;">152-ФЗ</a>.</span><button onclick="localStorage.setItem('tp_ck','1');document.getElementById('cookieBar').style.display='none'" class="btn btn-sm b-teal">Принять</button></div>);
+}
+handleRoute();
+});
+window.addEventListener('hashchange', handleRoute);
