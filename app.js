@@ -1,5 +1,11 @@
 const CUR_YEAR = new Date().getFullYear();
 const TODAY_STR = new Date().toLocaleDateString('ru-RU');
+const ADMIN_SHA256 = '5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5';
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
 
 function genSecureCertId() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -15,36 +21,62 @@ const CLEAN_REG = Array.of(
   { cert: 'TP-2026-8K4M9-W7', fio: 'Верещагина Ксения Руслановна', course: 'Менеджер маркетплейсов: Ozon + Wildberries', dt: '28.11.2026' },
   { cert: 'TP-2026-3R9V2-N4', fio: 'Савченко Арсений Богданович', course: 'Селлер с нуля: запуск магазина', dt: '29.11.2026' }
 );
-let DB = JSON.parse(localStorage.getItem('tp_db_v8') || 'null') || { u: null, users: Array.of(), reg: CLEAN_REG };
+let DB = JSON.parse(localStorage.getItem('tp_db_v9') || 'null') || { u: null, users: Array.of(), reg: CLEAN_REG };
 let sel = { cid: 'manager', name: 'Менеджер маркетплейсов: Ozon + WB', price: 24900 };
-const save = () => localStorage.setItem('tp_db_v8', JSON.stringify(DB));
+const save = () => localStorage.setItem('tp_db_v9', JSON.stringify(DB));
 
 function go(id) {
   const target = document.getElementById('p-' + id);
-  if (!target) {
-    location.href = 'index.html#' + id;
-    return;
-  }
-  document.querySelectorAll('.page').forEach(el => {
-    el.classList.remove('active');
-    el.style.display = 'none';
-  });
+  if (!target) { location.href = 'index.html#' + id; return; }
+  document.querySelectorAll('.page').forEach(el => { el.classList.remove('active'); el.style.display = 'none'; });
   target.classList.add('active');
   target.style.display = 'block';
   window.scrollTo(0, 0);
-  if (id === 'cab') renderCab(DB.u && typeof DB.u.lastIdx === 'number' ? DB.u.lastIdx : 0);
+  if (id === 'cab') renderCab(DB.u && typeof DB.u.lastIdx === 'number' ? DB.u.lastIdx : 0, '', DB.u && typeof DB.u.lastStep === 'number' ? DB.u.lastStep : 0);
   if (id === 'adm') renderAdm();
 }
 
 function sendMailEvent(payload) {
-  fetch('api.php', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  }).catch(() => {});
+  fetch('api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(() => {});
+}
+
+function renderHomeCourses() {
+  const box = document.getElementById('homeCourses'), sBox = document.getElementById('homeSellerCard');
+  if (!box || !window.COURSES_DB) return;
+  const top3 = Array.of('design', 'manager', 'analyst').map(k => window.COURSES_DB[k]).filter(Boolean);
+  box.innerHTML = top3.map(c => `<div class="card ${c.popular ? 'hit' : ''}">
+    ${c.popular ? '<div class="ribbon">Выбор 74% учеников</div>' : ''}
+    <div><span class="c-tag">${c.duration}</span><h3>${c.title}</h3>
+      <p style="font-size:13px;color:#475569;margin:8px 0 10px;">${c.desc}</p>
+      <ul class="c-ul">${c.skills.map(s => `<li>${s}</li>`).join('')}</ul>
+      <details style="margin:8px 0 12px;background:#f8fafc;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;">
+        <summary style="cursor:pointer;font-weight:700;color:#1d4ed8;">Посмотреть все модули (${c.lessons.length})</summary>
+        <ol style="margin:8px 0 0 16px;color:#334155;line-height:1.5;">${c.lessons.map(l => `<li>${l.t}</li>`).join('')}</ol>
+      </details>
+    </div>
+    <div><div class="price">${c.price.toLocaleString('ru-RU')} ₽ <s>${c.oldPrice.toLocaleString('ru-RU')} ₽</s></div>
+      <div class="rass">Рассрочка 0% от ${c.monthly.toLocaleString('ru-RU')} ₽/мес. • Чек + Договор</div>
+      <button onclick="openBuy('${c.id}')" class="btn b-blue full">Оформить доступ к курсу</button>
+    </div></div>`).join('');
+  const sc = window.COURSES_DB.seller;
+  if (sBox && sc) {
+    sBox.innerHTML = `<div class="card" style="border:2px solid #0f766e;"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="max-width:720px;"><span class="c-tag" style="background:#ccfbf1;color:#0f766e;">${sc.duration} • Флагман для бизнеса</span>
+        <h3>${sc.title}</h3><p style="font-size:14px;color:#475569;margin:6px 0 10px;">${sc.desc}</p>
+        <details style="background:#f8fafc;padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;">
+          <summary style="cursor:pointer;font-weight:700;color:#0f766e;">Раскрыть программу всех 12 модулей селлера</summary>
+          <ol style="margin:8px 0 0 18px;color:#334155;line-height:1.5;">${sc.lessons.map(l => `<li>${l.t}</li>`).join('')}</ol>
+        </details>
+      </div>
+      <div style="min-width:240px;"><div class="price">${sc.price.toLocaleString('ru-RU')} ₽ <s>${sc.oldPrice.toLocaleString('ru-RU')} ₽</s></div>
+        <div class="rass">Рассрочка 0% от ${sc.monthly.toLocaleString('ru-RU')} ₽/мес.</div>
+        <button onclick="openBuy('seller')" class="btn b-teal full">Оформить доступ селлера</button>
+      </div></div></div>`;
+  }
 }
 function checkCert() {
   const id = document.getElementById('vIn').value.trim().toUpperCase();
+  if (!id) return alert('Введите регистрационный номер сертификата.');
   const f = DB.reg.find(r => r.cert === id);
   document.getElementById('vOut').innerHTML = f
     ? `<p style="margin-top:12px;padding:12px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-radius:8px;">✅ <strong>Подлинный сертификат РФ!</strong> Выпускник: ${f.fio} • Программа: «${f.course}» • Выдан: ${f.dt}</p>`
@@ -52,10 +84,7 @@ function checkCert() {
 }
 
 function openBuy(cid) {
-  if (!document.getElementById('p-buy')) {
-    location.href = 'index.html#buy=' + cid;
-    return;
-  }
+  if (!document.getElementById('p-buy')) { location.href = 'index.html#buy=' + cid; return; }
   const c = (window.COURSES_DB && window.COURSES_DB[cid]) || { id: 'manager', title: 'Менеджер маркетплейсов: Ozon + WB', price: 24900 };
   sel = { cid: c.id, name: c.title, price: c.price };
   document.getElementById('p-buy').innerHTML = `<div class="w" style="max-width:520px;padding:44px 20px;"><div class="box">
@@ -88,7 +117,7 @@ function pay() {
   if (!fio || !email) return alert('Укажите ФИО и Email.');
   if (!document.getElementById('chkOf').checked || !document.getElementById('chkPd').checked) return alert('Примите Оферту и Согласие по 152-ФЗ.');
   const pass = 'TP-' + Math.floor(100000 + Math.random() * 899999);
-  const userObj = { fio, email, pass, cid: sel.cid, paid: true, done: Array.of(), lastIdx: 0, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
+  const userObj = { fio, email, pass, cid: sel.cid, paid: true, done: Array.of(), lastIdx: 0, lastStep: 0, cert: '', ref: 'TP' + Math.floor(1000 + Math.random() * 9000) };
   DB.u = userObj; DB.users.unshift(userObj); save();
   sendMailEvent({ action: 'paid_access', fio, email, pass, course: sel.name, price: sel.price, dt: TODAY_STR });
   go('cab');
@@ -98,12 +127,12 @@ function loginStudent() {
   const mail = document.getElementById('lMail').value.trim().toLowerCase(), pass = document.getElementById('lPass').value.trim();
   const found = DB.users.find(x => x.email === mail && x.pass === pass);
   if (!found) return alert('Неверный Email или пароль. Проверьте письмо от школы «ТОРГПУЛЬС» или откройте демо-урок.');
-  DB.u = found; save(); renderCab(found.lastIdx || 0);
+  DB.u = found; save(); renderCab(found.lastIdx || 0, '', found.lastStep || 0);
 }
 
 function enterDemo(cid = 'manager') {
-  DB.u = { fio: 'Гость (Демо-доступ)', email: 'demo@torgpuls.ru', pass: '', cid, paid: false, done: Array.of(), lastIdx: 0, cert: '', ref: 'DEMO' };
-  save(); renderCab(0);
+  DB.u = { fio: 'Гость (Демо-доступ)', email: 'demo@torgpuls.ru', pass: '', cid, paid: false, done: Array.of(), lastIdx: 0, lastStep: 0, cert: '', ref: 'DEMO' };
+  save(); renderCab(0, '', 0);
 }
 
 function certTemplate(u, cTitle) {
@@ -128,7 +157,12 @@ function syncUserRecord() {
   save();
 }
 
-function renderCab(idx = 0, msg = '') {
+function getLessonSteps(L) {
+  if (L.steps && L.steps.length) return L.steps;
+  return Array.of({ q: L.taskQ, type: L.taskType, ph: L.placeholder, check: L.check, err: L.err });
+}
+
+function renderCab(idx = 0, msg = '', stepIdx = 0) {
   if (!DB.u) {
     document.getElementById('p-cab').innerHTML = `<div class="w" style="max-width:460px;padding:60px 20px;"><div class="box">
       <h2>Вход в учебный кабинет</h2><p style="font-size:13px;color:#64748b;margin:6px 0 16px;">Введите Email и пароль из письма от онлайн-школы «ТОРГПУЛЬС»:</p>
@@ -148,21 +182,22 @@ function renderCab(idx = 0, msg = '') {
     return;
   }
   const u = DB.u, c = window.COURSES_DB[u.cid] || window.COURSES_DB.manager;
-  if (idx > 0 && !u.paid) { msg = '🔒 Модуль закрыт в демо-режиме. Оформите полный доступ к программе.'; idx = 0; }
-  u.lastIdx = idx;
+  if (idx > 0 && !u.paid) { msg = '🔒 Модуль закрыт в демо-режиме. Оформите полный доступ к программе.'; idx = 0; stepIdx = 0; }
+  u.lastIdx = idx; u.lastStep = stepIdx;
   syncUserRecord();
   const isExam = idx === c.lessons.length;
   const nav = c.lessons.map((l, i) => {
     const ok = u.done.includes(i);
-    return `<a href="#l${i}" onclick="renderCab(${i});return false" class="mod-link ${idx===i?'on':(!u.paid&&i>0?'lock':'')}"><span>${l.t}</span><span>${ok?'✅':(u.paid||i===0?'▶':'🔒')}</span></a>`;
+    return `<a href="#l${i}" onclick="renderCab(${i},'',0);return false" class="mod-link ${idx===i?'on':(!u.paid&&i>0?'lock':'')}"><span>${l.t}</span><span>${ok?'✅':(u.paid||i===0?'▶':'🔒')}</span></a>`;
   }).join('');
   let body = '';
   if (!isExam) {
-    const L = c.lessons[idx];
+    const L = c.lessons[idx], steps = getLessonSteps(L), curSt = steps[stepIdx] || steps[0];
     body = `<h3>${L.t}</h3><div class="wb-screen"><div style="font-size:14px;line-height:1.65;color:#1e293b;">${L.theory}</div></div>
-      <p style="margin:12px 0 8px;font-size:14px;font-weight:700;">${L.taskQ}</p>
-      <input id="tAns" type="${L.taskType==='num'?'number':'text'}" placeholder="${L.placeholder}">
-      <button onclick="chkLesson(${idx})" class="btn b-teal">Отправить на проверку 24/7</button>`;
+      <div style="background:#eff6ff;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;color:#1e3a8a;margin-bottom:8px;">Практикум: Шаг ${stepIdx + 1} из ${steps.length}</div>
+      <p style="margin:6px 0 8px;font-size:14px;font-weight:700;">${curSt.q}</p>
+      <input id="tAns" type="${curSt.type==='num'?'number':'text'}" placeholder="${curSt.ph}">
+      <button onclick="chkLesson(${idx},${stepIdx})" class="btn b-teal">Проверить шаг ${stepIdx + 1} из ${steps.length}</button>`;
   } else {
     const qHtml = window.EXAM_QUESTIONS.map((q, qi) => `<div style="margin-bottom:14px;padding:12px;background:#f8fafc;border-radius:10px;">
       <p style="font-weight:700;font-size:14px;margin-bottom:6px;">${q.q}</p>
@@ -190,19 +225,25 @@ function renderCab(idx = 0, msg = '') {
     </div>${demoBar}
     ${msg ? `<div style="padding:14px;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:10px;margin-bottom:18px;font-weight:600;">${msg}</div>` : ''}${u.cert ? certTemplate(u, c.title) : ''}
     <div class="cab-grid"><div><div class="box"><h3 style="margin-bottom:10px;">Программа модулей</h3>${nav}
-      <a href="#ex" onclick="renderCab(${c.lessons.length});return false" class="mod-link ${isExam?'on':(!u.paid?'lock':'')}"><span>🎓 Итоговый экзамен</span><span>${u.cert?'✅':(u.paid?'▶':'🔒')}</span></a>
-    </div><div class="box"><h4>📚 База знаний наставника 24/7</h4><p style="font-size:12px;color:#64748b;margin:4px 0 8px;">Быстрая справка по терминам, SEO, логистике, налогам и ДРР:</p>
+      <a href="#ex" onclick="renderCab(${c.lessons.length},'',0);return false" class="mod-link ${isExam?'on':(!u.paid?'lock':'')}"><span>🎓 Итоговый экзамен</span><span>${u.cert?'✅':(u.paid?'▶':'🔒')}</span></a>
+    </div><div class="box"><h4>📚 База знаний методиста 24/7</h4><p style="font-size:12px;color:#64748b;margin:4px 0 8px;">Быстрая справка по терминам, SEO, логистике, налогам и ДРР:</p>
       <input id="aiQ" placeholder="Например: LSI, FBO, ДРР или налог..."><button onclick="document.getElementById('aiOut').innerHTML=window.getTutorReply(document.getElementById('aiQ').value)" class="btn btn-sm b-teal full">Найти ответ в базе</button>
       <div id="aiOut" style="font-size:12px;margin-top:10px;color:#1e293b;line-height:1.5;"></div>
     </div></div><div class="box sec-lesson"><div class="wm-overlay">ЗАЩИТА АВТОРСТВА • ${u.email} • ${u.fio}</div><div style="font-size:11px;color:#94a3b8;text-align:right;font-weight:700;">ЛИЦЕНЗИЯ ПО • ${u.email}</div>${body}</div></div></div>`;
 }
-function chkLesson(idx) {
-  const c = window.COURSES_DB[DB.u.cid] || window.COURSES_DB.manager, L = c.lessons[idx], val = document.getElementById('tAns').value.trim();
-  if (L.check(val)) {
+
+function chkLesson(idx, stepIdx = 0) {
+  const c = window.COURSES_DB[DB.u.cid] || window.COURSES_DB.manager, L = c.lessons[idx], steps = getLessonSteps(L), curSt = steps[stepIdx] || steps[0];
+  const val = document.getElementById('tAns').value.trim();
+  if (curSt.check(val)) {
+    if (stepIdx + 1 < steps.length) {
+      renderCab(idx, `✅ Шаг ${stepIdx + 1} выполнен верно! Переходим к шагу ${stepIdx + 2} из ${steps.length}.`, stepIdx + 1);
+      return;
+    }
     if (!DB.u.done.includes(idx)) DB.u.done.push(idx);
     syncUserRecord();
-    renderCab(idx + 1 < c.lessons.length ? idx + 1 : c.lessons.length, '✅ Система проверки: Задание выполнено верно! Прогресс сохранен, открыт следующий модуль.');
-  } else renderCab(idx, '❌ Система проверки: ' + L.err);
+    renderCab(idx + 1 < c.lessons.length ? idx + 1 : c.lessons.length, '✅ Модуль полностью сдан! Прогресс сохранен, открыт следующий этап.', 0);
+  } else renderCab(idx, '❌ Проверка: ' + curSt.err, stepIdx);
 }
 
 function submitExam() {
@@ -220,11 +261,11 @@ function submitExam() {
   renderCab(c.lessons.length, `🎉 Поздравляем! Экзамен сдан (${score} из 6). Сертификат № ${DB.u.cert} отправлен на вашу почту и внесен в реестр РФ.`);
 }
 
-let admAuth = false, admFails = 0;
+let admAuth = false;
 function renderAdm(msg = '') {
   if (!admAuth) {
     document.getElementById('p-adm').innerHTML = `<div class="w" style="max-width:420px;padding:60px 20px;"><div class="box">
-      <h3>Панель руководителя школы</h3><p style="font-size:13px;color:#64748b;margin:6px 0 14px;">Защищенный вход для администратора «ТОРГПУЛЬС».</p>
+      <h3>Панель руководителя школы</h3><p style="font-size:13px;color:#64748b;margin:6px 0 14px;">Защищенный крипто-вход (SHA-256) для администратора «ТОРГПУЛЬС».</p>
       <input id="aLoginPwd" type="password" placeholder="Пароль руководителя">
       <button onclick="loginAdm()" class="btn b-gold full">Войти в панель управления</button>
     </div></div>`;
@@ -235,68 +276,3 @@ function renderAdm(msg = '') {
     <div><strong>${x.fio}</strong> (${x.email})<br>Пароль: <strong style="color:#0f766e;">${x.pass}</strong> • Курс: ${x.cid} • Пройдено: ${x.done.length} мод.</div>
     <div style="display:flex;gap:6px;">
       <button onclick="DB.u=DB.users[${i}];save();go('cab');" class="btn btn-sm b-teal">Открыть кабинет</button>
-      <button onclick="DB.users.splice(${i},1);save();renderAdm('🗑 Доступ ученика отозван.');" class="btn btn-sm b-dark">Отозвать</button>
-    </div>
-  </div>`).join('') || '<p style="font-size:13px;color:#64748b;">Учеников по запросу не найдено.</p>';
-  const list = DB.reg.map((r, i) => `<div style="padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-    <div><strong>${r.fio}</strong> • ${r.course} • <strong style="color:#1d4ed8;">${r.cert}</strong> (${r.dt})</div>
-    <button onclick="DB.reg.splice(${i},1);save();renderAdm('🗑 Запись из реестра удалена.');" class="btn btn-sm b-dark">Удалить</button>
-  </div>`).join('');
-  document.getElementById('p-adm').innerHTML = `<div class="w" style="padding:30px 20px;"><div class="cab-grid">
-    <div class="box"><h3>Выдача доступа + Договор на Email</h3>${msg ? `<div style="padding:10px;background:#ecfdf5;color:#065f46;border-radius:8px;font-size:13px;font-weight:600;margin:8px 0;">${msg}</div>` : ''}
-      <input id="aFio" placeholder="ФИО ученика"><input id="aMail" type="email" placeholder="Email ученика">
-      <select id="aC"><option value="manager">Менеджер маркетплейсов: Ozon + WB (10 мод.)</option><option value="design">Инфографика и дизайн карточек 3:4 (6 мод.)</option><option value="analyst">Аналитика маркетплейсов и ДРР (8 мод.)</option><option value="seller">Селлер с нуля: запуск магазина (12 мод.)</option></select>
-      <select id="aMode"><option value="study">Полный доступ к обучению + Договор на почту</option><option value="vip">VIP-доступ + Сертификат сразу на почту</option></select>
-      <button onclick="vip()" class="btn b-gold full" style="margin-bottom:10px;">Выдать доступ и отправить документы</button>
-      <button onclick="selfTest()" class="btn b-teal full">🧪 Открыть тест-кабинет руководителя (Анастасия)</button>
-    </div><div>
-      <div class="box"><h3>База учеников, пароли и прогресс (${DB.users.length})</h3><input id="aSearch" oninput="renderAdm()" value="${q}" placeholder="Поиск ученика по ФИО или Email...">${uList}</div>
-      <div class="box"><h3>Официальный реестр сертификатов РФ (${DB.reg.length})</h3>${list}</div>
-    </div>
-  </div></div>`;
-}
-
-function loginAdm() {
-  if (admFails >= 3) return alert('Вход временно заблокирован.');
-  if (document.getElementById('aLoginPwd').value === '2026') { admAuth = true; renderAdm(); }
-  else { admFails++; alert('Неверный пароль. Осталось попыток: ' + (3 - admFails)); }
-}
-
-function vip() {
-  const fio = document.getElementById('aFio').value.trim(), email = document.getElementById('aMail').value.trim().toLowerCase(), cid = document.getElementById('aC').value, mode = document.getElementById('aMode').value;
-  if (!fio || !email) return alert('Введите ФИО и Email ученика');
-  const cTitle = window.COURSES_DB[cid].title, pass = 'TP-' + Math.floor(100000 + Math.random() * 899999);
-  if (mode === 'study') {
-    const uObj = { fio, email, pass, cid, paid: true, done: Array.of(), lastIdx: 0, cert: '', ref: 'TP' + CUR_YEAR };
-    DB.u = uObj; DB.users.unshift(uObj); save();
-    sendMailEvent({ action: 'paid_access', fio, email, pass, course: cTitle, price: window.COURSES_DB[cid].price, dt: TODAY_STR });
-    renderAdm(`✅ Доступ открыт для ${fio}. Письмо с договором и паролем отправлено на ${email}.<br>Логин: <strong>${email}</strong> • Пароль: <strong>${pass}</strong>`);
-  } else {
-    const id = genSecureCertId();
-    const uObj = { fio, email, pass, cid, paid: true, done: Array.of(0, 1, 2, 3, 4, 5), lastIdx: 0, cert: id, ref: 'VIP' };
-    DB.u = uObj; DB.users.unshift(uObj); DB.reg.unshift({ cert: id, fio, course: cTitle, dt: TODAY_STR }); save();
-    sendMailEvent({ action: 'paid_access', fio, email, pass, course: cTitle, price: window.COURSES_DB[cid].price, dt: TODAY_STR });
-    sendMailEvent({ action: 'cert_issued', fio, email, course: cTitle, cert: id, dt: TODAY_STR });
-    renderAdm(`✅ VIP-доступ и сертификат № ${id} выданы для ${fio}. Все документы отправлены на ${email} (Пароль: <strong>${pass}</strong>)`);
-  }
-}
-
-function selfTest() {
-  const cid = document.getElementById('aC').value;
-  DB.u = { fio: 'Козина Анастасия Сергеевна (Руководитель)', email: 'support@torgpuls.ru', pass: 'ADMIN2026', cid, paid: true, done: Array.of(), lastIdx: 0, cert: '', ref: 'OWNER' };
-  save(); go('cab');
-}
-
-function handleRoute() {
-  document.querySelectorAll('.cur-yr').forEach(el => el.textContent = CUR_YEAR);
-  const h = location.hash.replace('#', '');
-  if (h.startsWith('buy=')) { openBuy(h.split('=')[1]); return; }
-  if (['cab', 'adm'].includes(h)) go(h);
-}
-window.addEventListener('load', () => {
-  if (!document.getElementById('cookieBar') && !localStorage.getItem('tp_ck')) {
-    document.body.insertAdjacentHTML('beforeend', `<div id="cookieBar" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:0 auto;background:#0f172a;color:#fff;padding:16px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.35);z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid rgba(255,255,255,0.12);font-size:13px;"><span>Мы используем файлы cookie для сохранения вашего прогресса обучения по <a href="privacy.html" style="color:#60a5fa;text-decoration:underline;">152-ФЗ</a>.</span><button onclick="localStorage.setItem('tp_ck','1');document.getElementById('cookieBar').style.display='none'" class="btn btn-sm b-teal">Принять</button></div>`);
-  }
-  handleRoute();
-});
-window.addEventListener('hashchange', handleRoute);
