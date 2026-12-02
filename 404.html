@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    const p = location.pathname.toLowerCase();
+    if (p.includes('adm')) location.replace('/torgpuls-platform/index.html#adm');
+    else if (p.includes('cab')) location.replace('/torgpuls-platform/index.html#cab');
+    else location.replace('/torgpuls-platform/index.html');
+  </script>
+</head>
+<body></body>
+</html>
