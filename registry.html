@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Реестр сертификатов выпускников РФ — Онлайн-школа «ТОРГПУЛЬС»</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="top">
@@ -26,9 +26,9 @@
       <div>
         <span class="pill">Официальная база выпускников РФ • Защита от подделок</span>
         <h1 style="font-size:32px;margin:10px 0;">Проверка сертификата «ТОРГПУЛЬС»</h1>
-        <p style="color:#94a3b8;margin:8px 0 18px;">Работодатель, селлер или заказчик может за 2 секунды убедиться в подлинности документа выпускника по индивидуальному криптографическому номеру (пример для проверки: <strong>TP-2026-8K4M9-W7</strong>).</p>
+        <p style="color:#94a3b8;margin:8px 0 18px;">Работодатель, селлер или заказчик может за 2 секунды убедиться в подлинности документа выпускника по индивидуальному регистрационному номеру (формат: <strong>TP-2026-XXXXX-XX</strong>).</p>
         <div style="display:flex;gap:10px;max-width:460px;">
-          <input id="vIn" value="TP-2026-8K4M9-W7" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;">
+          <input id="vIn" placeholder="Введите номер сертификата выпускника" style="margin:0;background:rgba(255,255,255,0.1);color:#fff;">
           <button onclick="checkCert()" class="btn b-teal">Проверить номер</button>
         </div>
         <div id="vOut"></div>
@@ -49,7 +49,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
   <script>
     const pVid = new URLSearchParams(location.search).get('vid');
     if (pVid) { document.getElementById('vIn').value = pVid; checkCert(); }
