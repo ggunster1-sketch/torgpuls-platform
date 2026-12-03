@@ -1,131 +1,31 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Личный кабинет — ТОРГПУЛЬС</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учебный кабинет — ТОРГПУЛЬС</title>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-
-    <header class="header">
-        <div class="container nav-wrap">
-            <a href="index.html" class="logo" style="text-decoration:none;">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                    <rect width="32" height="32" rx="8" fill="#2563EB"/>
-                    <path d="M8 21L13.5 15L18 18.5L24 10" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="24" cy="10" r="3" fill="#10B981"/>
-                </svg>
-                <span>ТОРГ<strong>ПУЛЬС</strong></span>
-            </a>
-            <div class="nav-btns">
-                <a href="index.html" class="btn btn-glass btn-sm">На главную</a>
-                <a href="admin.html" class="btn btn-gold btn-sm">Админка</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="container app-container">
-        <header class="top-panel">
-            <article>
-                <h2 id="cabTitle" style="font-size:1.35rem;">Ученик: Гость (Ознакомительный режим)</h2>
-                <p id="cabSub" style="color:#93c5fd; font-size:0.9rem;">Модуль 1 открыт для ознакомления • Модули 2–4 закрыты до оплаты</p>
-            </article>
-            <nav class="tab-buttons">
-                <button class="btn btn-primary btn-sm" onclick="setCabTab('lessons')">Уроки и тренажеры</button>
-                <button class="btn btn-glass btn-sm" onclick="setCabTab('ref')">Партнерка (10%)</button>
-                <button class="btn btn-gold btn-sm" onclick="openRateModal()">Оценить курс ★</button>
-            </nav>
-        </header>
-
-        <section id="tab-lessons" class="cab-grid">
-            <aside class="card-box">
-                <p style="display:flex; justify-content:space-between; font-size:0.9rem;">
-                    <span>Прогресс обучения:</span>
-                    <strong id="progPct">0%</strong>
-                </p>
-                <p class="prog-track"><span id="progBar" class="prog-bar" style="display:block; width:0%"></span></p>
-                <ul id="lessonMenu" class="lesson-nav"></ul>
-                <article style="background:#f8fafc; padding:16px; border-radius:12px; border:1px dashed #94a3b8;">
-                    <h4 style="font-size:0.96rem;">Официальный сертификат</h4>
-                    <p id="certHint" style="font-size:0.83rem; color:#64748b; margin:6px 0 12px;">Завершите все 4 модуля для автоматической выдачи документа.</p>
-                    <button id="btnOpenCert" class="btn btn-primary full-width" disabled onclick="showMyCert()">Открыть сертификат</button>
-                </article>
-            </aside>
-
-            <article class="card-box lesson-stage">
-                <span class="wm-tag" id="wmText">ТОРГПУЛЬС • ДЕМО</span>
-                <section id="lessonBody"></section>
-            </article>
-        </section>
-
-        <section id="tab-ref" class="card-box" style="display:none;">
-            <h3>Партнерская программа «Двойная выгода»</h3>
-            <p style="color:#64748b; margin:8px 0 16px;">Поделитесь ссылкой с другом: он получит <strong>скидку 1 000 ₽</strong>, а вам начислится <strong>10% бонусами</strong> после 7-дневного холда (можно оплатить до 100% нового курса или вывести от 3 000 ₽).</p>
-            <p style="display:flex; gap:10px; max-width:520px; margin-bottom:22px;">
-                <input type="text" id="refInput" class="form-input" style="margin:0;" readonly value="https://torgpuls.ru/?ref=TP8821">
-                <button class="btn btn-primary" onclick="copyRef()">Копировать</button>
-            </p>
-            <section style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
-                <article style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #e2e8f0;"><span style="font-size:0.85rem; color:#64748b;">Приглашено друзей</span><strong style="display:block; font-size:1.4rem;">2</strong></article>
-                <article style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #e2e8f0;"><span style="font-size:0.85rem; color:#64748b;">Доступно бонусов</span><strong style="display:block; font-size:1.4rem; color:#10b981;">2 490 ₽</strong></article>
-                <article style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #e2e8f0;"><span style="font-size:0.85rem; color:#64748b;">В холде (7 дней)</span><strong style="display:block; font-size:1.4rem;">890 ₽</strong></article>
-            </section>
-        </section>
-    </main>
-
-    <aside id="certWin" class="modal">
-        <article class="modal-box modal-wide">
-            <span class="close-x" onclick="closeWin('certWin')">&times;</span>
-            <section id="printableArea" class="cert-sheet">
-                <article class="cert-frame">
-                    <header class="cert-header-line">
-                        <span><strong>ТОРГПУЛЬС</strong> • АКАДЕМИЯ МАРКЕТПЛЕЙСОВ РФ</span>
-                        <span>Рег. № <strong id="certNumText">TP-2026-1001</strong></span>
-                    </header>
-                    <h2 class="cert-title-big">СЕРТИФИКАТ</h2>
-                    <p class="cert-subtitle">О ПРОХОЖДЕНИИ АВТОРСКОГО ПРАКТИКУМА-ТРЕНАЖЕРА</p>
-                    <p style="font-size:0.95rem; color:#475569;">Настоящим подтверждается, что</p>
-                    <p class="cert-student" id="certFioText">СМИРНОВА ЕЛЕНА ВИКТОРОВНА</p>
-                    <p style="font-size:0.95rem; color:#334155;">успешно завершил(а) полный практический курс и сдал(а) итоговую аттестацию<br>по программе <strong id="certCourseText">«Менеджер маркетплейсов: Ozon + Wildberries»</strong></p>
-                    <p class="cert-competencies">
-                        Подтвержденные навыки: SEO-оптимизация карточек • Расчет юнит-экономики FBO/FBS • Инфографика • Внутренняя реклама
-                    </p>
-                    <footer class="cert-footer-line">
-                        <section>
-                            <p>Дата выдачи: <strong id="certDateText">28.11.2026</strong></p>
-                            <p style="color:#2563eb; font-weight:600; margin-top:4px;">Проверка: torgpuls.ru/verify</p>
-                        </section>
-                        <section style="text-align:center;">
-                            <p class="official-seal">ТОРГПУЛЬС<br>ОФИЦИАЛЬНО<br>РФ • 2026</p>
-                            <p style="font-size:0.72rem; color:#64748b; margin-top:4px;">Подпись руководителя</p>
-                        </section>
-                        <section>
-                            <svg width="62" height="62" viewBox="0 0 62 62"><rect width="62" height="62" fill="#0f172a" rx="6"/><rect x="8" y="8" width="16" height="16" fill="white"/><rect x="38" y="8" width="16" height="16" fill="white"/><rect x="8" y="38" width="16" height="16" fill="white"/><rect x="32" y="32" width="22" height="22" fill="#10b981"/></svg>
-                        </section>
-                    </footer>
-                </article>
-            </section>
-            <button class="btn btn-primary full-width" style="margin-top:16px;" onclick="window.print()">Скачать PDF / Распечатать сертификат</button>
-        </article>
-    </aside>
-
-    <aside id="rateModal" class="modal">
-        <article class="modal-box">
-            <span class="close-x" onclick="closeWin('rateModal')">&times;</span>
-            <h3>Оцените обучение на «ТоргПульс»</h3>
-            <p style="font-size:0.88rem; color:#64748b; margin:6px 0 14px;">Ваша оценка помогает нам становиться лучше.</p>
-            <p style="display:flex; gap:10px;">
-                <button class="btn btn-outline btn-sm" onclick="handleRate(3)">★★★ (3)</button>
-                <button class="btn btn-outline btn-sm" onclick="handleRate(4)">★★★★ (4)</button>
-                <button class="btn btn-primary btn-sm" onclick="handleRate(5)">★★★★★ (5)</button>
-            </p>
-            <section id="rateResult" style="margin-top:16px;"></section>
-        </article>
-    </aside>
-
-    <script src="app.js"></script>
-    <script>drawCabinet();</script>
+  <header class="top">
+    <div class="w top-in">
+      <a href="index.html" class="logo">ТОРГ<span>ПУЛЬС</span></a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="programs.html">Программы и тарифы</a>
+        <a href="registry.html">Реестр сертификатов</a>
+      </nav>
+    </div>
+  </header>
+  <main class="sec">
+    <div id="cabRoot" class="w"></div>
+  </main>
+  <footer class="foot"><div class="w foot-grid">
+    <div><strong style="color:#fff;">ТОРГПУЛЬС</strong><p>Онлайн-школа профессий для маркетплейсов.</p></div>
+    <div><p><a href="oferta.html">Публичная оферта</a> • <a href="privacy.html">Политика 152-ФЗ</a></p></div>
+    <div><p>Поддержка: support@torgpuls.ru</p></div>
+  </div></footer>
+  <script src="school_courses.js?v=1"></script>
+  <script src="cabinet.js?v=1"></script>
 </body>
 </html>
