@@ -3,110 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Учебный кабинет и тренажёр — ТОРГПУЛЬС</title>
+  <title>Учебный кабинет — ТОРГПУЛЬС</title>
+  <link rel="stylesheet" href="style.css?v=4">
   <style>
-    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-    body{background:#f1f5f9;color:#0f172a;line-height:1.6}
-    .top{background:#0f172a;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-    .logo{font-size:22px;font-weight:900;color:#fff;text-decoration:none}.logo span{color:#38bdf8}
-    .nav a{color:#cbd5e1;text-decoration:none;margin-left:18px;font-size:14px;font-weight:600}
-    .wrap{max-width:960px;margin:28px auto;padding:0 16px}
-    .card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(15,23,42,.07);border:1px solid #e2e8f0}
-    .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0 24px}
-    .tab{padding:14px;border-radius:12px;border:2px solid #e2e8f0;background:#f8fafc;font-weight:700;cursor:pointer;text-align:left;transition:.2s;font-size:14px}
-    .tab.active{border-color:#2563eb;background:#eff6ff;color:#1e3a8a}
-    .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
-    .glossary{background:#f8fafc;border-left:4px solid #0d9488;padding:14px 16px;border-radius:10px;margin:14px 0;font-size:14px}
-    .svg-box{background:#0f172a;border-radius:16px;padding:16px;color:#fff}
-    .task{background:#eff6ff;border:1px solid #bfdbfe;padding:20px;border-radius:14px;margin-top:22px}
-    input{width:100%;padding:12px 14px;border:1.5px solid #93c5fd;border-radius:10px;font-size:15px;margin:10px 0}
-    .btn{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
-    @media(max-width:768px){.grid{grid-template-columns:1fr}}
+    .cab-top{background:#0f172a;color:#fff;padding:22px 26px;border-radius:18px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .prog-bar{background:#1e293b;height:10px;border-radius:99px;overflow:hidden;margin-top:8px;max-width:320px}
+    .prog-fill{background:linear-gradient(90deg,#10b981,#38bdf8);height:100%;transition:.3s}
+    .svg-card{background:#0f172a;color:#fff;padding:18px;border-radius:14px;margin:16px 0}
+    .term-box{background:#f0fdfa;border-left:4px solid #0d9488;padding:14px 16px;border-radius:10px;margin:14px 0;font-size:14px}
   </style>
 </head>
 <body>
   <header class="top">
-    <a href="index.html" class="logo">ТОРГ<span>ПУЛЬС</span></a>
-    <nav class="nav"><a href="index.html">Главная</a><a href="programs.html">Программы</a><a href="registry.html">Реестр</a></nav>
-  </header>
-  <main class="wrap">
-    <div class="card">
-      <span style="background:#dbeafe;color:#1e40af;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700">Бесплатный интерактивный тренажёр • Модуль 1</span>
-      <h1 style="font-size:26px;margin:12px 0 6px">Выберите профессию для практики с нуля</h1>
-      <p style="color:#475569;font-size:15px">Переключайте направления ниже — внутри каждого урока есть перевод терминов простыми словами, схема кабинета и проверка задания.</p>
-      <div class="tabs">
-        <button type="button" class="tab active" id="t_manager" onclick="setCourse('manager')">1. Менеджер Ozon + WB<br><small style="color:#64748b;font-weight:400">Логистика FBO/FBS и рост в ТОП</small></button>
-        <button type="button" class="tab" id="t_design" onclick="setCourse('design')">2. Инфографика 3:4<br><small style="color:#64748b;font-weight:400">Сетка 900×1200 и зоны 160 px</small></button>
-        <button type="button" class="tab" id="t_analyst" onclick="setCourse('analyst')">3. Аналитика и ДРР<br><small style="color:#64748b;font-weight:400">Воронка CTR и защита бюджета</small></button>
-        <button type="button" class="tab" id="t_seller" onclick="setCourse('seller')">4. Селлер с нуля<br><small style="color:#64748b;font-weight:400">ИП на УСН и «Честный знак»</small></button>
-      </div>
-      <div id="content"></div>
+    <div class="w top-in">
+      <a href="index.html" class="logo">ТОРГ<span>ПУЛЬС</span></a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="programs.html">Программы и тарифы</a>
+        <a href="registry.html">Реестр сертификатов</a>
+      </nav>
     </div>
+  </header>
+
+  <main class="sec">
+    <div id="app" class="w"></div>
   </main>
+
+  <footer class="foot"><div class="w foot-grid">
+    <div><strong style="color:#fff;">ТОРГПУЛЬС</strong><p>Онлайн-школа профессий для маркетплейсов.</p></div>
+    <div><p><a href="oferta.html">Публичная оферта</a> • <a href="privacy.html">Политика 152-ФЗ</a></p></div>
+    <div><p>Поддержка: support@torgpuls.ru</p></div>
+  </div></footer>
+
+  <script src="school_courses.js?v=1"></script>
   <script>
-    var curKey = 'manager';
-    var DB = {
+  (function() {
+    var YR = new Date().getFullYear(), DT = new Date().toLocaleDateString('ru-RU');
+    var DB = JSON.parse(localStorage.getItem('tp_school_db') || 'null') || { u: null, users: Array.of(), reg: Array.of(), gifts: Array.of() };
+    function save() { localStorage.setItem('tp_school_db', JSON.stringify(DB)); }
+    var app = document.getElementById('app');
+
+    var SVG_FBO = '<svg viewBox="0 0 360 130" width="100%"><text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="bold">ЛОГИСТИКА FBO VS FBS И ПРИОРИТЕТ В ВЫДАЧЕ</text><rect x="12" y="32" width="162" height="82" rx="8" fill="#1e293b" stroke="#10b981"/><text x="22" y="54" fill="#34d399" font-size="12" font-weight="bold">FBO (Склад МП)</text><text x="22" y="74" fill="#cbd5e1" font-size="10">Доставка за 24 часа</text><text x="22" y="92" fill="#6ee7b7" font-size="10">+30% к ранжированию</text><rect x="186" y="32" width="162" height="82" rx="8" fill="#1e293b" stroke="#64748b"/><text x="196" y="54" fill="#fff" font-size="12" font-weight="bold">FBS (Свой склад)</text><text x="196" y="74" fill="#94a3b8" font-size="10">Отгрузка под заказ</text><text x="196" y="92" fill="#94a3b8" font-size="10">Тест новых ниш без риска</text></svg>';
+    var SVG_34 = '<svg viewBox="0 0 360 130" width="100%"><text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="bold">СТАНДАРТ ОБЛОЖКИ 900×1200 PX (3:4)</text><rect x="140" y="26" width="80" height="98" rx="6" fill="#1e293b" stroke="#60a5fa"/><text x="150" y="46" fill="#fff" font-size="9" font-weight="bold">ОФФЕР</text><rect x="142" y="98" width="76" height="24" rx="4" fill="rgba(239,68,68,.4)" stroke="#ef4444"/><text x="147" y="113" fill="#fca5a5" font-size="8">ЗОНА 160 PX</text></svg>';
+    var SVG_UNIT = '<svg viewBox="0 0 360 130" width="100%"><text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="bold">СТРУКТУРА ЦЕНЫ 1 500 ₽ В ЮНИТ-ЭКОНОМИКЕ</text><rect x="12" y="42" width="110" height="44" rx="6" fill="#2563eb"/><text x="20" y="68" fill="#fff" font-size="10">Себест: 450 ₽</text><rect x="128" y="42" width="110" height="44" rx="6" fill="#0d9488"/><text x="136" y="68" fill="#fff" font-size="10">Комис+Лог: 550 ₽</text><rect x="244" y="42" width="104" height="44" rx="6" fill="#10b981"/><text x="252" y="68" fill="#fff" font-size="10" font-weight="bold">Прибыль: 500 ₽</text></svg>';
+
+    var BACKUP = {
       manager: {
-        title: 'Модуль 1. Как устроены поставки FBO и FBS и почему товар попадает в ТОП',
-        terms: '<strong>Словарь новичка:</strong><br>• <b>FBO</b> — вы привозите партию на склад маркетплейса, а он сам упаковывает и доставляет за 1–2 дня.<br>• <b>FBS</b> — товар лежит у вас дома/на складе, вы везёте его в пункт приёма только после заказа.',
-        text: 'Алгоритмы Ozon и Wildberries поднимают выше те карточки, которые быстрее доедут до покупателя. Поставка по модели FBO на региональные склады даёт до +30% к скорости доставки и приоритет в поиске.',
-        svg: '<svg viewBox="0 0 320 190" width="100%"><text x="12" y="22" fill="#38bdf8" font-size="12" font-weight="bold">СРАВНЕНИЕ СКОРОСТИ И ВЫДАЧИ</text><rect x="16" y="40" width="288" height="56" rx="8" fill="#1e293b" stroke="#10b981"/><text x="28" y="63" fill="#34d399" font-size="12" font-weight="bold">FBO (Склад маркетплейса)</text><text x="28" y="82" fill="#cbd5e1" font-size="11">Доставка 1 день • Приоритет в поиске +30%</text><rect x="16" y="110" width="288" height="56" rx="8" fill="#1e293b" stroke="#64748b"/><text x="28" y="133" fill="#f8fafc" font-size="12" font-weight="bold">FBS (Свой склад продавца)</text><text x="28" y="152" fill="#94a3b8" font-size="11">Доставка 3–5 дней • Старт без заморозки партии</text></svg>',
-        q: 'Какая модель поставки даёт максимальный приоритет в поиске (напишите FBO или FBS)?',
-        ans: 'fbo'
+        title: 'Менеджер маркетплейсов: Ozon + Wildberries',
+        lessons: Array.of(
+          { t: '1. Архитектура кабинетов и логистика FBO / FBS', theory: '<div class="term-box"><b>Словарь:</b> FBO — товар на складе площадки (доставка 1 день). FBS — отправка со своего склада.</div><div class="svg-card">' + SVG_FBO + '</div><p>Выбор модели FBO поднимает карточку в поиске за счёт минимального времени доставки до клиента.</p>', q: 'Какая модель даёт максимальный приоритет в поиске (FBO или FBS)?', ph: 'Введите FBO или FBS', check: function(v){ return v.toLowerCase().includes('fbo'); }, err: 'Введите FBO' },
+          { t: '2. Юнит-экономика с учётом % выкупа и налога УСН', theory: '<div class="term-box"><b>Словарь:</b> Процент выкупа — доля заказов, которые клиент забрал. Обратная логистика возврата ложится на продавца.</div><div class="svg-card">' + SVG_UNIT + '</div><p>Чистая прибыль = Цена продажи − Себестоимость − Комиссия − Логистика − Налог 6% − Реклама.</p>', q: 'Цена 1500 ₽, все расходы и налоги 1000 ₽. Чему равна чистая прибыль в рублях?', ph: 'Введите число', check: function(v){ return Number(v) === 500; }, err: '1500 - 1000 = 500' },
+          { t: '3. SEO-оптимизация и LSI-семантика карточки', theory: '<p>Заголовок (до 60 символов) и описание заполняются высокочастотными и среднечастотными запросами без переспама, чтобы карточка индексировалась во всех целевых категориях.</p>', q: 'До скольких символов рекомендуется делать заголовок карточки?', ph: 'Введите 60', check: function(v){ return Number(v) === 60; }, err: 'Оптимально до 60 символов' },
+          { t: '4. Управление авторекламой (АРК) и удержание ДРР <= 10%', theory: '<p>ДРР = Расход на рекламу ÷ Выручка × 100%. Если ДРР превышает 10–12%, отключаются нецелевые кластеры запросов и корректируется ставка CPM.</p>', q: 'Реклама 2 000 ₽ принесла выручку 25 000 ₽. Чему равен ДРР в %?', ph: 'Введите число', check: function(v){ return Number(v) === 8; }, err: '2000 / 25000 * 100 = 8%' },
+          { t: '5. Работа с отзывами, рейтингом 4.8+ и упаковка кейса', theory: '<p>Ответы на отзывы в течение 2 часов и работа с вопросами покупателей повышают конверсию в корзину на 18%.</p>', q: 'Какой целевой рейтинг карточки нужен для ТОП-10 (введите 4.8)?', ph: '4.8', check: function(v){ return v.replace(',','.').includes('4.8'); }, err: 'Целевой рейтинг 4.8' }
+        )
       },
       design: {
-        title: 'Модуль 1. Стандарты обложки 3:4 (900×1200 px) и запретные зоны',
-        terms: '<strong>Словарь новичка:</strong><br>• <b>CTR</b> — процент людей, которые нажали на вашу карточку в поиске.<br>• <b>Красная зона</b> — края экрана телефона, где приложение само рисует цену и скидку.',
-        text: 'Главное правило дизайнера: обложка делается строго в пропорции 3:4 (900×1200 пикселей). Нижние 160 пикселей закрываются плашками цены и доставки — мелкий текст там читать невозможно.',
-        svg: '<svg viewBox="0 0 320 190" width="100%"><rect x="95" y="10" width="130" height="170" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="115" y="34" fill="#fff" font-size="11" font-weight="bold">ЗАГОЛОВОК ТОВАРА</text><circle cx="160" cy="88" r="34" fill="#2563eb"/><text x="142" y="92" fill="#fff" font-size="10">ТОВАР</text><rect x="97" y="142" width="126" height="36" rx="6" fill="rgba(239,68,68,.35)" stroke="#ef4444"/><text x="108" y="164" fill="#fca5a5" font-size="10" font-weight="bold">ЗОНА ЦЕНЫ 160 PX</text></svg>',
-        q: 'Сколько пикселей снизу на карточке закрывают системные плашки (введите число)?',
-        ans: '160'
+        title: 'Инфографика и дизайн карточек 3:4',
+        lessons: Array.of(
+          { t: '1. Стандарты 900×1200 px и красные зоны 160 px', theory: '<div class="term-box"><b>Словарь:</b> Красная зона — нижние 160 px карточки, где приложение перекрывает картинку ценой и скидкой.</div><div class="svg-card">' + SVG_34 + '</div><p>Рабочий макет создаётся строго в размере 900×1200 px (соотношение сторон 3:4).</p>', q: 'Сколько пикселей снизу закрывает системная плашка цены?', ph: 'Введите число', check: function(v){ return Number(v) === 160; }, err: 'Нижние 160 px' },
+          { t: '2. Смысловая фотоворонка 1–7 слайдов', theory: '<p>1 слайд — главный оффер и крупный товар; 2–3 слайды — выгоды и закрытие болей; 4–5 — размеры, комплектация и сравнение; 6–7 — гарантия и сертификат.</p>', q: 'Сколько слайдов входит в полную фотоворонку карточки?', ph: 'Введите 7', check: function(v){ return Number(v) === 7; }, err: 'Полная воронка — 7 слайдов' },
+          { t: '3. Типографика, контраст и портфолио в Figma', theory: '<p>На одном слайде используется не более 2 шрифтовых начертаний и правило цвета 60/30/10 для мгновенного считывания со смартфона.</p>', q: 'Сколько максимум шрифтовых гарнитур используют на одном слайде?', ph: 'Введите 2', check: function(v){ return Number(v) === 2; }, err: 'Максимум 2 гарнитуры' }
+        )
       },
       analyst: {
-        title: 'Модуль 1. Воронка продаж: от показа до чистого выкупа',
-        terms: '<strong>Словарь новичка:</strong><br>• <b>ДРР</b> — доля рекламных расходов (сколько рублей ушло на рекламу с каждых 100 ₽ выручки).<br>• <b>Конверсия</b> — переход покупателя на следующий шаг.',
-        text: 'Формула кликабельности: CTR = (Клики ÷ Показы) × 100%. Если обложку увидели 8 000 человек, а нажали 320, то CTR равен 4%. При CTR ниже 3% нужно менять главное фото.',
-        svg: '<svg viewBox="0 0 320 190" width="100%"><text x="12" y="22" fill="#38bdf8" font-size="12" font-weight="bold">ВОРОНКА ПРОДАЖ КАРТОЧКИ</text><rect x="20" y="36" width="280" height="28" rx="6" fill="#2563eb"/><text x="32" y="54" fill="#fff" font-size="11">1. Показы в поиске: 8 000 (100%)</text><rect x="45" y="72" width="230" height="28" rx="6" fill="#0d9488"/><text x="57" y="90" fill="#fff" font-size="11">2. Клики по обложке: 320 (CTR 4%)</text><rect x="70" y="108" width="180" height="28" rx="6" fill="#059669"/><text x="82" y="126" fill="#fff" font-size="11">3. В корзину: 64 (20%)</text><rect x="95" y="144" width="130" height="28" rx="6" fill="#d97706"/><text x="107" y="162" fill="#fff" font-size="11">4. Заказы: 28 шт.</text></svg>',
-        q: '8 000 показов и 320 кликов. Чему равен CTR в % (введите число)?',
-        ans: '4'
+        title: 'Аналитика маркетплейсов и управление ДРР',
+        lessons: Array.of(
+          { t: '1. Воронка продаж: Показы → CTR → Корзина → Выкуп', theory: '<p>CTR = Клики ÷ Показы × 100%. Если CTR ниже 3%, меняем обложку; если низкая конверсия в корзину — проверяем цену и отзывы.</p>', q: '8 000 показов и 320 кликов. Чему равен CTR в %?', ph: 'Введите число', check: function(v){ return Number(v) === 4; }, err: '320 / 8000 * 100 = 4%' },
+          { t: '2. Матрица ABC/XYZ-анализа и защита от неликвида', theory: '<p>Группа A приносит 80% выручки — её нельзя допускать до обнуления остатков (Out-of-Stock). Группа C распродаётся для высвобождения капитала.</p>', q: 'Какая группа товаров (A, B или C) приносит 80% выручки?', ph: 'A', check: function(v){ return v.toLowerCase().includes('a') || v.toLowerCase().includes('а'); }, err: 'Группа A' },
+          { t: '3. Еженедельный P&L отчёт для собственника', theory: '<p>Отчёт прибылей и убытков (P&L) фиксирует чистую операционную прибыль после всех удержаний площадки, логистики и рекламы.</p>', q: 'Как называется отчёт о прибылях и убытках (3 буквы: P&L)?', ph: 'P&L', check: function(v){ return v.toLowerCase().includes('p&l') || v.toLowerCase().includes('pnl'); }, err: 'Введите P&L' }
+        )
       },
       seller: {
-        title: 'Модуль 1. Регистрация ИП на УСН и маркировка «Честный знак»',
-        terms: '<strong>Словарь новичка:</strong><br>• <b>УСН 6%</b> — упрощённый налог, при котором платится 6% только с поступившей выручки.<br>• <b>ЭДО</b> — электронный документооборот с маркетплейсом.',
-        text: 'Для запуска своего магазина оптимально ИП на УСН «Доходы» (6%). На одежду, обувь и текстиль клеится код DataMatrix «Честный знак», а при отгрузке на склад передаётся электронный УПД.',
-        svg: '<svg viewBox="0 0 320 190" width="100%"><text x="12" y="22" fill="#38bdf8" font-size="12" font-weight="bold">ЦЕПОЧКА ЗАПУСКА МАГАЗИНА</text><rect x="16" y="42" width="135" height="54" rx="8" fill="#1e293b" stroke="#38bdf8"/><text x="26" y="65" fill="#fff" font-size="11" font-weight="bold">1. ИП на УСН 6%</text><text x="26" y="82" fill="#94a3b8" font-size="10">Регистрация за 1 день</text><rect x="168" y="42" width="135" height="54" rx="8" fill="#1e293b" stroke="#10b981"/><text x="178" y="65" fill="#34d399" font-size="11" font-weight="bold">2. Честный знак</text><text x="178" y="82" fill="#94a3b8" font-size="10">Коды DataMatrix</text><rect x="16" y="112" width="287" height="54" rx="8" fill="#1e293b" stroke="#f59e0b"/><text x="28" y="135" fill="#fbbf24" font-size="11" font-weight="bold">3. Передача УПД через ЭДО на склад FBO</text><text x="28" y="152" fill="#cbd5e1" font-size="10">Старт продаж на всю Россию</text></svg>',
-        q: 'Какой электронный документ (3 буквы) передаётся в ЭДО при маркировке?',
-        ans: 'упд'
-      }
-    };
-
-    function setCourse(k) {
-      curKey = k;
-      document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('active'); });
-      document.getElementById('t_' + k).classList.add('active');
-      var d = Reflect.get(DB, k);
-      document.getElementById('content').innerHTML =
-        '<div class="grid"><div><h2 style="font-size:20px;margin-bottom:10px">' + d.title + '</h2>' +
-        '<div class="glossary">' + d.terms + '</div>' +
-        '<p style="color:#334155;font-size:15px">' + d.text + '</p></div>' +
-        '<div class="svg-box">' + d.svg + '</div></div>' +
-        '<div class="task"><p style="font-weight:700;color:#1e3a8a">Практическая проверка: ' + d.q + '</p>' +
-'' +
-'' +
-'Проверить решение' +
-'Открыть полную программу →' +
-'';
+        title: 'Селлер с нуля: запуск собственного магазина',
+        lessons: Array.of(
+          { t: '1. Регистрация ИП на УСН 6% и маркировка «Честный знак»', theory: '<p>Для запуска товарного бизнеса регистрируется ИП на УСН «Доходы» (6%). На подлежащие маркировке товары оформляются коды DataMatrix и передаётся УПД в ЭДО.</p>', q: 'Какой документ (3 буквы) передаётся в ЭДО при маркировке?', ph: 'УПД', check: function(v){ return v.toLowerCase().includes('упд'); }, err: 'Введите УПД' },
+          { t: '2. Отбор ниши без монополии и расчёт тестовой партии', theory: '<p>При отборе ниши проверяем, чтобы доля топ-3 продавцов не превышала 40%, а маржинальность после всех расходов была не ниже 25%.</p>', q: 'Какая минимальная маржинальность (%) нужна для безопасного запуска?', ph: '25', check: function(v){ return Number(v) >= 25; }, err: 'Минимум 25%' },
+{ t: '3. Первая поставка на FBO, вывод в ТОП-10 и найм менеджера', theory: 'Первые 14 дней действует статус новинки — подключается автореклама и планомерный рост выкупов до закрепления в ТОП-10.', q: 'Сколько дней действует буст новинки на маркетплейсе?', ph: '14', check: function(v){ return Number(v) === 14; }, err: '14 дней' }
+)
 }
-function verifyTask() {
-var d = Reflect.get(DB, curKey);
-var v = document.getElementById('ansBox').value.trim().toLowerCase();
-var m = document.getElementById('resMsg');
-if (v.includes(d.ans)) {
-m.style.color = '#0f766e';
-m.textContent = '✅ Верно! Модуль сдан. Полный доступ ко всем урокам и сертификату РФ открывается после оформления программы.';
+};
+function getCourseObj(cid) {
+if (window.SCHOOL_COURSES && Reflect.get(window.SCHOOL_COURSES, cid)) {
+return Reflect.get(window.SCHOOL_COURSES, cid);
+}
+return Reflect.get(BACKUP, cid) || BACKUP.manager;
+}
+window.startDemo = function(cid) {
+DB.u = { fio: 'Гость (Демо-доступ)', email: 'demo@torgpuls.ru', pass: '', cid: cid, paid: false, done: Array.of(), lastIdx: 0, lastStep: 0, cert: '' };
+save(); render(0, '', 0);
+};
+window.render = function(idx, msg, step) {
+idx = idx || 0; msg = msg || ''; step = step || 0;
+if (!DB.u) {
+app.innerHTML = 'Вход в учебный кабинетВведите Email и пароль из письма от школы «ТОРГПУЛЬС»:Email:Пароль:Войти в кабинетБесплатный 1-й модуль любого курса до оплаты:Демо: МенеджерДемо: ДизайнДемо: АналитикаДемо: Селлер';
+document.getElementById('btnLog').onclick = function() {
+var m = document.getElementById('lMail').value.trim().toLowerCase(), p = document.getElementById('lPass').value.trim();
+var f = DB.users.find(function(x) { return x.email === m && x.pass === p; });
+if (!f) return alert('Неверный Email или пароль.');
+DB.u = f; save(); render(f.lastIdx || 0, '', f.lastStep || 0);
+};
+return;
+}
+var u = DB.u;
+if (!u.done) u.done = Array.of();
+var c = getCourseObj(u.cid);
+var cTitle = (window.SCHOOL_TARIFFS && Reflect.get(window.SCHOOL_TARIFFS, u.cid)) ? Reflect.get(window.SCHOOL_TARIFFS, u.cid).title : c.title;
+if (idx > 0 && !u.paid) { msg = '🔒 Модуль закрыт в демо-режиме. Оформите полный доступ к программе.'; idx = 0; step = 0; }
+u.lastIdx = idx; u.lastStep = step;
+var uIdx = DB.users.findIndex(function(x) { return x.email === u.email; });
+if (uIdx !== -1) DB.users.splice(uIdx, 1, u);
+save();
+var isEx = idx >= c.lessons.length;
+var nav = c.lessons.map(function(l, i) {
+return '' + l.t + '' + (u.done.includes(i) ? '✅' : (u.paid || i === 0 ? '▶' : '🔒')) + '';
+}).join('');
+var body = '';
+if (!isEx) {
+var L = c.lessons.at(idx);
+var steps = (L.steps && L.steps.length) ? L.steps : Array.of({ q: L.q, type: L.type || 'text', ph: L.ph || 'Введите ответ', check: L.check, err: L.err || 'Проверьте ответ' });
+var st = steps.at(step) || steps.at(0);
+window._chk = function() {
+var val = document.getElementById('tAns').value.trim();
+if (st.check(val)) {
+if (step + 1 < steps.length) { render(idx, '✅ Шаг ' + (step + 1) + ' выполнен верно! Переходим к следующему шагу.', step + 1); return; }
+if (!u.done.includes(idx)) u.done.push(idx);
+save();
+render(idx + 1 < c.lessons.length ? idx + 1 : c.lessons.length, '✅ Модуль сдан! Открыт следующий этап.', 0);
+} else render(idx, '❌ Проверка: ' + st.err, step);
+};
+body = '' + L.t + '' + L.theory + 'Практикум: Шаг ' + (step + 1) + ' из ' + steps.length + '' + st.q + 'Проверить решение 24/7';
 } else {
-m.style.color = '#dc2626';
-m.textContent = '❌ Проверьте подсказку на схеме справа и попробуйте ещё раз.';
+body = 'Итоговая аттестация: «' + (u.plan || cTitle) + '»Подтвердите завершение всех практических модулей для выпуска именного сертификата А4 в реестр РФ.Сформировать официальный сертификат РФ';
 }
+var prog = Math.min(100, Math.round((u.done.length / c.lessons.length) * 100));
+var certHtml = u.cert ? '🎓 Ваш официальный сертификат РФ: № ' + u.cert + 'ТОРГПУЛЬС • РЕЕСТР РФ№ ' + u.cert + 'СЕРТИФИКАТ' + u.fio.toUpperCase() + 'Успешно завершил(а) программу «' + (u.plan || cTitle) + '»Дата: ' + DT + 'ТОРГПУЛЬС
+РФ • ' + YR + 'Скачать PDF / Распечатать' : '';
+app.innerHTML = 'Ученик: ' + u.fio + 'Программа: ' + (u.plan || cTitle) + ' • Прогресс: ' + prog + '%Выйти'
++ (msg ? '' + msg + '' : '')
++ certHtml
++ 'Модули курса (' + c.lessons.length + ')' + nav + '🎓 Итоговый экзамен' + (u.cert ? '✅' : (u.paid ? '▶' : '🔒')) + 'ЗАЩИТА АВТОРСТВА • ' + u.email + '' + body + '';
+};
+window.issueCert = function() {
+var c = getCourseObj(DB.u.cid);
+var cTitle = (window.SCHOOL_TARIFFS && Reflect.get(window.SCHOOL_TARIFFS, DB.u.cid)) ? Reflect.get(window.SCHOOL_TARIFFS, DB.u.cid).title : c.title;
+if (DB.u.done.length < c.lessons.length) return render(c.lessons.length, '🔒 Сначала пройдите все практические задания в модулях слева!');
+if (!DB.u.cert) {
+DB.u.cert = 'TP-' + YR + '-' + Math.floor(10000 + Math.random() * 89999) + '-RF';
+DB.reg.unshift({ cert: DB.u.cert, fio: DB.u.fio, course: DB.u.plan || cTitle, dt: DT });
+save();
 }
-setCourse('manager');
+render(c.lessons.length, '🎉 Поздравляем! Сертификат № ' + DB.u.cert + ' сформирован и внесен в реестр РФ.');
+};
+render(DB.u ? (DB.u.lastIdx || 0) : 0, '', DB.u ? (DB.u.lastStep || 0) : 0);
+})();
