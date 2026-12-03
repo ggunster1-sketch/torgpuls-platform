@@ -3,61 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Учебный кабинет — ТОРГПУЛЬС</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <title>Учебный кабинет и тренажёр — ТОРГПУЛЬС</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+    body{background:#f1f5f9;color:#0f172a;line-height:1.6}
+    .top{background:#0f172a;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .logo{font-size:22px;font-weight:900;color:#fff;text-decoration:none}.logo span{color:#38bdf8}
+    .nav a{color:#cbd5e1;text-decoration:none;margin-left:18px;font-size:14px;font-weight:600}
+    .wrap{max-width:960px;margin:28px auto;padding:0 16px}
+    .card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(15,23,42,.07);border:1px solid #e2e8f0}
+    .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0 24px}
+    .tab{padding:14px;border-radius:12px;border:2px solid #e2e8f0;background:#f8fafc;font-weight:700;cursor:pointer;text-align:left;transition:.2s;font-size:14px}
+    .tab.active{border-color:#2563eb;background:#eff6ff;color:#1e3a8a}
+    .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+    .glossary{background:#f8fafc;border-left:4px solid #0d9488;padding:14px 16px;border-radius:10px;margin:14px 0;font-size:14px}
+    .svg-box{background:#0f172a;border-radius:16px;padding:16px;color:#fff}
+    .task{background:#eff6ff;border:1px solid #bfdbfe;padding:20px;border-radius:14px;margin-top:22px}
+    input{width:100%;padding:12px 14px;border:1.5px solid #93c5fd;border-radius:10px;font-size:15px;margin:10px 0}
+    .btn{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+    @media(max-width:768px){.grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <header class="top">
-    <div class="w top-in">
-      <a href="index.html" class="logo">ТОРГ<span>ПУЛЬС</span></a>
-      <nav class="nav">
-        <a href="index.html">Главная</a>
-        <a href="programs.html">Программы</a>
-        <a href="registry.html">Реестр</a>
-      </nav>
-    </div>
+    <a href="index.html" class="logo">ТОРГ<span>ПУЛЬС</span></a>
+    <nav class="nav"><a href="index.html">Главная</a><a href="programs.html">Программы</a><a href="registry.html">Реестр</a></nav>
   </header>
-  <main class="sec">
-    <div class="w" style="max-width:760px;">
-      <div class="box">
-        <h2>Учебный кабинет «ТОРГПУЛЬС»</h2>
-        <p style="color:#475569;">Выберите курс для открытия первого бесплатного модуля-тренажёра:</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">
-          <button type="button" class="btn btn-sm b-blue" onclick="showLesson('manager')">Менеджер Ozon + WB</button>
-          <button type="button" class="btn btn-sm b-blue" onclick="showLesson('design')">Дизайн карточек 3:4</button>
-          <button type="button" class="btn btn-sm b-blue" onclick="showLesson('analyst')">Аналитика ДРР</button>
-          <button type="button" class="btn btn-sm b-blue" onclick="showLesson('seller')">Селлер с нуля</button>
-        </div>
-        <div id="lessonArea" class="wb-screen">
-          <h3>Модуль 1. Архитектура кабинетов и схемы FBO / FBS</h3>
-          <p><strong>FBO</strong> — хранение и быстрая доставка со склада маркетплейса (+30% к выдаче). <strong>FBS</strong> — отгрузка со своего склада за 24–48 часов.</p>
-          <p style="font-weight:700;margin-top:12px;">Задание: Какая модель даёт приоритет в поиске (FBO или FBS)?</p>
-          <input id="ansInp" placeholder="Введите ответ">
-          <button type="button" class="btn b-teal" onclick="checkAns()">Проверить решение</button>
-          <p id="ansMsg" style="margin-top:10px;font-weight:700;"></p>
-        </div>
+  <main class="wrap">
+    <div class="card">
+      <span style="background:#dbeafe;color:#1e40af;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700">Бесплатный интерактивный тренажёр • Модуль 1</span>
+      <h1 style="font-size:26px;margin:12px 0 6px">Выберите профессию для практики с нуля</h1>
+      <p style="color:#475569;font-size:15px">Переключайте направления ниже — внутри каждого урока есть перевод терминов простыми словами, схема кабинета и проверка задания.</p>
+      <div class="tabs">
+        <button type="button" class="tab active" id="t_manager" onclick="setCourse('manager')">1. Менеджер Ozon + WB<br><small style="color:#64748b;font-weight:400">Логистика FBO/FBS и рост в ТОП</small></button>
+        <button type="button" class="tab" id="t_design" onclick="setCourse('design')">2. Инфографика 3:4<br><small style="color:#64748b;font-weight:400">Сетка 900×1200 и зоны 160 px</small></button>
+        <button type="button" class="tab" id="t_analyst" onclick="setCourse('analyst')">3. Аналитика и ДРР<br><small style="color:#64748b;font-weight:400">Воронка CTR и защита бюджета</small></button>
+        <button type="button" class="tab" id="t_seller" onclick="setCourse('seller')">4. Селлер с нуля<br><small style="color:#64748b;font-weight:400">ИП на УСН и «Честный знак»</small></button>
       </div>
+      <div id="content"></div>
     </div>
   </main>
   <script>
-    var curAns = 'fbo';
-    var lessons = {
-      manager: { t: 'Модуль 1. Архитектура кабинетов и схемы FBO / FBS', p: 'FBO — хранение и быстрая доставка со склада маркетплейса (+30% к выдаче). FBS — отгрузка со своего склада за 24–48 часов.', q: 'Какая модель даёт приоритет в поиске (FBO или FBS)?', a: 'fbo' },
-      design: { t: 'Модуль 1. Стандарты обложек 3:4 и красные зоны 160 px', p: 'Формат обложки — 900×1200 px. Нижние 160 px закрываются системными плашками цены — размещать там текст нельзя.', q: 'Сколько пикселей снизу закрывают системные плашки WB и Ozon?', a: '160' },
-      analyst: { t: 'Модуль 1. Воронка продаж: Показы → CTR → Корзина → Выкуп', p: 'CTR = Клики / Показы × 100%. Если CTR высокий, а корзина низкая — дорабатываем цену, отзывы и слайды.', q: '8 000 показов и 320 кликов. Чему равен CTR в %?', a: '4' },
-      seller: { t: 'Модуль 1. Регистрация ИП на УСН и «Честный знак»', p: 'Для запуска магазина регистрируется ИП на УСН 6%. Для маркированных товаров передаётся УПД через ЭДО.', q: 'Какой документ (3 буквы) передаётся в ЭДО при маркировке?', a: 'упд' }
+    var curKey = 'manager';
+    var DB = {
+      manager: {
+        title: 'Модуль 1. Как устроены поставки FBO и FBS и почему товар попадает в ТОП',
+        terms: '<strong>Словарь новичка:</strong><br>• <b>FBO</b> — вы привозите партию на склад маркетплейса, а он сам упаковывает и доставляет за 1–2 дня.<br>• <b>FBS</b> — товар лежит у вас дома/на складе, вы везёте его в пункт приёма только после заказа.',
+        text: 'Алгоритмы Ozon и Wildberries поднимают выше те карточки, которые быстрее доедут до покупателя. Поставка по модели FBO на региональные склады даёт до +30% к скорости доставки и приоритет в поиске.',
+        svg: '<svg viewBox="0 0 320 190" width="100%"><text x="12" y="22" fill="#38bdf8" font-size="12" font-weight="bold">СРАВНЕНИЕ СКОРОСТИ И ВЫДАЧИ</text><rect x="16" y="40" width="288" height="56" rx="8" fill="#1e293b" stroke="#10b981"/><text x="28" y="63" fill="#34d399" font-size="12" font-weight="bold">FBO (Склад маркетплейса)</text><text x="28" y="82" fill="#cbd5e1" font-size="11">Доставка 1 день • Приоритет в поиске +30%</text><rect x="16" y="110" width="288" height="56" rx="8" fill="#1e293b" stroke="#64748b"/><text x="28" y="133" fill="#f8fafc" font-size="12" font-weight="bold">FBS (Свой склад продавца)</text><text x="28" y="152" fill="#94a3b8" font-size="11">Доставка 3–5 дней • Старт без заморозки партии</text></svg>',
+        q: 'Какая модель поставки даёт максимальный приоритет в поиске (напишите FBO или FBS)?',
+        ans: 'fbo'
+      },
+      design: {
+        title: 'Модуль 1. Стандарты обложки 3:4 (900×1200 px) и запретные зоны',
+        terms: '<strong>Словарь новичка:</strong><br>• <b>CTR</b> — процент людей, которые нажали на вашу карточку в поиске.<br>• <b>Красная зона</b> — края экрана телефона, где приложение само рисует цену и скидку.',
+        text: 'Главное правило дизайнера: обложка делается строго в пропорции 3:4 (900×1200 пикселей). Нижние 160 пикселей закрываются плашками цены и доставки — мелкий текст там читать невозможно.',
+        svg: '<svg viewBox="0 0 320 190" width="100%"><rect x="95" y="10" width="130" height="170" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="115" y="34" fill="#fff" font-size="11" font-weight="bold">ЗАГОЛОВОК ТОВАРА</text><circle cx="160" cy="88" r="34" fill="#2563eb"/><text x="142" y="92" fill="#fff" font-size="10">ТОВАР</text><rect x="97" y="142" width="126" height="36" rx="6" fill="rgba(239,68,68,.35)" stroke="#ef4444"/><text x="108" y="164" fill="#fca5a5" font-size="10" font-weight="bold">ЗОНА ЦЕНЫ 160 PX</text></svg>',
+        q: 'Сколько пикселей снизу на карточке закрывают системные плашки (введите число)?',
+        ans: '160'
+      },
+      analyst: {
+        title: 'Модуль 1. Воронка продаж: от показа до чистого выкупа',
+        terms: '<strong>Словарь новичка:</strong><br>• <b>ДРР</b> — доля рекламных расходов (сколько рублей ушло на рекламу с каждых 100 ₽ выручки).<br>• <b>Конверсия</b> — переход покупателя на следующий шаг.',
+        text: 'Формула кликабельности: CTR = (Клики ÷ Показы) × 100%. Если обложку увидели 8 000 человек, а нажали 320, то CTR равен 4%. При CTR ниже 3% нужно менять главное фото.',
+        svg: '<svg viewBox="0 0 320 190" width="100%"><text x="12" y="22" fill="#38bdf8" font-size="12" font-weight="bold">ВОРОНКА ПРОДАЖ КАРТОЧКИ</text><rect x="20" y="36" width="280" height="28" rx="6" fill="#2563eb"/><text x="32" y="54" fill="#fff" font-size="11">1. Показы в поиске: 8 000 (100%)</text><rect x="45" y="72" width="230" height="28" rx="6" fill="#0d9488"/><text x="57" y="90" fill="#fff" font-size="11">2. Клики по обложке: 320 (CTR 4%)</text><rect x="70" y="108" width="180" height="28" rx="6" fill="#059669"/><text x="82" y="126" fill="#fff" font-size="11">3. В корзину: 64 (20%)</text><rect x="95" y="144" width="130" height="28" rx="6" fill="#d97706"/><text x="107" y="162" fill="#fff" font-size="11">4. Заказы: 28 шт.</text></svg>',
+        q: '8 000 показов и 320 кликов. Чему равен CTR в % (введите число)?',
+        ans: '4'
+      },
+      seller: {
+        title: 'Модуль 1. Регистрация ИП на УСН и маркировка «Честный знак»',
+        terms: '<strong>Словарь новичка:</strong><br>• <b>УСН 6%</b> — упрощённый налог, при котором платится 6% только с поступившей выручки.<br>• <b>ЭДО</b> — электронный документооборот с маркетплейсом.',
+        text: 'Для запуска своего магазина оптимально ИП на УСН «Доходы» (6%). На одежду, обувь и текстиль клеится код DataMatrix «Честный знак», а при отгрузке на склад передаётся электронный УПД.',
+        svg: '<svg viewBox="0 0 320 190" width="100%"><text x="12" y="22" fill="#38bdf8" font-size="12" font-weight="bold">ЦЕПОЧКА ЗАПУСКА МАГАЗИНА</text><rect x="16" y="42" width="135" height="54" rx="8" fill="#1e293b" stroke="#38bdf8"/><text x="26" y="65" fill="#fff" font-size="11" font-weight="bold">1. ИП на УСН 6%</text><text x="26" y="82" fill="#94a3b8" font-size="10">Регистрация за 1 день</text><rect x="168" y="42" width="135" height="54" rx="8" fill="#1e293b" stroke="#10b981"/><text x="178" y="65" fill="#34d399" font-size="11" font-weight="bold">2. Честный знак</text><text x="178" y="82" fill="#94a3b8" font-size="10">Коды DataMatrix</text><rect x="16" y="112" width="287" height="54" rx="8" fill="#1e293b" stroke="#f59e0b"/><text x="28" y="135" fill="#fbbf24" font-size="11" font-weight="bold">3. Передача УПД через ЭДО на склад FBO</text><text x="28" y="152" fill="#cbd5e1" font-size="10">Старт продаж на всю Россию</text></svg>',
+        q: 'Какой электронный документ (3 буквы) передаётся в ЭДО при маркировке?',
+        ans: 'упд'
+      }
     };
-    function showLesson(k) {
-      var l = lessons[k];
-      curAns = l.a;
-      document.getElementById('lessonArea').innerHTML = '<h3>' + l.t + '</h3><p>' + l.p + '</p><p style="font-weight:700;margin-top:12px;">Задание: ' + l.q + '</p><input id="ansInp" placeholder="Введите ответ"><button type="button" class="btn b-teal" onclick="checkAns()">Проверить решение</button><p id="ansMsg" style="margin-top:10px;font-weight:700;"></p>';
-    }
-    function checkAns() {
-      var v = document.getElementById('ansInp').value.trim().toLowerCase();
-      var m = document.getElementById('ansMsg');
-      m.textContent = v.includes(curAns) ? '✅ Верно! Полный доступ ко всем модулям и сертификату открывается после оплаты программы.' : '❌ Проверьте ответ и попробуйте ещё раз.';
-      m.style.color = v.includes(curAns) ? '#0f766e' : '#dc2626';
-    }
-  </script>
-</body>
-</html>
+
+    function setCourse(k) {
+      curKey = k;
+      document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('t_' + k).classList.add('active');
+      var d = Reflect.get(DB, k);
+      document.getElementById('content').innerHTML =
+        '<div class="grid"><div><h2 style="font-size:20px;margin-bottom:10px">' + d.title + '</h2>' +
+        '<div class="glossary">' + d.terms + '</div>' +
+        '<p style="color:#334155;font-size:15px">' + d.text + '</p></div>' +
+        '<div class="svg-box">' + d.svg + '</div></div>' +
+        '<div class="task"><p style="font-weight:700;color:#1e3a8a">Практическая проверка: ' + d.q + '</p>' +
+'' +
+'' +
+'Проверить решение' +
+'Открыть полную программу →' +
+'';
+}
+function verifyTask() {
+var d = Reflect.get(DB, curKey);
+var v = document.getElementById('ansBox').value.trim().toLowerCase();
+var m = document.getElementById('resMsg');
+if (v.includes(d.ans)) {
+m.style.color = '#0f766e';
+m.textContent = '✅ Верно! Модуль сдан. Полный доступ ко всем урокам и сертификату РФ открывается после оформления программы.';
+} else {
+m.style.color = '#dc2626';
+m.textContent = '❌ Проверьте подсказку на схеме справа и попробуйте ещё раз.';
+}
+}
+setCourse('manager');
