@@ -27,14 +27,31 @@
         <p>Практика на тренажерах Ozon и WB • Проверка 24/7 • Сертификат РФ</p>
       </div>
       <div id="progList" class="grid2"></div>
-      <div class="sec-h" style="margin-top:52px;">
-        <h2>Наставничество, корпоративное обучение (B2B) и подарочные сертификаты</h2>
-        <p>Индивидуальное сопровождение до результата, обучение команд и обучение в подарок</p>
+            <div class="sec-h" style="margin-top:52px;">
+        <h2>Наставничество, корпоративный доступ (B2B) и подарочные сертификаты</h2>
       </div>
       <div class="grid3">
-        <!-- Персональное наставничество, B2B-пакеты и подарочный сертификат -->
-        <!-- Блоки наставничества, корпоративного доступа, сертификатов, футер и инициализация скриптов школы -->
+        <div class="card"><div><span class="c-tag">VIP</span><h3>Персональное наставничество</h3><p>36 модулей + 4 личных разбора + аудит рекламы.</p></div><div><div class="price">79 000 ₽</div><a href="index.html#buy=mentoring" class="btn b-gold full">Оформить наставничество</a></div></div>
+        <div class="card"><div><span class="c-tag">B2B</span><h3>Корпоративный доступ</h3><p>Команда до 5 чел. (69 000 ₽) или до 15 чел. (149 000 ₽).</p></div><div><div class="price">от 69 000 ₽</div><a href="index.html#buy=b2b5" class="btn b-teal full">Оформить доступ B2B</a></div></div>
+        <div class="card"><div><span class="c-tag">Подарок</span><h3>Подарочный сертификат А4</h3><p>На полную стоимость любого курса без доплат.</p></div><div><div class="price">от 14 900 ₽</div><a href="index.html#gift" class="btn b-blue full">Оформить подарок</a></div></div>
       </div>
     </div></section>
   </main>
-  <!-- Футер и скрипты отображения курсов доступны в исходном коде -->
+  <footer class="foot"><div class="w foot-grid">
+    <div><strong style="color:#fff;">ТОРГПУЛЬС</strong><p>Онлайн-школа профессий Ozon и Wildberries. Работает в РФ 24/7.</p></div>
+    <div><p><a href="oferta.html">Оферта</a> • <a href="privacy.html">Политика 152-ФЗ</a> • <a href="consent.html">Согласие ПДн</a></p></div>
+    <div><p>Козина А.С. • ИНН 253913599115 • support@torgpuls.ru</p></div>
+  </div></footer>
+  <script src="school_courses.js?v=1"></script>
+  <script src="platform_core.js?v=1"></script>
+  <script>
+    var pl = document.getElementById('progList');
+    if (pl && window.SCHOOL_COURSES && window.SCHOOL_TARIFFS) {
+      pl.innerHTML = Array.of('design','manager','analyst','seller').map(function(k) {
+        var c = window.SCHOOL_COURSES[k], t = window.SCHOOL_TARIFFS[k];
+        return '<div class="card"><div><span class="c-tag">' + t.duration + '</span><h3>' + t.title + '</h3><p>' + c.desc + '</p><details style="margin:10px 0;"><summary style="cursor:pointer;font-weight:700;color:#1d4ed8;">Все модули (' + c.lessons.length + ')</summary><ol style="margin:8px 0 0 18px;">' + c.lessons.map(function(l){return '<li>'+l.t+'</li>';}).join('') + '</ol></details></div><div><div class="price">' + t.price.toLocaleString('ru-RU') + ' ₽</div><a href="index.html#buy=' + k + '" class="btn b-blue full">Оформить доступ</a></div></div>';
+      }).join('');
+    }
+  </script>
+</body>
+</html>
