@@ -44,19 +44,33 @@
     b2b15: { id: 'b2b15', title: 'Корпоративный доступ B2B: Отдел до 15 сотрудников', price: 149000, old: 210000, m: 12417 }
   };
 
-  let DB = JSON.parse(localStorage.getItem('tp_main_v1') || 'null') || {
+  let DB = JSON.parse(localStorage.getItem('tp_main_v2') || 'null') || {
     u: null,
     users: Array.of(),
     reg: Array.of({ cert: 'TP-2026-8K4M9-W7', fio: 'Верещагина Ксения Руслановна', course: 'Менеджер маркетплейсов: Ozon + Wildberries', dt: '28.11.2026' }),
     gifts: Array.of()
   };
-  const save = () => localStorage.setItem('tp_main_v1', JSON.stringify(DB));
+  const save = () => localStorage.setItem('tp_main_v2', JSON.stringify(DB));
   let curCid = 'manager', admAuth = false;
+
+  function ensureBox(id) {
+    let el = document.getElementById('p-' + id);
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'p-' + id;
+      el.className = 'page';
+      const foot = document.querySelector('footer');
+      if (foot) foot.parentNode.insertBefore(el, foot);
+      else document.body.appendChild(el);
+    }
+    return el;
+  }
 
   window.go = function(id) {
     document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); p.style.display = 'none'; });
-    const el = document.getElementById('p-' + id);
-    if (el) { el.classList.add('active'); el.style.display = 'block'; }
+    const el = ensureBox(id);
+    el.classList.add('active');
+    el.style.display = 'block';
     window.scrollTo(0, 0);
     if (id === 'cab') renderCab(DB.u ? (DB.u.lastIdx || 0) : 0);
     if (id === 'adm') renderAdm();
@@ -86,7 +100,7 @@
     curCid = cid || 'manager';
     const c = COURSES[curCid] || COURSES.manager;
     const b2b = curCid.startsWith('b2b') ? `<label>Масштаб команды:</label><select onchange="openBuy(this.value)"><option value="b2b5" ${curCid==='b2b5'?'selected':''}>Команда до 5 сотрудников — 69 000 ₽</option><option value="b2b15" ${curCid==='b2b15'?'selected':''}>Отдел / Агентство до 15 сотрудников — 149 000 ₽</option></select>` : '';
-    document.getElementById('p-buy').innerHTML = `<div class="w" style="max-width:540px;padding:44px 20px;"><div class="box">
+    ensureBox('buy').innerHTML = `<div class="w" style="max-width:540px;padding:44px 20px;"><div class="box">
       <h2>Оформление доступа к обучению</h2><p style="color:#1d4ed8;font-weight:700;">${c.title}</p>
       <h3 style="font-size:24px;margin-bottom:16px;">К оплате: ${c.price.toLocaleString('ru-RU')} ₽ <span style="font-size:13px;color:#0f766e;">(рассрочка 0% • чек 422-ФЗ)</span></h3>
       ${b2b}<label>ФИО ученика или название компании:</label><input id="bFio" placeholder="Введите ФИО или организацию">
@@ -111,7 +125,7 @@
   };
 
   window.openGift = function() {
-    document.getElementById('p-buy').innerHTML = `<div class="w" style="max-width:540px;padding:44px 20px;"><div class="box">
+    ensureBox('buy').innerHTML = `<div class="w" style="max-width:540px;padding:44px 20px;"><div class="box">
       <span class="c-tag">Полная стоимость курса • Без доплат для получателя</span>
       <h2>Оформление подарочного сертификата А4</h2>
       <label>Выберите программу обучения в подарок:</label>
@@ -129,7 +143,7 @@
     if (!toFio || !mail || !document.getElementById('gChk').checked) return alert('Заполните все поля и примите Оферту.');
     const t = COURSES[cid], code = 'GIFT-' + Math.floor(100000 + Math.random() * 899999);
     DB.gifts.unshift({ code, cid, toFio, mail, used: false }); save();
-    document.getElementById('p-buy').innerHTML = `<div class="w" style="max-width:680px;padding:44px 20px;"><div class="box" style="border:2px solid #b45309;">
+    ensureBox('buy').innerHTML = `<div class="w" style="max-width:680px;padding:44px 20px;"><div class="box" style="border:2px solid #b45309;">
       <h2 style="color:#b45309;">🎁 Подарочный сертификат оформлен (код: ${code})</h2>
       <div id="printCert" class="cert-a4"><div class="cert-frame">
         <div class="cert-top"><span><strong>ТОРГПУЛЬС</strong> • ПОДАРОЧНЫЙ СЕРТИФИКАТ</span><span>Код: <strong>${code}</strong></span></div>
@@ -148,7 +162,7 @@
   };
 
   window.renderCab = function(idx = 0, msg = '') {
-    const box = document.getElementById('p-cab');
+    const box = ensureBox('cab');
     if (!DB.u) {
       box.innerHTML = `<div class="w" style="max-width:480px;padding:60px 20px;"><div class="box">
         <h2>Вход в учебный кабинет</h2><p style="font-size:13px;color:#64748b;">Введите Email и пароль из письма от школы «ТОРГПУЛЬС»:</p>
@@ -175,12 +189,12 @@
       ${msg ? `<div style="padding:14px;background:#eff6ff;color:#1e3a8a;border-radius:10px;margin-bottom:16px;font-weight:600;">${msg}</div>` : ''}${certHtml}
       <div class="cab-grid"><div><div class="box"><h3>Программа модулей</h3>${nav}</div></div>
       <div class="box"><h3>${c.mods[idx]}</h3><div class="wb-screen"><p>${c.desc}</p><p><strong>Ключевые навыки:</strong> ${c.skills.join(' • ')}</p></div>
-Практическое задание: ${c.q}
+        <p style="font-weight:700;margin-bottom:8px;">Практическое задание: ${c.q}</p>
 Проверить решение 24/7
 `;
 };
 window.renderAdm = function(msg = '') {
-const box = document.getElementById('p-adm');
+const box = ensureBox('adm');
 if (!admAuth) {
 box.innerHTML = <div class="w" style="max-width:420px;padding:60px 20px;"><div class="box"> <h3>Панель руководителя школы</h3><p style="font-size:13px;color:#64748b;">Введите пароль администратора «ТОРГПУЛЬС»:</p> <input id="aPwd" type="password" placeholder="Пароль (123456)"> <button type="button" onclick="if(document.getElementById('aPwd').value==='123456'){admAuth=true;renderAdm();}else{alert('Неверный пароль');}" class="btn b-gold full">Войти в админку</button> </div></div>;
 return;
