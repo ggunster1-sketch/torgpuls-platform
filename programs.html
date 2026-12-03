@@ -42,16 +42,28 @@
     <div><p><a href="oferta.html">Оферта</a> • <a href="privacy.html">Политика 152-ФЗ</a> • <a href="consent.html">Согласие ПДн</a></p></div>
     <div><p>Козина А.С. • ИНН 253913599115 • support@torgpuls.ru</p></div>
   </div></footer>
-  <script src="school_courses.js?v=1"></script>
-  <script src="platform_core.js?v=1"></script>
-  <script>
+    <script>
     var pl = document.getElementById('progList');
     if (pl && window.SCHOOL_COURSES && window.SCHOOL_TARIFFS) {
-      pl.innerHTML = Array.of('design','manager','analyst','seller').map(function(k) {
+      Array.of('design', 'manager', 'analyst', 'seller').forEach(function(k) {
         var c = window.SCHOOL_COURSES[k], t = window.SCHOOL_TARIFFS[k];
-        return '<div class="card"><div><span class="c-tag">' + t.duration + '</span><h3>' + t.title + '</h3><p>' + c.desc + '</p><details style="margin:10px 0;"><summary style="cursor:pointer;font-weight:700;color:#1d4ed8;">Все модули (' + c.lessons.length + ')</summary><ol style="margin:8px 0 0 18px;">' + c.lessons.map(function(l){return '<li>'+l.t+'</li>';}).join('') + '</ol></details></div><div><div class="price">' + t.price.toLocaleString('ru-RU') + ' ₽</div><a href="index.html#buy=' + k + '" class="btn b-blue full">Оформить доступ</a></div></div>';
-      }).join('');
+        var card = document.createElement('div');
+        card.className = 'card';
+        var h = document.createElement('h3');
+        h.textContent = t.title + ' — ' + t.price.toLocaleString('ru-RU') + ' ₽';
+        var p = document.createElement('p');
+        p.textContent = c.desc;
+        var a = document.createElement('a');
+        a.href = 'index.html#buy=' + k;
+        a.className = 'btn b-blue full';
+        a.textContent = 'Оформить доступ (' + c.lessons.length + ' модулей)';
+        card.appendChild(h);
+        card.appendChild(p);
+        card.appendChild(a);
+        pl.appendChild(card);
+      });
     }
   </script>
 </body>
 </html>
+
