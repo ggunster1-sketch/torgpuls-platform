@@ -123,7 +123,10 @@
     </div>
   </footer>
 
-   <script src="course_lessons_pro.js?v=4"></script>
-  <script src="core_engine.js?v=1"></script>
+   <script>
+    function go(id){document.querySelectorAll('.page').forEach(p=>p.style.display='none');var e=document.getElementById('p-'+id);if(e)e.style.display='block';window.scrollTo(0,0);if(id==='cab'&&window.renderCab)renderCab();if(id==='adm'&&window.renderAdm)renderAdm();}
+  </script>
+  <script src="core_engine.js?v=2"></script>
 </body>
 </html>
+
