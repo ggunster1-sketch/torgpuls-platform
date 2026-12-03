@@ -272,14 +272,3 @@ window.addEventListener('DOMContentLoaded', initHome);
 window.addEventListener('hashchange', initHome);
 })();
 
----
-
-### Подключаем `core_engine.js` в самом конце `index.html` (1 замена)
-1. Откройте [редактирование index.html](https://github.com/ggunster1-sketch/torgpuls-platform/edit/main/index.html).
-2. Прокрутите в **самый низ файла** и замените последние 4 строки перед `</body>` на:
-
-```html
-  <script src="course_lessons_pro.js?v=4"></script>
-  <script src="core_engine.js?v=1"></script>
-</body>
-</html>
