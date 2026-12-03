@@ -28,8 +28,7 @@
     var p = document.getElementById('lPass').value.trim();
     var f = DB.users.find(function(x) { return x.email === m && x.pass === p; });
     if (!f) return alert('Неверный Email или пароль. Откройте бесплатный демо-урок или проверьте письмо.');
-    DB.u = f;
-    save();
+    DB.u = f; save();
     renderStudy(f.lastIdx || 0, '', f.lastStep || 0);
   };
 
@@ -37,30 +36,24 @@
     var code = document.getElementById('gCode').value.trim().toUpperCase();
     var mail = document.getElementById('gActM').value.trim().toLowerCase();
     var g = DB.gifts.find(function(x) { return x.code === code && !x.used; });
-    if (!g || !mail) return alert('Код подарочного сертификата не найден или не указан Email.');
+    if (!g || !mail) return alert('Код сертификата не найден или не указан Email.');
     g.used = true;
     var base = g.cid === 'mentoring' ? 'seller' : g.cid;
     var pass = 'TP-' + Math.floor(100000 + Math.random() * 899999);
-    var title = (window.SCHOOL_TARIFFS && window.SCHOOL_TARIFFS[g.cid]) ? window.SCHOOL_TARIFFS[g.cid].title : g.cid;
-    var u = { fio: g.toFio, email: mail, pass: pass, cid: base, plan: title, paid: true, done: Array.of(), lastIdx: 0, lastStep: 0, cert: '' };
-    DB.u = u;
-    DB.users.unshift(u);
-    save();
+    var tObj = window.SCHOOL_TARIFFS ? Reflect.get(window.SCHOOL_TARIFFS, g.cid) : null;
+    var u = { fio: g.toFio, email: mail, pass: pass, cid: base, plan: tObj ? tObj.title : g.cid, paid: true, done: Array.of(), lastIdx: 0, lastStep: 0, cert: '' };
+    DB.u = u; DB.users.unshift(u); save();
     renderStudy(0, '🎁 Подарок активирован! Ваш пароль для повторного входа: ' + pass, 0);
   };
+
   window.renderStudy = function(idx, msg, step) {
     idx = idx || 0; msg = msg || ''; step = step || 0;
-    if (!DB.u) {
-      loginEl.style.display = 'block';
-      studyEl.style.display = 'none';
-      return;
-    }
-    loginEl.style.display = 'none';
-    studyEl.style.display = 'block';
+    if (!DB.u) { loginEl.style.display = 'block'; studyEl.style.display = 'none'; return; }
+    loginEl.style.display = 'none'; studyEl.style.display = 'block';
 
     var u = DB.u, CDB = window.SCHOOL_COURSES || {}, TDB = window.SCHOOL_TARIFFS || {};
-    var c = CDB.hasOwnProperty(u.cid) ? CDB[u.cid] : CDB.manager;
-    var tInfo = TDB.hasOwnProperty(u.cid) ? TDB[u.cid] : TDB.manager;
+    var c = Reflect.get(CDB, u.cid) || CDB.manager;
+    var tInfo = Reflect.get(TDB, u.cid) || TDB.manager;
 
     if (idx > 0 && !u.paid) { msg = '🔒 Модуль закрыт в демо-режиме. Оформите полный доступ к программе.'; idx = 0; step = 0; }
     u.lastIdx = idx; u.lastStep = step; syncUser();
@@ -81,7 +74,7 @@
           if (step + 1 < steps.length) { renderStudy(idx, '✅ Шаг ' + (step + 1) + ' выполнен верно! Переходим к следующему шагу.', step + 1); return; }
           if (!u.done.includes(idx)) u.done.push(idx);
           syncUser();
-          renderStudy(idx + 1 < c.lessons.length ? idx + 1 : c.lessons.length, '✅ Модуль полностью сдан! Прогресс сохранен.', 0);
+          renderStudy(idx + 1 < c.lessons.length ? idx + 1 : c.lessons.length, '✅ Модуль сдан! Прогресс сохранен.', 0);
         } else renderStudy(idx, '❌ Проверка: ' + st.err, step);
       };
       body = '<h3>' + L.t + '</h3><div class="wb-screen">' + L.theory + '</div><div style="background:#eff6ff;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;color:#1e3a8a;margin-bottom:10px;">Практикум: Шаг ' + (step + 1) + ' из ' + steps.length + '</div><p style="font-weight:700;margin-bottom:8px;">' + st.q + '</p><input id="tAns" type="' + (st.type === 'num' ? 'number' : 'text') + '" placeholder="' + st.ph + '"><button type="button" onclick="window._chkStep()" class="btn b-teal">Проверить решение 24/7</button>' + (u.paid && window.SCHOOL_DOCS_PACK ? window.SCHOOL_DOCS_PACK : '');
@@ -103,8 +96,8 @@
 
   window.finishExam = function() {
     var CDB = window.SCHOOL_COURSES || {}, TDB = window.SCHOOL_TARIFFS || {};
-    var c = CDB.hasOwnProperty(DB.u.cid) ? CDB[DB.u.cid] : CDB.manager;
-    var tInfo = TDB.hasOwnProperty(DB.u.cid) ? TDB[DB.u.cid] : TDB.manager;
+    var c = Reflect.get(CDB, DB.u.cid) || CDB.manager;
+    var tInfo = Reflect.get(TDB, DB.u.cid) || TDB.manager;
     if (DB.u.done.length < c.lessons.length) return renderStudy(c.lessons.length, '🔒 Сначала выполните практику во всех модулях курса!');
     var ok = 0;
     (window.SCHOOL_EXAM || Array.of()).forEach(function(q, qi) { var s = document.querySelector('input[name="eq' + qi + '"]:checked'); if (s && Number(s.value) === q.ans) ok++; });
@@ -115,8 +108,7 @@
       DB.reg.unshift({ cert: id, fio: DB.u.fio, course: DB.u.plan || tInfo.title, dt: DT });
       syncUser();
     }
-    renderStudy(c.lessons.length, '🎉 Поздравляем! Экзамен сдан (' + ok + ' из 6). Сертификат № ' + DB.u.cert + ' внесен в реестр РФ.');
-  };
-
-  if (DB.u) renderStudy(DB.u.lastIdx || 0, '', DB.u.lastStep || 0);
+renderStudy(c.lessons.length, '🎉 Поздравляем! Экзамен сдан (' + ok + ' из 6). Сертификат № ' + DB.u.cert + ' внесен в реестр РФ.');
+};
+if (DB.u) renderStudy(DB.u.lastIdx || 0, '', DB.u.lastStep || 0);
 })();
