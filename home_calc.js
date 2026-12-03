@@ -9,7 +9,7 @@ window.calcIncome = function() {
     analyst: { t: 'Аналитика маркетплейсов и управление ДРР', p: '24 900 ₽', i: l === '1' ? '50 000 – 75 000 ₽/мес.' : '100 000 – 160 000 ₽/мес.' },
     seller: { t: 'Селлер с нуля: запуск собственного магазина', p: '49 900 ₽', i: l === '1' ? 'от 120 000 ₽ прибыли' : 'от 250 000 ₽ прибыли' }
   };
-  var d = map[r] || map.manager;
+  var d = Reflect.get(map, r) || map.manager;
   c.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;"><div><span style="font-size:12px;font-weight:700;color:#1d4ed8;">РЕКОМЕНДУЕМАЯ ПРОГРАММА:</span><h3 style="margin:4px 0;">' + d.t + '</h3><p style="margin:0;">Прогноз дохода: <strong style="color:#0f766e;">' + d.i + '</strong> • Стоимость: <strong>' + d.p + '</strong></p></div><a href="checkout.html?course=' + r + '" class="btn b-blue">Начать обучение</a></div>';
 };
 
@@ -17,8 +17,8 @@ window.addEventListener('DOMContentLoaded', function() {
   calcIncome();
   var cards = document.querySelectorAll('#courses .card');
   if (cards.length > 4) {
-    cards[2].remove();
-    cards[3].remove();
+    cards.item(2).remove();
+    cards.item(3).remove();
   }
   if (!localStorage.getItem('tp_ck_ok')) {
     var bar = document.createElement('div');
