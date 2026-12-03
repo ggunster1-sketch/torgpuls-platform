@@ -35,7 +35,6 @@
     <div><p>Поддержка: support@torgpuls.ru</p></div>
   </div></footer>
 
-  <script src="school_courses.js?v=1"></script>
   <script>
   (function() {
     var YR = new Date().getFullYear(), DT = new Date().toLocaleDateString('ru-RU');
@@ -47,7 +46,7 @@
     var SVG_34 = '<svg viewBox="0 0 360 130" width="100%"><text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="bold">СТАНДАРТ ОБЛОЖКИ 900×1200 PX (3:4)</text><rect x="140" y="26" width="80" height="98" rx="6" fill="#1e293b" stroke="#60a5fa"/><text x="150" y="46" fill="#fff" font-size="9" font-weight="bold">ОФФЕР</text><rect x="142" y="98" width="76" height="24" rx="4" fill="rgba(239,68,68,.4)" stroke="#ef4444"/><text x="147" y="113" fill="#fca5a5" font-size="8">ЗОНА 160 PX</text></svg>';
     var SVG_UNIT = '<svg viewBox="0 0 360 130" width="100%"><text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="bold">СТРУКТУРА ЦЕНЫ 1 500 ₽ В ЮНИТ-ЭКОНОМИКЕ</text><rect x="12" y="42" width="110" height="44" rx="6" fill="#2563eb"/><text x="20" y="68" fill="#fff" font-size="10">Себест: 450 ₽</text><rect x="128" y="42" width="110" height="44" rx="6" fill="#0d9488"/><text x="136" y="68" fill="#fff" font-size="10">Комис+Лог: 550 ₽</text><rect x="244" y="42" width="104" height="44" rx="6" fill="#10b981"/><text x="252" y="68" fill="#fff" font-size="10" font-weight="bold">Прибыль: 500 ₽</text></svg>';
 
-    var BACKUP = {
+    var COURSES = {
       manager: {
         title: 'Менеджер маркетплейсов: Ozon + Wildberries',
         lessons: Array.of(
@@ -79,38 +78,34 @@
         lessons: Array.of(
           { t: '1. Регистрация ИП на УСН 6% и маркировка «Честный знак»', theory: '<p>Для запуска товарного бизнеса регистрируется ИП на УСН «Доходы» (6%). На подлежащие маркировке товары оформляются коды DataMatrix и передаётся УПД в ЭДО.</p>', q: 'Какой документ (3 буквы) передаётся в ЭДО при маркировке?', ph: 'УПД', check: function(v){ return v.toLowerCase().includes('упд'); }, err: 'Введите УПД' },
           { t: '2. Отбор ниши без монополии и расчёт тестовой партии', theory: '<p>При отборе ниши проверяем, чтобы доля топ-3 продавцов не превышала 40%, а маржинальность после всех расходов была не ниже 25%.</p>', q: 'Какая минимальная маржинальность (%) нужна для безопасного запуска?', ph: '25', check: function(v){ return Number(v) >= 25; }, err: 'Минимум 25%' },
-{ t: '3. Первая поставка на FBO, вывод в ТОП-10 и найм менеджера', theory: 'Первые 14 дней действует статус новинки — подключается автореклама и планомерный рост выкупов до закрепления в ТОП-10.', q: 'Сколько дней действует буст новинки на маркетплейсе?', ph: '14', check: function(v){ return Number(v) === 14; }, err: '14 дней' }
+  { t: '3. Первая поставка на FBO, вывод в ТОП-10 и найм менеджера', theory: 'Первые 14 дней действует статус новинки — подключается автореклама и планомерный рост выкупов до закрепления в ТОП-10.', q: 'Сколько дней действует буст новинки на маркетплейсе?', ph: '14', check: function(v){ return Number(v) === 14; }, err: '14 дней' }
 )
 }
 };
 function getCourseObj(cid) {
-if (window.SCHOOL_COURSES && Reflect.get(window.SCHOOL_COURSES, cid)) {
-return Reflect.get(window.SCHOOL_COURSES, cid);
-}
-return Reflect.get(BACKUP, cid) || BACKUP.manager;
+return Reflect.get(COURSES, cid) || COURSES.manager;
 }
 window.startDemo = function(cid) {
-DB.u = { fio: 'Гость (Демо-доступ)', email: 'demo@torgpuls.ru', pass: '', cid: cid, paid: false, done: Array.of(), lastIdx: 0, lastStep: 0, cert: '' };
-save(); render(0, '', 0);
+DB.u = { fio: 'Гость (Демо-доступ)', email: 'demo@torgpuls.ru', pass: '', cid: cid, paid: false, done: Array.of(), lastIdx: 0, cert: '' };
+save(); render(0, '');
 };
-window.render = function(idx, msg, step) {
-idx = idx || 0; msg = msg || ''; step = step || 0;
+window.render = function(idx, msg) {
+idx = idx || 0; msg = msg || '';
 if (!DB.u) {
 app.innerHTML = 'Вход в учебный кабинетВведите Email и пароль из письма от школы «ТОРГПУЛЬС»:Email:Пароль:Войти в кабинетБесплатный 1-й модуль любого курса до оплаты:Демо: МенеджерДемо: ДизайнДемо: АналитикаДемо: Селлер';
 document.getElementById('btnLog').onclick = function() {
 var m = document.getElementById('lMail').value.trim().toLowerCase(), p = document.getElementById('lPass').value.trim();
 var f = DB.users.find(function(x) { return x.email === m && x.pass === p; });
 if (!f) return alert('Неверный Email или пароль.');
-DB.u = f; save(); render(f.lastIdx || 0, '', f.lastStep || 0);
+DB.u = f; save(); render(f.lastIdx || 0, '');
 };
 return;
 }
 var u = DB.u;
 if (!u.done) u.done = Array.of();
 var c = getCourseObj(u.cid);
-var cTitle = (window.SCHOOL_TARIFFS && Reflect.get(window.SCHOOL_TARIFFS, u.cid)) ? Reflect.get(window.SCHOOL_TARIFFS, u.cid).title : c.title;
-if (idx > 0 && !u.paid) { msg = '🔒 Модуль закрыт в демо-режиме. Оформите полный доступ к программе.'; idx = 0; step = 0; }
-u.lastIdx = idx; u.lastStep = step;
+if (idx > 0 && !u.paid) { msg = '🔒 Модуль закрыт в демо-режиме. Оформите полный доступ к программе.'; idx = 0; }
+u.lastIdx = idx;
 var uIdx = DB.users.findIndex(function(x) { return x.email === u.email; });
 if (uIdx !== -1) DB.users.splice(uIdx, 1, u);
 save();
@@ -121,39 +116,35 @@ return '' + l.t + '' + (u.done.includes(i) ? '✅' : (u.paid || i === 0 ? '▶' 
 var body = '';
 if (!isEx) {
 var L = c.lessons.at(idx);
-var steps = (L.steps && L.steps.length) ? L.steps : Array.of({ q: L.q, type: L.type || 'text', ph: L.ph || 'Введите ответ', check: L.check, err: L.err || 'Проверьте ответ' });
-var st = steps.at(step) || steps.at(0);
 window._chk = function() {
 var val = document.getElementById('tAns').value.trim();
-if (st.check(val)) {
-if (step + 1 < steps.length) { render(idx, '✅ Шаг ' + (step + 1) + ' выполнен верно! Переходим к следующему шагу.', step + 1); return; }
+if (L.check(val)) {
 if (!u.done.includes(idx)) u.done.push(idx);
 save();
-render(idx + 1 < c.lessons.length ? idx + 1 : c.lessons.length, '✅ Модуль сдан! Открыт следующий этап.', 0);
-} else render(idx, '❌ Проверка: ' + st.err, step);
+render(idx + 1 < c.lessons.length ? idx + 1 : c.lessons.length, '✅ Модуль сдан! Открыт следующий этап.');
+} else render(idx, '❌ Проверка: ' + L.err);
 };
-body = '' + L.t + '' + L.theory + 'Практикум: Шаг ' + (step + 1) + ' из ' + steps.length + '' + st.q + 'Проверить решение 24/7';
+body = '' + L.t + '' + L.theory + 'Практическое задание: ' + L.q + 'Проверить решение 24/7';
 } else {
-body = 'Итоговая аттестация: «' + (u.plan || cTitle) + '»Подтвердите завершение всех практических модулей для выпуска именного сертификата А4 в реестр РФ.Сформировать официальный сертификат РФ';
+body = 'Итоговая аттестация: «' + (u.plan || c.title) + '»Подтвердите завершение всех практических модулей для выпуска именного сертификата А4 в реестр РФ.Сформировать официальный сертификат РФ';
 }
 var prog = Math.min(100, Math.round((u.done.length / c.lessons.length) * 100));
-var certHtml = u.cert ? '🎓 Ваш официальный сертификат РФ: № ' + u.cert + 'ТОРГПУЛЬС • РЕЕСТР РФ№ ' + u.cert + 'СЕРТИФИКАТ' + u.fio.toUpperCase() + 'Успешно завершил(а) программу «' + (u.plan || cTitle) + '»Дата: ' + DT + 'ТОРГПУЛЬС
+var certHtml = u.cert ? '🎓 Ваш официальный сертификат РФ: № ' + u.cert + 'ТОРГПУЛЬС • РЕЕСТР РФ№ ' + u.cert + 'СЕРТИФИКАТ' + u.fio.toUpperCase() + 'Успешно завершил(а) программу «' + (u.plan || c.title) + '»Дата: ' + DT + 'ТОРГПУЛЬС
 РФ • ' + YR + 'Скачать PDF / Распечатать' : '';
-app.innerHTML = 'Ученик: ' + u.fio + 'Программа: ' + (u.plan || cTitle) + ' • Прогресс: ' + prog + '%Выйти'
+app.innerHTML = 'Ученик: ' + u.fio + 'Программа: ' + (u.plan || c.title) + ' • Прогресс: ' + prog + '%Выйти'
 + (msg ? '' + msg + '' : '')
 + certHtml
 + 'Модули курса (' + c.lessons.length + ')' + nav + '🎓 Итоговый экзамен' + (u.cert ? '✅' : (u.paid ? '▶' : '🔒')) + 'ЗАЩИТА АВТОРСТВА • ' + u.email + '' + body + '';
 };
 window.issueCert = function() {
 var c = getCourseObj(DB.u.cid);
-var cTitle = (window.SCHOOL_TARIFFS && Reflect.get(window.SCHOOL_TARIFFS, DB.u.cid)) ? Reflect.get(window.SCHOOL_TARIFFS, DB.u.cid).title : c.title;
 if (DB.u.done.length < c.lessons.length) return render(c.lessons.length, '🔒 Сначала пройдите все практические задания в модулях слева!');
 if (!DB.u.cert) {
 DB.u.cert = 'TP-' + YR + '-' + Math.floor(10000 + Math.random() * 89999) + '-RF';
-DB.reg.unshift({ cert: DB.u.cert, fio: DB.u.fio, course: DB.u.plan || cTitle, dt: DT });
+DB.reg.unshift({ cert: DB.u.cert, fio: DB.u.fio, course: DB.u.plan || c.title, dt: DT });
 save();
 }
 render(c.lessons.length, '🎉 Поздравляем! Сертификат № ' + DB.u.cert + ' сформирован и внесен в реестр РФ.');
 };
-render(DB.u ? (DB.u.lastIdx || 0) : 0, '', DB.u ? (DB.u.lastStep || 0) : 0);
+render(DB.u ? (DB.u.lastIdx || 0) : 0, '');
 })();
